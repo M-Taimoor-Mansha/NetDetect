@@ -1,0 +1,380 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://netdetect.local/schemas/equipment-catalog.schema.json",
+  "title": "NetDetect Equipment Catalog Schema",
+  "description": "Formal schema for validating the verified equipment catalog in NetDetect Stage 3.3",
+  "type": "object",
+  "required": ["version", "lastUpdated", "totalModels", "models"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "lastUpdated": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "totalModels": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/EquipmentItem"
+      }
+    }
+  },
+  "definitions": {
+    "EquipmentItem": {
+      "type": "object",
+      "required": [
+        "id",
+        "manufacturer",
+        "model",
+        "hardwareRevision",
+        "regionVariant",
+        "category",
+        "releaseYear",
+        "msrpUsd",
+        "description",
+        "interfaces",
+        "hardware",
+        "wireless",
+        "software",
+        "sources",
+        "verification",
+        "knownLimitations",
+        "lastVerifiedDate"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "manufacturer": {
+          "type": "string",
+          "enum": ["ASUS", "GL.iNet", "TP-Link", "Ubiquiti", "NETGEAR", "AVM", "eero"]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hardwareRevision": {
+          "type": ["string", "null"]
+        },
+        "regionVariant": {
+          "type": ["string", "null"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["router", "mesh-system", "modem", "gateway", "switch", "access-point"]
+        },
+        "releaseYear": {
+          "type": ["integer", "null"],
+          "minimum": 2010,
+          "maximum": 2030
+        },
+        "msrpUsd": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10
+        },
+        "interfaces": {
+          "$ref": "#/definitions/NetworkInterfaceConfig"
+        },
+        "hardware": {
+          "$ref": "#/definitions/HardwareSpecs"
+        },
+        "wireless": {
+          "$ref": "#/definitions/WirelessSpecs"
+        },
+        "software": {
+          "$ref": "#/definitions/SoftwareCapabilities"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/definitions/SourceReference"
+          }
+        },
+        "verification": {
+          "$ref": "#/definitions/VerificationMetadata"
+        },
+        "knownLimitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lastVerifiedDate": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
+    },
+    "NetworkInterfaceConfig": {
+      "type": "object",
+      "required": ["wanPorts", "lanPorts"],
+      "additionalProperties": false,
+      "properties": {
+        "wanPorts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["speedMbps", "type"],
+            "additionalProperties": false,
+            "properties": {
+              "speedMbps": { "type": "integer", "minimum": 10 },
+              "type": { "type": "string", "enum": ["rj45", "sfp+", "coax", "dsl", "combo"] }
+            }
+          }
+        },
+        "lanPorts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["speedMbps", "count", "type"],
+            "additionalProperties": false,
+            "properties": {
+              "speedMbps": { "type": "integer", "minimum": 10 },
+              "count": { "type": "integer", "minimum": 0 },
+              "type": { "type": "string", "enum": ["rj45", "sfp+", "coax", "dsl", "combo"] }
+            }
+          }
+        },
+        "wanLanAutoSensing": { "type": "boolean" },
+        "linkAggregationSupported": { "type": "boolean" }
+      }
+    },
+    "HardwareSpecs": {
+      "type": "object",
+      "required": [
+        "socManufacturer",
+        "socModel",
+        "cpuCores",
+        "cpuClockMhz",
+        "ramMb",
+        "flashMb"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "socManufacturer": { "type": "string" },
+        "socModel": { "type": "string" },
+        "cpuArchitecture": { "type": "string" },
+        "cpuCores": { "type": ["integer", "null"], "minimum": 1 },
+        "cpuClockMhz": { "type": ["integer", "null"], "minimum": 100 },
+        "ramMb": { "type": ["integer", "null"], "minimum": 16 },
+        "flashMb": { "type": ["integer", "null"], "minimum": 4 },
+        "usbPorts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["standard", "count"],
+            "additionalProperties": false,
+            "properties": {
+              "standard": { "type": "string", "enum": ["usb-2.0", "usb-3.0", "usb-3.2", "usb-c"] },
+              "count": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "WirelessBandConfig": {
+      "type": "object",
+      "required": ["band", "maxPhyRateMbps", "channelWidthMhz", "spatialStreams"],
+      "additionalProperties": false,
+      "properties": {
+        "band": { "type": "string", "enum": ["2.4GHz", "5GHz", "5GHz-1", "5GHz-2", "6GHz"] },
+        "maxPhyRateMbps": { "type": "number", "minimum": 0 },
+        "channelWidthMhz": {
+          "type": "array",
+          "items": { "type": "integer" }
+        },
+        "spatialStreams": { "type": "string", "enum": ["1x1", "2x2", "3x3", "4x4", "8x8", "unknown"] }
+      }
+    },
+    "WirelessSpecs": {
+      "type": "object",
+      "required": [
+        "generation",
+        "bands",
+        "bandConfigs",
+        "maxTheoreticalPhyMbps",
+        "testedRealWorldThroughputMbps",
+        "mimo",
+        "security",
+        "meshSupport",
+        "dfsSupported"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "generation": {
+          "type": "string",
+          "enum": ["wifi-4", "wifi-5", "wifi-6", "wifi-6e", "wifi-7", "none"]
+        },
+        "bands": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["2.4GHz", "5GHz", "6GHz"] }
+        },
+        "bandConfigs": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/WirelessBandConfig" }
+        },
+        "maxTheoreticalPhyMbps": { "type": "number", "minimum": 0 },
+        "testedRealWorldThroughputMbps": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "closeRange1m": { "type": "number", "minimum": 0 },
+            "midRange5m": { "type": "number", "minimum": 0 },
+            "wallObstruction10m": { "type": "number", "minimum": 0 }
+          }
+        },
+        "mimo": {
+          "type": "object",
+          "required": ["muMimo", "ofdma", "beamforming"],
+          "additionalProperties": false,
+          "properties": {
+            "muMimo": { "type": ["boolean", "string"], "enum": [true, false, "unknown"] },
+            "ofdma": { "type": ["boolean", "string"], "enum": [true, false, "unknown"] },
+            "beamforming": { "type": ["boolean", "string"], "enum": [true, false, "unknown"] }
+          }
+        },
+        "security": {
+          "type": "object",
+          "required": ["wpa2", "wpa3"],
+          "additionalProperties": false,
+          "properties": {
+            "wpa2": { "type": "boolean" },
+            "wpa3": { "type": "boolean" }
+          }
+        },
+        "meshSupport": {
+          "type": "object",
+          "required": ["supported"],
+          "additionalProperties": false,
+          "properties": {
+            "supported": { "type": "boolean" },
+            "ecosystem": { "type": "string" }
+          }
+        },
+        "dfsSupported": {
+          "type": ["boolean", "string"],
+          "enum": [true, false, "unknown"]
+        }
+      }
+    },
+    "SoftwareCapabilities": {
+      "type": "object",
+      "required": [
+        "firmwareEcosystem",
+        "sqmSupport",
+        "openSourceFirmwareSupport",
+        "vpnSupport",
+        "ipv6Supported",
+        "vlanSupported",
+        "guestNetworkSupported"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "firmwareEcosystem": { "type": "string" },
+        "sqmSupport": {
+          "type": "object",
+          "required": ["capable", "algorithmsSupported"],
+          "additionalProperties": false,
+          "properties": {
+            "capable": { "type": ["boolean", "string"], "enum": [true, false, "unknown"] },
+            "algorithmsSupported": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["cake", "fq_codel", "pie"] }
+            },
+            "maxSqmThroughputMbps": { "type": ["number", "null"], "minimum": 0 }
+          }
+        },
+        "openSourceFirmwareSupport": {
+          "type": "object",
+          "required": ["openwrt", "ddwrt"],
+          "additionalProperties": false,
+          "properties": {
+            "openwrt": { "type": "string", "enum": ["official", "community", "unsupported", "unknown"] },
+            "ddwrt": { "type": "string", "enum": ["supported", "unsupported", "unknown"] }
+          }
+        },
+        "vpnSupport": {
+          "type": "object",
+          "required": ["wireguardServer", "wireguardClient", "openVpnServer", "openVpnClient"],
+          "additionalProperties": false,
+          "properties": {
+            "wireguardServer": { "type": ["boolean", "string"], "enum": [true, false, "unknown"] },
+            "wireguardClient": { "type": ["boolean", "string"], "enum": [true, false, "unknown"] },
+            "openVpnServer": { "type": ["boolean", "string"], "enum": [true, false, "unknown"] },
+            "openVpnClient": { "type": ["boolean", "string"], "enum": [true, false, "unknown"] }
+          }
+        },
+        "ipv6Supported": { "type": "boolean" },
+        "vlanSupported": { "type": ["boolean", "string"], "enum": [true, false, "unknown"] },
+        "guestNetworkSupported": { "type": "boolean" },
+        "knownVulnerabilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["cveId", "description", "mitigation"],
+            "additionalProperties": false,
+            "properties": {
+              "cveId": { "type": "string", "pattern": "^CVE-[0-9]{4}-[0-9]+$" },
+              "description": { "type": "string" },
+              "mitigation": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "SourceReference": {
+      "type": "object",
+      "required": ["title", "url", "publisher", "type", "verifiedDate", "supportedFields"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 3 },
+        "url": { "type": "string", "pattern": "^https?://.+" },
+        "publisher": { "type": "string", "minLength": 2 },
+        "type": {
+          "type": "string",
+          "enum": [
+            "manufacturer-specs",
+            "manufacturer-datasheet",
+            "fcc-filing",
+            "openwrt-toh",
+            "lab-test-report",
+            "regulatory-filing"
+          ]
+        },
+        "verifiedDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "supportedFields": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "VerificationMetadata": {
+      "type": "object",
+      "required": ["status", "verificationDate", "confidence", "verifiedBy"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "type": "string", "enum": ["verified", "partially_verified", "unverified"] },
+        "verificationDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+        "verifiedBy": { "type": "string", "minLength": 2 }
+      }
+    }
+  }
+}
+

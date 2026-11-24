@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@theme {
+  --color-nd-bg: var(--nd-bg-primary);
+  --color-nd-bg-secondary: var(--nd-bg-secondary);
+  --color-nd-surface: var(--nd-surface);
+  --color-nd-surface-hover: var(--nd-surface-hover);
+  --color-nd-surface-elevated: var(--nd-surface-elevated);
+  --color-nd-surface-stone: var(--nd-surface-stone);
+  --color-nd-surface-dark: var(--nd-surface-dark);
+
+  --color-nd-text: var(--nd-text-primary);
+  --color-nd-text-secondary: var(--nd-text-secondary);
+  --color-nd-text-tertiary: var(--nd-text-tertiary);
+  --color-nd-text-inverse: var(--nd-text-inverse);
+  --color-nd-text-light-dark: var(--nd-text-light-dark);
+  --color-nd-text-muted-dark: var(--nd-text-muted-dark);
+
+  --color-nd-forest: var(--nd-forest);
+  --color-nd-forest-hover: var(--nd-forest-hover);
+  --color-nd-forest-subtle: var(--nd-forest-subtle);
+
+  --color-nd-teal: var(--nd-teal);
+  --color-nd-teal-hover: var(--nd-teal-hover);
+  --color-nd-teal-subtle: var(--nd-teal-subtle);
+  --color-nd-brass: var(--nd-brass);
+  --color-nd-brass-hover: var(--nd-brass-hover);
+  --color-nd-brass-subtle: var(--nd-brass-subtle);
+
+  --color-nd-amber: var(--nd-amber);
+  --color-nd-amber-hover: var(--nd-amber-hover);
+  --color-nd-amber-subtle: var(--nd-amber-subtle);
+
+  --color-nd-online: var(--nd-status-online);
+  --color-nd-online-bg: var(--nd-status-online-bg);
+  --color-nd-warn: var(--nd-status-warn);
+  --color-nd-warn-bg: var(--nd-status-warn-bg);
+  --color-nd-offline: var(--nd-status-offline);
+  --color-nd-offline-bg: var(--nd-status-offline-bg);
+
+  --color-nd-border: var(--nd-border-primary);
+  --color-nd-border-subtle: var(--nd-border-subtle);
+  --color-nd-border-accent: var(--nd-border-accent);
+  --color-nd-border-dark: var(--nd-border-dark);
+
+  --color-nd-footer-bg: var(--nd-footer-bg);
+  --color-nd-footer-border: var(--nd-footer-border);
+  --color-nd-footer-text: var(--nd-footer-text);
+  --color-nd-footer-muted: var(--nd-footer-muted);
+
+  --font-heading: var(--nd-font-heading);
+  --font-sans: var(--nd-font-sans);
+  --font-mono: var(--nd-font-mono);
+}
+
+/* Base Document Styles */
+html {
+  background-color: var(--nd-bg-primary);
+  color: var(--nd-text-primary);
+  font-family: var(--nd-font-sans);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--nd-bg-primary);
+  color: var(--nd-text-primary);
+  font-family: var(--nd-font-sans);
+  overflow-x: hidden;
+}
+
+/* Accessibility: Visible Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--nd-border-accent);
+  outline-offset: 2px;
+}
+
+/* Text Selection: Warm Oxford Forest tint */
+::selection {
+  background-color: rgba(27, 67, 50, 0.16);
+  color: #1B4332;
+}
+
+/* Retained for backward compat — inert */
+.nd-grid-blueprint { }
+.nd-grid-dots { }
+.nd-glass-card { }
+.nd-glow-volt { }
+.nd-glow-cyan { }
+
+/* Warm Atelier Technical Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--nd-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4CDC3;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B8B0A4;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* RTL Specific adjustments */
+[dir="rtl"] {
+  text-align: right;
+}

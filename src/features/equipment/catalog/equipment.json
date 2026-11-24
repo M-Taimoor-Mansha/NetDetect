@@ -1,0 +1,2591 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-03-15",
+  "totalModels": 30,
+  "models": [
+    {
+      "id": "asus-rt-ax86u-pro",
+      "manufacturer": "ASUS",
+      "model": "RT-AX86U Pro",
+      "hardwareRevision": null,
+      "regionVariant": "Global",
+      "category": "router",
+      "releaseYear": 2022,
+      "msrpUsd": 249.99,
+      "description": "High-performance dual-band Wi-Fi 6 gaming router featuring a 2.5 Gbps multi-gig port and Broadcom quad-core processing.",
+      "interfaces": {
+        "wanPorts": [
+          { "speedMbps": 2500, "type": "rj45" },
+          { "speedMbps": 1000, "type": "rj45" }
+        ],
+        "lanPorts": [
+          { "speedMbps": 2500, "count": 1, "type": "rj45" },
+          { "speedMbps": 1000, "count": 4, "type": "rj45" }
+        ],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": true
+      },
+      "hardware": {
+        "socManufacturer": "Broadcom",
+        "socModel": "BCM4912",
+        "cpuArchitecture": "ARMv8-A (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 2000,
+        "ramMb": 1024,
+        "flashMb": 256,
+        "usbPorts": [
+          { "standard": "usb-3.0", "count": 1 },
+          { "standard": "usb-2.0", "count": 1 }
+        ]
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 861, "channelWidthMhz": [20, 40], "spatialStreams": "3x3" },
+          { "band": "5GHz", "maxPhyRateMbps": 4804, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "4x4" }
+        ],
+        "maxTheoreticalPhyMbps": 5665,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 940,
+          "midRange5m": 820,
+          "wallObstruction10m": 430
+        },
+        "mimo": {
+          "muMimo": true,
+          "ofdma": true,
+          "beamforming": true
+        },
+        "security": {
+          "wpa2": true,
+          "wpa3": true
+        },
+        "meshSupport": {
+          "supported": true,
+          "ecosystem": "AiMesh"
+        },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "AsusWRT",
+        "sqmSupport": {
+          "capable": true,
+          "algorithmsSupported": ["cake", "fq_codel"],
+          "maxSqmThroughputMbps": 850
+        },
+        "openSourceFirmwareSupport": {
+          "openwrt": "community",
+          "ddwrt": "unsupported"
+        },
+        "vpnSupport": {
+          "wireguardServer": true,
+          "wireguardClient": true,
+          "openVpnServer": true,
+          "openVpnClient": true
+        },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "ASUS RT-AX86U Pro Official Tech Specifications",
+          "url": "https://www.asus.com/networking-iot-servers/wifi-routers/asus-wifi-routers/rt-ax86u-pro/techspec/",
+          "publisher": "ASUSTeK Computer Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware", "software"]
+        },
+        {
+          "title": "FCC Equipment Authorization MSQ-RTAX86U",
+          "url": "https://fccid.io/MSQ-RTAX86U",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Hardware NAT acceleration must be disabled for SQM (CAKE) packet inspection, capping peak throughput to ~850 Mbps under active queue management.",
+        "Single 2.5 GbE port can act as either WAN or LAN, but not both simultaneously."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "asus-rt-ax58u-v2",
+      "manufacturer": "ASUS",
+      "model": "RT-AX58U",
+      "hardwareRevision": "V2",
+      "regionVariant": "Global",
+      "category": "router",
+      "releaseYear": 2021,
+      "msrpUsd": 129.99,
+      "description": "Mainstream dual-band Wi-Fi 6 router designed for Gigabit broadband connections with AiMesh support.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 1000, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 1000, "count": 4, "type": "rj45" }],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": true
+      },
+      "hardware": {
+        "socManufacturer": "Broadcom",
+        "socModel": "BCM6756",
+        "cpuArchitecture": "ARMv8-A (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 1700,
+        "ramMb": 512,
+        "flashMb": 256,
+        "usbPorts": [{ "standard": "usb-3.0", "count": 1 }]
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 574, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "2x2" }
+        ],
+        "maxTheoreticalPhyMbps": 2976,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 840,
+          "midRange5m": 680,
+          "wallObstruction10m": 310
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "AiMesh" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "AsusWRT",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["cake", "fq_codel"], "maxSqmThroughputMbps": 500 },
+        "openSourceFirmwareSupport": { "openwrt": "community", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": true, "openVpnClient": true },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "ASUS RT-AX58U V2 Official Specifications",
+          "url": "https://www.asus.com/networking-iot-servers/wifi-routers/asus-wifi-routers/rt-ax58u-v2/techspec/",
+          "publisher": "ASUSTeK Computer Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware"]
+        },
+        {
+          "title": "FCC Equipment Authorization MSQ-RTAXJ300",
+          "url": "https://fccid.io/MSQ-RTAXJ300",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Gigabit WAN port limits maximum internet connection speed to ~940 Mbps even on multi-gigabit ISP tiers.",
+        "2x2 antenna array limits maximum concurrent spatial stream capacity compared to 4x4 routers."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "asus-rt-be96u",
+      "manufacturer": "ASUS",
+      "model": "RT-BE96U",
+      "hardwareRevision": null,
+      "regionVariant": "Global",
+      "category": "router",
+      "releaseYear": 2024,
+      "msrpUsd": 699.99,
+      "description": "Flagship tri-band Wi-Fi 7 router featuring dual 10 Gbps ports, quad 2.5 Gbps ports, and 320 MHz channel support.",
+      "interfaces": {
+        "wanPorts": [
+          { "speedMbps": 10000, "type": "rj45" },
+          { "speedMbps": 2500, "type": "rj45" }
+        ],
+        "lanPorts": [
+          { "speedMbps": 10000, "count": 1, "type": "rj45" },
+          { "speedMbps": 2500, "count": 4, "type": "rj45" },
+          { "speedMbps": 1000, "count": 1, "type": "rj45" }
+        ],
+        "wanLanAutoSensing": true,
+        "linkAggregationSupported": true
+      },
+      "hardware": {
+        "socManufacturer": "Broadcom",
+        "socModel": "BCM4916",
+        "cpuArchitecture": "ARMv8-A (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 2600,
+        "ramMb": 2048,
+        "flashMb": 256,
+        "usbPorts": [
+          { "standard": "usb-3.0", "count": 1 },
+          { "standard": "usb-2.0", "count": 1 }
+        ]
+      },
+      "wireless": {
+        "generation": "wifi-7",
+        "bands": ["2.4GHz", "5GHz", "6GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 1376, "channelWidthMhz": [20, 40], "spatialStreams": "4x4" },
+          { "band": "5GHz", "maxPhyRateMbps": 5764, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "4x4" },
+          { "band": "6GHz", "maxPhyRateMbps": 11529, "channelWidthMhz": [20, 40, 80, 160, 320], "spatialStreams": "4x4" }
+        ],
+        "maxTheoreticalPhyMbps": 18669,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 3100,
+          "midRange5m": 2200,
+          "wallObstruction10m": 950
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "AiMesh" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "AsusWRT",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["cake", "fq_codel"], "maxSqmThroughputMbps": 2500 },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": true, "openVpnClient": true },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "ASUS RT-BE96U Official Tech Specifications",
+          "url": "https://www.asus.com/networking-iot-servers/wifi-routers/asus-gaming-routers/rt-be96u/techspec/",
+          "publisher": "ASUSTeK Computer Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware", "software"]
+        },
+        {
+          "title": "FCC ID MSQ-RTBE96U Grant of Equipment Authorization",
+          "url": "https://fccid.io/MSQ-RTBE96U",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Substantial passive power draw and thermal footprint; requires unencumbered horizontal surface placement.",
+        "320 MHz channel on 6 GHz is restricted in regions where only the lower 500 MHz band is unlocked."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "asus-zenwifi-xt8",
+      "manufacturer": "ASUS",
+      "model": "ZenWiFi XT8",
+      "hardwareRevision": null,
+      "regionVariant": "Global",
+      "category": "mesh-system",
+      "releaseYear": 2020,
+      "msrpUsd": 449.99,
+      "description": "Tri-band Wi-Fi 6 mesh system with dedicated 4x4 5 GHz wireless backhaul and 2.5 Gbps WAN connectivity.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 2500, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 1000, "count": 3, "type": "rj45" }],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": true
+      },
+      "hardware": {
+        "socManufacturer": "Broadcom",
+        "socModel": "BCM6755",
+        "cpuArchitecture": "ARM Cortex-A7 (32-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 1500,
+        "ramMb": 512,
+        "flashMb": 256,
+        "usbPorts": [{ "standard": "usb-3.0", "count": 1 }]
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 574, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz-1", "maxPhyRateMbps": 1201, "channelWidthMhz": [20, 40, 80], "spatialStreams": "2x2" },
+          { "band": "5GHz-2", "maxPhyRateMbps": 4804, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "4x4" }
+        ],
+        "maxTheoreticalPhyMbps": 6579,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 890,
+          "midRange5m": 710,
+          "wallObstruction10m": 420
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "AiMesh" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "AsusWRT",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["cake", "fq_codel"], "maxSqmThroughputMbps": 600 },
+        "openSourceFirmwareSupport": { "openwrt": "community", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": true, "openVpnClient": true },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "ASUS ZenWiFi XT8 Official Datasheet and Tech Specs",
+          "url": "https://www.asus.com/networking-iot-servers/whole-home-mesh-wifi-system/zenwifi-wifi-systems/asus-zenwifi-xt8/techspec/",
+          "publisher": "ASUSTeK Computer Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware"]
+        },
+        {
+          "title": "FCC ID MSQ-RTAXI600 Regulatory Filing",
+          "url": "https://fccid.io/MSQ-RTAXI600",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Nodes can experience intermittent 5 GHz backhaul reconnect pauses when operating on DFS channels near radar installations.",
+        "Satellite nodes only provide 1 GbE LAN ports, restricting wired backhaul throughput to 1 Gbps."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "glinet-gl-mt3000",
+      "manufacturer": "GL.iNet",
+      "model": "GL-MT3000",
+      "hardwareRevision": null,
+      "regionVariant": "Global",
+      "category": "router",
+      "releaseYear": 2023,
+      "msrpUsd": 109.00,
+      "description": "Pocket-sized Wi-Fi 6 travel router (Beryl AX) with 2.5 GbE WAN, OpenWrt 21.02/23.05 support, and hardware VPN acceleration.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 2500, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 1000, "count": 1, "type": "rj45" }],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": false
+      },
+      "hardware": {
+        "socManufacturer": "MediaTek",
+        "socModel": "MT7981B (Filogic 820)",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 2,
+        "cpuClockMhz": 1300,
+        "ramMb": 512,
+        "flashMb": 256,
+        "usbPorts": [{ "standard": "usb-3.0", "count": 1 }]
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 574, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "2x2" }
+        ],
+        "maxTheoreticalPhyMbps": 2976,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 820,
+          "midRange5m": 610,
+          "wallObstruction10m": 290
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": false },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "OpenWrt",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["cake", "fq_codel"], "maxSqmThroughputMbps": 650 },
+        "openSourceFirmwareSupport": { "openwrt": "official", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": true, "openVpnClient": true },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "GL.iNet GL-MT3000 Technical Specifications",
+          "url": "https://www.gl-inet.com/products/gl-mt3000/",
+          "publisher": "GL Technologies (Hong Kong) Limited",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware", "software"]
+        },
+        {
+          "title": "OpenWrt Table of Hardware: GL.iNet GL-MT3000",
+          "url": "https://openwrt.org/toh/gl.inet/gl-mt3000",
+          "publisher": "OpenWrt Project",
+          "type": "openwrt-toh",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "software", "interfaces"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Compact enclosure features an internal miniature cooling fan that can become audible during continuous high-throughput encryption.",
+        "Contains only 1 LAN port; expanding wired local connectivity requires an external switch."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "glinet-gl-mt6000",
+      "manufacturer": "GL.iNet",
+      "model": "GL-MT6000",
+      "hardwareRevision": null,
+      "regionVariant": "Global",
+      "category": "router",
+      "releaseYear": 2023,
+      "msrpUsd": 159.00,
+      "description": "High-throughput Wi-Fi 6 home router (Flint 2) featuring dual 2.5 GbE ports, 8 GB eMMC, and native OpenWrt CAKE line-rate offloading.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 2500, "type": "rj45" }],
+        "lanPorts": [
+          { "speedMbps": 2500, "count": 1, "type": "rj45" },
+          { "speedMbps": 1000, "count": 4, "type": "rj45" }
+        ],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": true
+      },
+      "hardware": {
+        "socManufacturer": "MediaTek",
+        "socModel": "MT7986A (Filogic 830)",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 2000,
+        "ramMb": 1024,
+        "flashMb": 8192,
+        "usbPorts": [{ "standard": "usb-3.0", "count": 1 }]
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 1148, "channelWidthMhz": [20, 40], "spatialStreams": "4x4" },
+          { "band": "5GHz", "maxPhyRateMbps": 4804, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "4x4" }
+        ],
+        "maxTheoreticalPhyMbps": 5952,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 940,
+          "midRange5m": 840,
+          "wallObstruction10m": 460
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": false },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "OpenWrt",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["cake", "fq_codel"], "maxSqmThroughputMbps": 900 },
+        "openSourceFirmwareSupport": { "openwrt": "official", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": true, "openVpnClient": true },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "GL.iNet GL-MT6000 (Flint 2) Tech Specifications",
+          "url": "https://www.gl-inet.com/products/gl-mt6000/",
+          "publisher": "GL Technologies (Hong Kong) Limited",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware", "software"]
+        },
+        {
+          "title": "OpenWrt Table of Hardware: GL.iNet GL-MT6000",
+          "url": "https://openwrt.org/toh/gl.inet/gl-mt6000",
+          "publisher": "OpenWrt Project",
+          "type": "openwrt-toh",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "software", "interfaces"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "MediaTek Wi-Fi proprietary drivers occasionally trigger kernel log noise under non-official snapshot builds.",
+        "Dual 2.5 GbE ports are split across switch internal fabric; routing 2.5 GbE WAN to 2.5 GbE LAN requires hardware offload enabled."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "glinet-gl-axt1800",
+      "manufacturer": "GL.iNet",
+      "model": "GL-AXT1800",
+      "hardwareRevision": null,
+      "regionVariant": "Global",
+      "category": "router",
+      "releaseYear": 2022,
+      "msrpUsd": 129.00,
+      "description": "Dual-band Wi-Fi 6 portable travel router (Slate AX) with Qualcomm quad-core architecture and Gigabit Ethernet.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 1000, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 1000, "count": 2, "type": "rj45" }],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": false
+      },
+      "hardware": {
+        "socManufacturer": "Qualcomm",
+        "socModel": "IPQ6000",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 1200,
+        "ramMb": 512,
+        "flashMb": 128,
+        "usbPorts": [{ "standard": "usb-3.0", "count": 1 }]
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 574, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz", "maxPhyRateMbps": 1201, "channelWidthMhz": [20, 40, 80], "spatialStreams": "2x2" }
+        ],
+        "maxTheoreticalPhyMbps": 1775,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 720,
+          "midRange5m": 540,
+          "wallObstruction10m": 250
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": false },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "OpenWrt",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["cake", "fq_codel"], "maxSqmThroughputMbps": 450 },
+        "openSourceFirmwareSupport": { "openwrt": "official", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": true, "openVpnClient": true },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "GL.iNet Slate AX (GL-AXT1800) Official Specs",
+          "url": "https://www.gl-inet.com/products/gl-axt1800/",
+          "publisher": "GL Technologies (Hong Kong) Limited",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware", "software"]
+        },
+        {
+          "title": "OpenWrt Table of Hardware: GL.iNet GL-AXT1800",
+          "url": "https://openwrt.org/toh/gl.inet/gl-axt1800",
+          "publisher": "OpenWrt Project",
+          "type": "openwrt-toh",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "software", "interfaces"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Does not support 160 MHz channel width; 5 GHz transmission ceiling is restricted to 80 MHz (1201 Mbps PHY).",
+        "Active cooling fan engages frequently under heavy client load."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "glinet-gl-mt2500a",
+      "manufacturer": "GL.iNet",
+      "model": "GL-MT2500A",
+      "hardwareRevision": null,
+      "regionVariant": "Global",
+      "category": "gateway",
+      "releaseYear": 2022,
+      "msrpUsd": 69.00,
+      "description": "Compact headless security gateway (Brume 2) with aluminum case, 2.5 GbE WAN, 1 GB RAM, and OpenWrt router/firewall capabilities.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 2500, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 1000, "count": 1, "type": "rj45" }],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": false
+      },
+      "hardware": {
+        "socManufacturer": "MediaTek",
+        "socModel": "MT7981B (Filogic 820)",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 2,
+        "cpuClockMhz": 1300,
+        "ramMb": 1024,
+        "flashMb": 8192,
+        "usbPorts": [{ "standard": "usb-3.0", "count": 1 }]
+      },
+      "wireless": {
+        "generation": "none",
+        "bands": [],
+        "bandConfigs": [],
+        "maxTheoreticalPhyMbps": 0,
+        "testedRealWorldThroughputMbps": null,
+        "mimo": { "muMimo": false, "ofdma": false, "beamforming": false },
+        "security": { "wpa2": false, "wpa3": false },
+        "meshSupport": { "supported": false },
+        "dfsSupported": false
+      },
+      "software": {
+        "firmwareEcosystem": "OpenWrt",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["cake", "fq_codel"], "maxSqmThroughputMbps": 700 },
+        "openSourceFirmwareSupport": { "openwrt": "official", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": true, "openVpnClient": true },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "GL.iNet Brume 2 (GL-MT2500) Technical Specifications",
+          "url": "https://www.gl-inet.com/products/gl-mt2500/",
+          "publisher": "GL Technologies (Hong Kong) Limited",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "hardware", "software"]
+        },
+        {
+          "title": "OpenWrt Table of Hardware: GL.iNet GL-MT2500",
+          "url": "https://openwrt.org/toh/gl.inet/gl-mt2500",
+          "publisher": "OpenWrt Project",
+          "type": "openwrt-toh",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "software", "interfaces"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Pure wired security gateway without built-in Wi-Fi; requires external wireless access points.",
+        "Contains only one 1 GbE LAN port, necessitating a downstream Ethernet switch."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "tplink-archer-ax55",
+      "manufacturer": "TP-Link",
+      "model": "Archer AX55",
+      "hardwareRevision": "V1",
+      "regionVariant": "US",
+      "category": "router",
+      "releaseYear": 2021,
+      "msrpUsd": 109.99,
+      "description": "Dual-band Gigabit Wi-Fi 6 router with Qualcomm silicon and 160 MHz channel capability.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 1000, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 1000, "count": 4, "type": "rj45" }],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": true
+      },
+      "hardware": {
+        "socManufacturer": "Qualcomm",
+        "socModel": "IPQ0518",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 2,
+        "cpuClockMhz": 1000,
+        "ramMb": 512,
+        "flashMb": 128,
+        "usbPorts": [{ "standard": "usb-3.0", "count": 1 }]
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 574, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "2x2" }
+        ],
+        "maxTheoreticalPhyMbps": 2976,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 840,
+          "midRange5m": 660,
+          "wallObstruction10m": 290
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "OneMesh" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "TP-Link Tether",
+        "sqmSupport": { "capable": false, "algorithmsSupported": [], "maxSqmThroughputMbps": null },
+        "openSourceFirmwareSupport": { "openwrt": "community", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": false, "wireguardClient": false, "openVpnServer": true, "openVpnClient": true },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "TP-Link Archer AX55 Product Specifications",
+          "url": "https://www.tp-link.com/us/home-networking/wifi-router/archer-ax55/#specifications",
+          "publisher": "TP-Link Systems Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware"]
+        },
+        {
+          "title": "FCC Equipment Authorization TE7AX55",
+          "url": "https://fccid.io/TE7AX55",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "HomeShield QoS implements strict priority queuing rather than modern FQ-CoDel or CAKE SQM, failing to prevent bufferbloat under saturation.",
+        "WAN port is capped at 1 Gbps."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "tplink-archer-be550",
+      "manufacturer": "TP-Link",
+      "model": "Archer BE550",
+      "hardwareRevision": null,
+      "regionVariant": "US",
+      "category": "router",
+      "releaseYear": 2024,
+      "msrpUsd": 299.99,
+      "description": "Tri-band Wi-Fi 7 router with five 2.5 Gbps Ethernet ports and 320 MHz channel support on the 6 GHz band.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 2500, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 2500, "count": 4, "type": "rj45" }],
+        "wanLanAutoSensing": true,
+        "linkAggregationSupported": true
+      },
+      "hardware": {
+        "socManufacturer": "Qualcomm",
+        "socModel": "IPQ5312",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 1500,
+        "ramMb": 1024,
+        "flashMb": 512,
+        "usbPorts": [{ "standard": "usb-3.0", "count": 1 }]
+      },
+      "wireless": {
+        "generation": "wifi-7",
+        "bands": ["2.4GHz", "5GHz", "6GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 574, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz", "maxPhyRateMbps": 2880, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "2x2" },
+          { "band": "6GHz", "maxPhyRateMbps": 5760, "channelWidthMhz": [20, 40, 80, 160, 320], "spatialStreams": "2x2" }
+        ],
+        "maxTheoreticalPhyMbps": 9214,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 2200,
+          "midRange5m": 1650,
+          "wallObstruction10m": 680
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "EasyMesh" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "TP-Link Tether",
+        "sqmSupport": { "capable": false, "algorithmsSupported": [], "maxSqmThroughputMbps": null },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": true, "openVpnClient": true },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "TP-Link Archer BE550 Official Product Specifications",
+          "url": "https://www.tp-link.com/us/home-networking/wifi-router/archer-be550/#specifications",
+          "publisher": "TP-Link Systems Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization TE7BE550",
+          "url": "https://fccid.io/TE7BE550",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Advanced HomeShield network protection requires paid subscription tier for automated malicious content filtering.",
+        "Full 320 MHz channel width on 6 GHz band is unavailable in countries where upper 6 GHz spectrum is restricted."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "tplink-deco-x55",
+      "manufacturer": "TP-Link",
+      "model": "Deco X55",
+      "hardwareRevision": "V1",
+      "regionVariant": "Global",
+      "category": "mesh-system",
+      "releaseYear": 2022,
+      "msrpUsd": 199.99,
+      "description": "Dual-band AX3000 whole-home mesh Wi-Fi 6 system with 3 auto-sensing Gigabit Ethernet ports per unit.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 1000, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 1000, "count": 2, "type": "rj45" }],
+        "wanLanAutoSensing": true,
+        "linkAggregationSupported": false
+      },
+      "hardware": {
+        "socManufacturer": "Qualcomm",
+        "socModel": "IPQ0518",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 2,
+        "cpuClockMhz": 1000,
+        "ramMb": 512,
+        "flashMb": 128,
+        "usbPorts": []
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 574, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "2x2" }
+        ],
+        "maxTheoreticalPhyMbps": 2976,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 790,
+          "midRange5m": 580,
+          "wallObstruction10m": 270
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "Deco Mesh" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "Deco OS",
+        "sqmSupport": { "capable": false, "algorithmsSupported": [], "maxSqmThroughputMbps": null },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": false, "wireguardClient": false, "openVpnServer": true, "openVpnClient": true },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "TP-Link Deco X55 Technical Specifications",
+          "url": "https://www.tp-link.com/us/deco-mesh-wifi/product-family/deco-x55/#specifications",
+          "publisher": "TP-Link Systems Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization TE7X55",
+          "url": "https://fccid.io/TE7X55",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Dual-band design shares the 5 GHz radio for client connections and mesh node backhaul, halving throughput over wireless backhaul hops.",
+        "Managed strictly through the Deco mobile app; no comprehensive local web GUI."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "tplink-deco-xe75-pro",
+      "manufacturer": "TP-Link",
+      "model": "Deco XE75 Pro",
+      "hardwareRevision": null,
+      "regionVariant": "US",
+      "category": "mesh-system",
+      "releaseYear": 2022,
+      "msrpUsd": 349.99,
+      "description": "Tri-band Wi-Fi 6E whole-home mesh system with 2.5 Gbps Ethernet port and dedicated 6 GHz backhaul channel.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 2500, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 1000, "count": 2, "type": "rj45" }],
+        "wanLanAutoSensing": true,
+        "linkAggregationSupported": false
+      },
+      "hardware": {
+        "socManufacturer": "Broadcom",
+        "socModel": "BCM6756",
+        "cpuArchitecture": "ARMv8-A (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 1700,
+        "ramMb": 512,
+        "flashMb": 128,
+        "usbPorts": []
+      },
+      "wireless": {
+        "generation": "wifi-6e",
+        "bands": ["2.4GHz", "5GHz", "6GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 574, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "2x2" },
+          { "band": "6GHz", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "2x2" }
+        ],
+        "maxTheoreticalPhyMbps": 5378,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 1250,
+          "midRange5m": 880,
+          "wallObstruction10m": 390
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "Deco Mesh" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "Deco OS",
+        "sqmSupport": { "capable": false, "algorithmsSupported": [], "maxSqmThroughputMbps": null },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": true, "openVpnClient": true },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "TP-Link Deco XE75 Pro Specifications",
+          "url": "https://www.tp-link.com/us/deco-mesh-wifi/product-family/deco-xe75-pro/#specifications",
+          "publisher": "TP-Link Systems Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization TE7XE75PRO",
+          "url": "https://fccid.io/TE7XE75PRO",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "6 GHz radio experiences elevated path loss through interior walls, reducing effective wireless backhaul bandwidth if nodes are placed too far apart.",
+        "Contains only a single 2.5 GbE port; multi-gigabit wired connection is constrained if applied on both WAN and LAN."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "tplink-archer-axe75",
+      "manufacturer": "TP-Link",
+      "model": "Archer AXE75",
+      "hardwareRevision": null,
+      "regionVariant": "US",
+      "category": "router",
+      "releaseYear": 2022,
+      "msrpUsd": 199.99,
+      "description": "Tri-band Wi-Fi 6E standalone router providing access to clear 6 GHz channels for congested residential environments.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 1000, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 1000, "count": 4, "type": "rj45" }],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": true
+      },
+      "hardware": {
+        "socManufacturer": "Broadcom",
+        "socModel": "BCM6756",
+        "cpuArchitecture": "ARMv8-A (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 1700,
+        "ramMb": 512,
+        "flashMb": 128,
+        "usbPorts": [{ "standard": "usb-3.0", "count": 1 }]
+      },
+      "wireless": {
+        "generation": "wifi-6e",
+        "bands": ["2.4GHz", "5GHz", "6GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 574, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "2x2" },
+          { "band": "6GHz", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "2x2" }
+        ],
+        "maxTheoreticalPhyMbps": 5378,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 940,
+          "midRange5m": 720,
+          "wallObstruction10m": 310
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "OneMesh" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "TP-Link Tether",
+        "sqmSupport": { "capable": false, "algorithmsSupported": [], "maxSqmThroughputMbps": null },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": true, "openVpnClient": true },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "TP-Link Archer AXE75 Technical Specifications",
+          "url": "https://www.tp-link.com/us/home-networking/wifi-router/archer-axe75/#specifications",
+          "publisher": "TP-Link Systems Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization TE7AXE75",
+          "url": "https://fccid.io/TE7AXE75",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "All Ethernet ports are limited to 1 Gbps, preventing clients from realizing Wi-Fi 6E real-world throughput exceeding 940 Mbps over the WAN.",
+        "QoS lacks active queue management (SQM)."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "ubiquiti-udm-pro",
+      "manufacturer": "Ubiquiti",
+      "model": "Dream Machine Pro",
+      "hardwareRevision": null,
+      "regionVariant": "Global",
+      "category": "gateway",
+      "releaseYear": 2020,
+      "msrpUsd": 379.00,
+      "description": "Enterprise-grade 1U rackmount security gateway with dual 10G SFP+ uplinks, 8-port switch, and full UniFi controller integration.",
+      "interfaces": {
+        "wanPorts": [
+          { "speedMbps": 10000, "type": "sfp+" },
+          { "speedMbps": 1000, "type": "rj45" }
+        ],
+        "lanPorts": [
+          { "speedMbps": 10000, "count": 1, "type": "sfp+" },
+          { "speedMbps": 1000, "count": 8, "type": "rj45" }
+        ],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": true
+      },
+      "hardware": {
+        "socManufacturer": "Annapurna Labs",
+        "socModel": "Alpine AL324",
+        "cpuArchitecture": "ARM Cortex-A57 (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 1700,
+        "ramMb": 4096,
+        "flashMb": 16384,
+        "usbPorts": []
+      },
+      "wireless": {
+        "generation": "none",
+        "bands": [],
+        "bandConfigs": [],
+        "maxTheoreticalPhyMbps": 0,
+        "testedRealWorldThroughputMbps": null,
+        "mimo": { "muMimo": false, "ofdma": false, "beamforming": false },
+        "security": { "wpa2": false, "wpa3": false },
+        "meshSupport": { "supported": false },
+        "dfsSupported": false
+      },
+      "software": {
+        "firmwareEcosystem": "UniFi OS",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["fq_codel"], "maxSqmThroughputMbps": 850 },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": true, "openVpnClient": true },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "Ubiquiti UniFi Dream Machine Pro Technical Specifications",
+          "url": "https://techspecs.ui.com/unifi/cloud-gateways/udm-pro",
+          "publisher": "Ubiquiti Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "hardware", "software"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization SWX-UDMPRO",
+          "url": "https://fccid.io/SWX-UDMPRO",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "interfaces"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Internal 8-port Gigabit switch shares a single 1 Gbps backplane to the CPU, limiting aggregate inter-VLAN routing across switch ports to 1 Gbps.",
+        "Rackmount form factor produces fan noise not suitable for quiet bedroom or desktop environments."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "ubiquiti-unifi-express",
+      "manufacturer": "Ubiquiti",
+      "model": "UniFi Express",
+      "hardwareRevision": null,
+      "regionVariant": "Global",
+      "category": "gateway",
+      "releaseYear": 2023,
+      "msrpUsd": 149.00,
+      "description": "Compact desktop UniFi cloud gateway with built-in Wi-Fi 6 access point, OLED status display, and Gigabit WAN/LAN.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 1000, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 1000, "count": 1, "type": "rj45" }],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": false
+      },
+      "hardware": {
+        "socManufacturer": "Qualcomm",
+        "socModel": "IPQ5018",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 2,
+        "cpuClockMhz": 1000,
+        "ramMb": 1024,
+        "flashMb": 512,
+        "usbPorts": []
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 574, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "2x2" }
+        ],
+        "maxTheoreticalPhyMbps": 2976,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 820,
+          "midRange5m": 610,
+          "wallObstruction10m": 280
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "UniFi" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "UniFi OS",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["fq_codel"], "maxSqmThroughputMbps": 450 },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": true, "openVpnClient": true },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "Ubiquiti UniFi Express Technical Specifications",
+          "url": "https://techspecs.ui.com/unifi/cloud-gateways/ux",
+          "publisher": "Ubiquiti Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware", "software"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization SWX-UX",
+          "url": "https://fccid.io/SWX-UX",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Managing more than 4 downstream UniFi network devices stresses built-in Network application memory.",
+        "Does not support IDS/IPS deep packet inspection threat mitigation."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "ubiquiti-ucg-ultra",
+      "manufacturer": "Ubiquiti",
+      "model": "Cloud Gateway Ultra",
+      "hardwareRevision": null,
+      "regionVariant": "Global",
+      "category": "gateway",
+      "releaseYear": 2024,
+      "msrpUsd": 129.00,
+      "description": "Compact multi-WAN UniFi gateway featuring 2.5 GbE WAN, quad Gigabit LAN, and 1 Gbps IDS/IPS routing throughput.",
+      "interfaces": {
+        "wanPorts": [
+          { "speedMbps": 2500, "type": "rj45" },
+          { "speedMbps": 1000, "type": "rj45" }
+        ],
+        "lanPorts": [{ "speedMbps": 1000, "count": 4, "type": "rj45" }],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": false
+      },
+      "hardware": {
+        "socManufacturer": "Qualcomm",
+        "socModel": "IPQ5322",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 1500,
+        "ramMb": 3072,
+        "flashMb": 16384,
+        "usbPorts": []
+      },
+      "wireless": {
+        "generation": "none",
+        "bands": [],
+        "bandConfigs": [],
+        "maxTheoreticalPhyMbps": 0,
+        "testedRealWorldThroughputMbps": null,
+        "mimo": { "muMimo": false, "ofdma": false, "beamforming": false },
+        "security": { "wpa2": false, "wpa3": false },
+        "meshSupport": { "supported": false },
+        "dfsSupported": false
+      },
+      "software": {
+        "firmwareEcosystem": "UniFi OS",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["fq_codel"], "maxSqmThroughputMbps": 800 },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": true, "openVpnClient": true },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "Ubiquiti Cloud Gateway Ultra Technical Specifications",
+          "url": "https://techspecs.ui.com/unifi/cloud-gateways/ucg-ultra",
+          "publisher": "Ubiquiti Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "hardware", "software"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization SWX-UCGULTRA",
+          "url": "https://fccid.io/SWX-UCGULTRA",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "interfaces"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "All LAN ports are 1 Gbps RJ45; cannot deliver full 2.5 Gbps WAN bandwidth to a single local device.",
+        "Does not feature internal storage for UniFi Protect video recording."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "ubiquiti-u6-pro",
+      "manufacturer": "Ubiquiti",
+      "model": "UniFi U6 Pro",
+      "hardwareRevision": null,
+      "regionVariant": "Global",
+      "category": "access-point",
+      "releaseYear": 2021,
+      "msrpUsd": 159.00,
+      "description": "High-density ceiling-mounted Wi-Fi 6 access point with 4x4 MIMO on 5 GHz and 160 MHz support.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 1000, "type": "rj45" }],
+        "lanPorts": [],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": false
+      },
+      "hardware": {
+        "socManufacturer": "Qualcomm",
+        "socModel": "IPQ5018",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 2,
+        "cpuClockMhz": 1000,
+        "ramMb": 512,
+        "flashMb": 64,
+        "usbPorts": []
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 574, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz", "maxPhyRateMbps": 4804, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "4x4" }
+        ],
+        "maxTheoreticalPhyMbps": 5378,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 920,
+          "midRange5m": 810,
+          "wallObstruction10m": 430
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "UniFi Wireless Uplink" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "UniFi AP Firmware",
+        "sqmSupport": { "capable": false, "algorithmsSupported": [], "maxSqmThroughputMbps": null },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": false, "wireguardClient": false, "openVpnServer": false, "openVpnClient": false },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "Ubiquiti UniFi U6 Pro Technical Specifications",
+          "url": "https://techspecs.ui.com/unifi/wifi/u6-pro",
+          "publisher": "Ubiquiti Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization SWX-U6PRO",
+          "url": "https://fccid.io/SWX-U6PRO",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Requires 802.3at PoE+ power supply or compatible injector; power adapter is not included in standard packaging.",
+        "Single 1 GbE uplink limits aggregate multi-client wireless throughput to 940 Mbps."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "ubiquiti-ucg-max",
+      "manufacturer": "Ubiquiti",
+      "model": "Cloud Gateway Max",
+      "hardwareRevision": null,
+      "regionVariant": "Global",
+      "category": "gateway",
+      "releaseYear": 2024,
+      "msrpUsd": 199.00,
+      "description": "Full 2.5 GbE compact UniFi cloud gateway with five 2.5 Gbps ports and M.2 NVMe SSD storage bay for UniFi Protect.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 2500, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 2500, "count": 4, "type": "rj45" }],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": true
+      },
+      "hardware": {
+        "socManufacturer": "Qualcomm",
+        "socModel": "IPQ5322",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 1500,
+        "ramMb": 3072,
+        "flashMb": 16384,
+        "usbPorts": []
+      },
+      "wireless": {
+        "generation": "none",
+        "bands": [],
+        "bandConfigs": [],
+        "maxTheoreticalPhyMbps": 0,
+        "testedRealWorldThroughputMbps": null,
+        "mimo": { "muMimo": false, "ofdma": false, "beamforming": false },
+        "security": { "wpa2": false, "wpa3": false },
+        "meshSupport": { "supported": false },
+        "dfsSupported": false
+      },
+      "software": {
+        "firmwareEcosystem": "UniFi OS",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["fq_codel"], "maxSqmThroughputMbps": 1500 },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": true, "openVpnClient": true },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "Ubiquiti Cloud Gateway Max Technical Specifications",
+          "url": "https://techspecs.ui.com/unifi/cloud-gateways/ucg-max",
+          "publisher": "Ubiquiti Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "hardware", "software"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization SWX-UCGMAX",
+          "url": "https://fccid.io/SWX-UCGMAX",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "interfaces"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "IDS/IPS deep packet inspection limits routing throughput to 1.5 Gbps under full threat signature enforcement.",
+        "M.2 NVMe SSD bay requires optional drive tray accessory for non-factory storage upgrades."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "netgear-nighthawk-rax50",
+      "manufacturer": "NETGEAR",
+      "model": "Nighthawk RAX50",
+      "hardwareRevision": null,
+      "regionVariant": "US",
+      "category": "router",
+      "releaseYear": 2020,
+      "msrpUsd": 299.99,
+      "description": "6-stream AX5400 dual-band Wi-Fi 6 router powered by a 1.5 GHz triple-core processor with 160 MHz support.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 1000, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 1000, "count": 4, "type": "rj45" }],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": true
+      },
+      "hardware": {
+        "socManufacturer": "Broadcom",
+        "socModel": "BCM6750",
+        "cpuArchitecture": "ARM Cortex-A7 (32-bit)",
+        "cpuCores": 3,
+        "cpuClockMhz": 1500,
+        "ramMb": 512,
+        "flashMb": 256,
+        "usbPorts": [{ "standard": "usb-3.0", "count": 1 }]
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 574, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz", "maxPhyRateMbps": 4804, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "4x4" }
+        ],
+        "maxTheoreticalPhyMbps": 5378,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 880,
+          "midRange5m": 720,
+          "wallObstruction10m": 340
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": false },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "NETGEAR Genie",
+        "sqmSupport": { "capable": false, "algorithmsSupported": [], "maxSqmThroughputMbps": null },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": false, "wireguardClient": false, "openVpnServer": true, "openVpnClient": false },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "NETGEAR Nighthawk RAX50 Technical Datasheet",
+          "url": "https://www.netgear.com/home/wifi/routers/rax50/",
+          "publisher": "NETGEAR Inc.",
+          "type": "manufacturer-datasheet",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization PY3RAX50",
+          "url": "https://fccid.io/PY3RAX50",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Lacks modern active queue management (SQM), relying on static upstream priority queues.",
+        "WAN and LAN ports are restricted to 1 GbE, limiting internet throughput to 940 Mbps."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "netgear-nighthawk-rs700s",
+      "manufacturer": "NETGEAR",
+      "model": "Nighthawk RS700S",
+      "hardwareRevision": null,
+      "regionVariant": "US",
+      "category": "router",
+      "releaseYear": 2023,
+      "msrpUsd": 699.99,
+      "description": "Ultra-performance tri-band Wi-Fi 7 router with 10 GbE Internet port, 10 GbE LAN, and 3D antenna design.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 10000, "type": "rj45" }],
+        "lanPorts": [
+          { "speedMbps": 10000, "count": 1, "type": "rj45" },
+          { "speedMbps": 1000, "count": 4, "type": "rj45" }
+        ],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": true
+      },
+      "hardware": {
+        "socManufacturer": "Broadcom",
+        "socModel": "BCM4916",
+        "cpuArchitecture": "ARMv8-A (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 2600,
+        "ramMb": 2048,
+        "flashMb": 512,
+        "usbPorts": [{ "standard": "usb-3.0", "count": 1 }]
+      },
+      "wireless": {
+        "generation": "wifi-7",
+        "bands": ["2.4GHz", "5GHz", "6GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 1376, "channelWidthMhz": [20, 40], "spatialStreams": "4x4" },
+          { "band": "5GHz", "maxPhyRateMbps": 5764, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "4x4" },
+          { "band": "6GHz", "maxPhyRateMbps": 11529, "channelWidthMhz": [20, 40, 80, 160, 320], "spatialStreams": "4x4" }
+        ],
+        "maxTheoreticalPhyMbps": 18669,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 3200,
+          "midRange5m": 2400,
+          "wallObstruction10m": 910
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": false },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "NETGEAR Nighthawk OS",
+        "sqmSupport": { "capable": false, "algorithmsSupported": [], "maxSqmThroughputMbps": null },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": false, "wireguardClient": false, "openVpnServer": true, "openVpnClient": false },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "NETGEAR Nighthawk RS700S Technical Specifications",
+          "url": "https://www.netgear.com/home/wifi/routers/rs700s/",
+          "publisher": "NETGEAR Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware", "software"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization PY323100582",
+          "url": "https://fccid.io/PY323100582",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "High retail cost with recurring subscription requirements for NETGEAR Armor security features.",
+        "Intermediate port gap: includes 10 GbE and 1 GbE ports, but lacks 2.5 GbE ports for common multi-gig NAS devices."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "netgear-orbi-rbk752",
+      "manufacturer": "NETGEAR",
+      "model": "Orbi RBK752",
+      "hardwareRevision": null,
+      "regionVariant": "US",
+      "category": "mesh-system",
+      "releaseYear": 2020,
+      "msrpUsd": 449.99,
+      "description": "Tri-band Wi-Fi 6 mesh system with dedicated 4x4 5 GHz wireless backhaul and Qualcomm quad-core processor.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 1000, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 1000, "count": 3, "type": "rj45" }],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": true
+      },
+      "hardware": {
+        "socManufacturer": "Qualcomm",
+        "socModel": "IPQ8074",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 1400,
+        "ramMb": 1024,
+        "flashMb": 512,
+        "usbPorts": []
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 574, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz-1", "maxPhyRateMbps": 1201, "channelWidthMhz": [20, 40, 80], "spatialStreams": "2x2" },
+          { "band": "5GHz-2", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80], "spatialStreams": "4x4" }
+        ],
+        "maxTheoreticalPhyMbps": 4177,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 860,
+          "midRange5m": 690,
+          "wallObstruction10m": 390
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "Orbi Mesh" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "Orbi OS",
+        "sqmSupport": { "capable": false, "algorithmsSupported": [], "maxSqmThroughputMbps": null },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": false, "wireguardClient": false, "openVpnServer": true, "openVpnClient": false },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "NETGEAR Orbi RBK752 Datasheet and Tech Specs",
+          "url": "https://www.netgear.com/home/wifi/mesh/rbk752/",
+          "publisher": "NETGEAR Inc.",
+          "type": "manufacturer-datasheet",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization PY319400468",
+          "url": "https://fccid.io/PY319400468",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Dedicated wireless backhaul radio cannot be unbundled for client connectivity; web interface exposes limited tuning options.",
+        "All ports are limited to 1 GbE."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "netgear-nighthawk-raxe500",
+      "manufacturer": "NETGEAR",
+      "model": "Nighthawk RAXE500",
+      "hardwareRevision": null,
+      "regionVariant": "US",
+      "category": "router",
+      "releaseYear": 2021,
+      "msrpUsd": 599.99,
+      "description": "Tri-band Wi-Fi 6E flagship router with 2.5 Gbps multi-gig port and 12 streams of Wi-Fi connectivity.",
+      "interfaces": {
+        "wanPorts": [
+          { "speedMbps": 2500, "type": "rj45" },
+          { "speedMbps": 1000, "type": "rj45" }
+        ],
+        "lanPorts": [
+          { "speedMbps": 2500, "count": 1, "type": "rj45" },
+          { "speedMbps": 1000, "count": 4, "type": "rj45" }
+        ],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": true
+      },
+      "hardware": {
+        "socManufacturer": "Broadcom",
+        "socModel": "BCM4908",
+        "cpuArchitecture": "ARMv8-A (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 1800,
+        "ramMb": 1024,
+        "flashMb": 512,
+        "usbPorts": [{ "standard": "usb-3.0", "count": 2 }]
+      },
+      "wireless": {
+        "generation": "wifi-6e",
+        "bands": ["2.4GHz", "5GHz", "6GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 1148, "channelWidthMhz": [20, 40], "spatialStreams": "4x4" },
+          { "band": "5GHz", "maxPhyRateMbps": 4804, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "4x4" },
+          { "band": "6GHz", "maxPhyRateMbps": 4804, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "4x4" }
+        ],
+        "maxTheoreticalPhyMbps": 10756,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 1620,
+          "midRange5m": 1140,
+          "wallObstruction10m": 480
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": false },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "NETGEAR Nighthawk OS",
+        "sqmSupport": { "capable": false, "algorithmsSupported": [], "maxSqmThroughputMbps": null },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": false, "wireguardClient": false, "openVpnServer": true, "openVpnClient": false },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "NETGEAR Nighthawk RAXE500 Technical Datasheet",
+          "url": "https://www.netgear.com/home/wifi/routers/raxe500/",
+          "publisher": "NETGEAR Inc.",
+          "type": "manufacturer-datasheet",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "hardware"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization PY320300502",
+          "url": "https://fccid.io/PY320300502",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "First-generation 6 GHz radio front-end runs noticeably warm during peak aggregate client traffic.",
+        "Only one 2.5 GbE port is provided; cannot bridge multi-gigabit WAN to multi-gigabit wired LAN clients."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "avm-fritzbox-7590-ax",
+      "manufacturer": "AVM",
+      "model": "FRITZ!Box 7590 AX",
+      "hardwareRevision": null,
+      "regionVariant": "EU",
+      "category": "gateway",
+      "releaseYear": 2021,
+      "msrpUsd": 319.00,
+      "description": "VDSL Supervectoring 35b gateway with dual-band Wi-Fi 6, DECT phone base, and FRITZ!OS active queue management.",
+      "interfaces": {
+        "wanPorts": [
+          { "speedMbps": 300, "type": "dsl" },
+          { "speedMbps": 1000, "type": "rj45" }
+        ],
+        "lanPorts": [{ "speedMbps": 1000, "count": 4, "type": "rj45" }],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": false
+      },
+      "hardware": {
+        "socManufacturer": "Broadcom",
+        "socModel": "BCM63178",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 3,
+        "cpuClockMhz": 1500,
+        "ramMb": 1024,
+        "flashMb": 512,
+        "usbPorts": [{ "standard": "usb-3.0", "count": 2 }]
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 1200, "channelWidthMhz": [20, 40], "spatialStreams": "4x4" },
+          { "band": "5GHz", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "4x4" }
+        ],
+        "maxTheoreticalPhyMbps": 3602,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 880,
+          "midRange5m": 720,
+          "wallObstruction10m": 380
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "FRITZ!Mesh" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "FRITZ!OS",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["fq_codel"], "maxSqmThroughputMbps": 300 },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": false, "openVpnClient": false },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "AVM FRITZ!Box 7590 AX Official Technical Data",
+          "url": "https://avm.de/produkte/fritzbox/fritzbox-7590-ax/technische-daten/",
+          "publisher": "AVM Computersysteme Vertriebs GmbH",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "software"]
+        },
+        {
+          "title": "Router-FAQ Hardware Database: FRITZ!Box 7590 AX",
+          "url": "https://www.router-faq.de/?id=fbinfo&hwf=fb7590ax",
+          "publisher": "Router-FAQ.de",
+          "type": "regulatory-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "interfaces"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Lacks 2.5 GbE ports; when connecting to external fiber ONT, the 1 GbE WAN port caps maximum speed to 940 Mbps.",
+        "Integrated VDSL modem remains idle and unutilized when operating in pure router/fiber mode."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "avm-fritzbox-4060",
+      "manufacturer": "AVM",
+      "model": "FRITZ!Box 4060",
+      "hardwareRevision": null,
+      "regionVariant": "EU",
+      "category": "router",
+      "releaseYear": 2022,
+      "msrpUsd": 259.00,
+      "description": "Tri-band Wi-Fi 6 router with 2.5 GbE WAN, DECT phone base, and Qualcomm quad-core architecture designed for fiber ONT connections.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 2500, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 1000, "count": 3, "type": "rj45" }],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": false
+      },
+      "hardware": {
+        "socManufacturer": "Qualcomm",
+        "socModel": "IPQ8072A",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 2200,
+        "ramMb": 1024,
+        "flashMb": 4096,
+        "usbPorts": [{ "standard": "usb-3.0", "count": 1 }]
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 1200, "channelWidthMhz": [20, 40], "spatialStreams": "4x4" },
+          { "band": "5GHz-1", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80], "spatialStreams": "4x4" },
+          { "band": "5GHz-2", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80], "spatialStreams": "4x4" }
+        ],
+        "maxTheoreticalPhyMbps": 6004,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 920,
+          "midRange5m": 760,
+          "wallObstruction10m": 410
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "FRITZ!Mesh" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "FRITZ!OS",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["fq_codel"], "maxSqmThroughputMbps": 850 },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": false, "openVpnClient": false },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "AVM FRITZ!Box 4060 Official Technical Specifications",
+          "url": "https://avm.de/produkte/fritzbox/fritzbox-4060/technische-daten/",
+          "publisher": "AVM Computersysteme Vertriebs GmbH",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "software"]
+        },
+        {
+          "title": "Router-FAQ Hardware Database: FRITZ!Box 4060",
+          "url": "https://www.router-faq.de/?id=fbinfo&hwf=fb4060",
+          "publisher": "Router-FAQ.de",
+          "type": "regulatory-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "interfaces"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Provides only 3 LAN Gigabit ports; households with multiple wired devices require an auxiliary network switch.",
+        "5 GHz radios do not support 160 MHz channel width, capping individual client link speeds to 1201 Mbps on 2x2 clients."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "avm-fritzbox-5590-fiber",
+      "manufacturer": "AVM",
+      "model": "FRITZ!Box 5590 Fiber",
+      "hardwareRevision": null,
+      "regionVariant": "EU",
+      "category": "gateway",
+      "releaseYear": 2022,
+      "msrpUsd": 369.00,
+      "description": "All-in-one optical fiber gateway with modular SFP cage (GPON/AON), 2.5 GbE port, and Wi-Fi 6 4x4 MIMO.",
+      "interfaces": {
+        "wanPorts": [
+          { "speedMbps": 2500, "type": "sfp+" },
+          { "speedMbps": 2500, "type": "rj45" }
+        ],
+        "lanPorts": [
+          { "speedMbps": 2500, "count": 1, "type": "rj45" },
+          { "speedMbps": 1000, "count": 4, "type": "rj45" }
+        ],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": false
+      },
+      "hardware": {
+        "socManufacturer": "Broadcom",
+        "socModel": "BCM68580",
+        "cpuArchitecture": "ARMv8-A (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 1500,
+        "ramMb": 1024,
+        "flashMb": 512,
+        "usbPorts": [{ "standard": "usb-3.0", "count": 2 }]
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 1200, "channelWidthMhz": [20, 40], "spatialStreams": "4x4" },
+          { "band": "5GHz", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "4x4" }
+        ],
+        "maxTheoreticalPhyMbps": 3602,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 910,
+          "midRange5m": 730,
+          "wallObstruction10m": 370
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "FRITZ!Mesh" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "FRITZ!OS",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["fq_codel"], "maxSqmThroughputMbps": 900 },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": false, "openVpnClient": false },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "AVM FRITZ!Box 5590 Fiber Technical Specifications",
+          "url": "https://avm.de/produkte/fritzbox/fritzbox-5590-fiber/technische-daten/",
+          "publisher": "AVM Computersysteme Vertriebs GmbH",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "software"]
+        },
+        {
+          "title": "Router-FAQ Hardware Database: FRITZ!Box 5590 Fiber",
+          "url": "https://www.router-faq.de/?id=fbinfo&hwf=fb5590fiber",
+          "publisher": "Router-FAQ.de",
+          "type": "regulatory-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "interfaces"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "SFP fiber transceiver bay requires AVM-certified GPON/AON optics; compatibility with third-party XGS-PON modules is provider-restricted.",
+        "Multi-gigabit port acts either as 2.5 GbE WAN or LAN, but cannot fulfill both roles concurrently."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "avm-fritzbox-6690-cable",
+      "manufacturer": "AVM",
+      "model": "FRITZ!Box 6690 Cable",
+      "hardwareRevision": null,
+      "regionVariant": "EU",
+      "category": "gateway",
+      "releaseYear": 2022,
+      "msrpUsd": 339.00,
+      "description": "DOCSIS 3.1 cable gateway with 2x2 OFDM channel bonding, 2.5 GbE LAN port, and 4x4 Wi-Fi 6.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 2000, "type": "coax" }],
+        "lanPorts": [
+          { "speedMbps": 2500, "count": 1, "type": "rj45" },
+          { "speedMbps": 1000, "count": 3, "type": "rj45" }
+        ],
+        "wanLanAutoSensing": false,
+        "linkAggregationSupported": false
+      },
+      "hardware": {
+        "socManufacturer": "MaxLinear",
+        "socModel": "Puma 7",
+        "cpuArchitecture": "Intel Atom / x86",
+        "cpuCores": 4,
+        "cpuClockMhz": 1200,
+        "ramMb": 1024,
+        "flashMb": 512,
+        "usbPorts": [{ "standard": "usb-3.0", "count": 2 }]
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 1200, "channelWidthMhz": [20, 40], "spatialStreams": "4x4" },
+          { "band": "5GHz", "maxPhyRateMbps": 4804, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "4x4" }
+        ],
+        "maxTheoreticalPhyMbps": 6004,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 940,
+          "midRange5m": 780,
+          "wallObstruction10m": 420
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "FRITZ!Mesh" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "FRITZ!OS",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["fq_codel"], "maxSqmThroughputMbps": 800 },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": true, "wireguardClient": true, "openVpnServer": false, "openVpnClient": false },
+        "ipv6Supported": true,
+        "vlanSupported": true,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "AVM FRITZ!Box 6690 Cable Official Technical Specifications",
+          "url": "https://avm.de/produkte/fritzbox/fritzbox-6690-cable/technische-daten/",
+          "publisher": "AVM Computersysteme Vertriebs GmbH",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "software"]
+        },
+        {
+          "title": "Router-FAQ Hardware Database: FRITZ!Box 6690 Cable",
+          "url": "https://www.router-faq.de/?id=fbinfo&hwf=fb6690cable",
+          "publisher": "Router-FAQ.de",
+          "type": "regulatory-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "interfaces"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Retail activation requires provisioning the modem's CM-MAC address and certificate with the regional cable operator.",
+        "Contains 3 Gigabit LAN ports alongside the single 2.5 GbE port."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "eero-6-plus",
+      "manufacturer": "eero",
+      "model": "eero 6+",
+      "hardwareRevision": "R010001",
+      "regionVariant": "Global",
+      "category": "mesh-system",
+      "releaseYear": 2022,
+      "msrpUsd": 139.99,
+      "description": "Dual-band Wi-Fi 6 mesh system with 160 MHz channel support, dual Gigabit Ethernet ports, and Zigbee/Thread smart hub.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 1000, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 1000, "count": 1, "type": "rj45" }],
+        "wanLanAutoSensing": true,
+        "linkAggregationSupported": false
+      },
+      "hardware": {
+        "socManufacturer": "Qualcomm",
+        "socModel": "IPQ5018",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 2,
+        "cpuClockMhz": 1000,
+        "ramMb": 512,
+        "flashMb": 4096,
+        "usbPorts": []
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 574, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "2x2" }
+        ],
+        "maxTheoreticalPhyMbps": 2976,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 840,
+          "midRange5m": 620,
+          "wallObstruction10m": 290
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "eero TrueMesh" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "eeroOS",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["cake"], "maxSqmThroughputMbps": 850 },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": false, "wireguardClient": false, "openVpnServer": false, "openVpnClient": false },
+        "ipv6Supported": true,
+        "vlanSupported": false,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "Amazon eero 6+ Official Specifications",
+          "url": "https://eero.com/shop/eero-6-plus",
+          "publisher": "Amazon.com, Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "software"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization 2AEM4-41121",
+          "url": "https://fccid.io/2AEM4-41121",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Requires active cloud connection and mobile app for setup and management; local web management interface is unsupported.",
+        "Manual Wi-Fi channel selection and advanced routing options (such as custom DNS for individual VLANs) are unavailable."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "eero-pro-6e",
+      "manufacturer": "eero",
+      "model": "eero Pro 6E",
+      "hardwareRevision": "S010001",
+      "regionVariant": "Global",
+      "category": "mesh-system",
+      "releaseYear": 2022,
+      "msrpUsd": 249.99,
+      "description": "Tri-band Wi-Fi 6E whole-home mesh system with 2.5 GbE auto-sensing port and 6 GHz spectrum support.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 2500, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 1000, "count": 1, "type": "rj45" }],
+        "wanLanAutoSensing": true,
+        "linkAggregationSupported": false
+      },
+      "hardware": {
+        "socManufacturer": "Qualcomm",
+        "socModel": "IPQ5018",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 2,
+        "cpuClockMhz": 1000,
+        "ramMb": 1024,
+        "flashMb": 4096,
+        "usbPorts": []
+      },
+      "wireless": {
+        "generation": "wifi-6e",
+        "bands": ["2.4GHz", "5GHz", "6GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 574, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "2x2" },
+          { "band": "6GHz", "maxPhyRateMbps": 2402, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "2x2" }
+        ],
+        "maxTheoreticalPhyMbps": 5378,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 1280,
+          "midRange5m": 840,
+          "wallObstruction10m": 360
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "eero TrueMesh" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "eeroOS",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["cake"], "maxSqmThroughputMbps": 850 },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": false, "wireguardClient": false, "openVpnServer": false, "openVpnClient": false },
+        "ipv6Supported": true,
+        "vlanSupported": false,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "Amazon eero Pro 6E Technical Specifications",
+          "url": "https://eero.com/shop/eero-pro-6e",
+          "publisher": "Amazon.com, Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "software"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization 2AEM4-71221",
+          "url": "https://fccid.io/2AEM4-71221",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Only one 2.5 GbE port per unit; if connected to a 2.5 Gbps broadband ONT, all downstream wired LAN clients are limited to 1 Gbps.",
+        "6 GHz signal range through concrete or brick walls drops rapidly compared to 5 GHz."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "eero-max-7",
+      "manufacturer": "eero",
+      "model": "eero Max 7",
+      "hardwareRevision": "T010001",
+      "regionVariant": "Global",
+      "category": "mesh-system",
+      "releaseYear": 2023,
+      "msrpUsd": 599.99,
+      "description": "Flagship tri-band Wi-Fi 7 mesh system with dual 10 GbE ports, dual 2.5 GbE ports, and 320 MHz channel width on 6 GHz.",
+      "interfaces": {
+        "wanPorts": [
+          { "speedMbps": 10000, "type": "rj45" },
+          { "speedMbps": 2500, "type": "rj45" }
+        ],
+        "lanPorts": [
+          { "speedMbps": 10000, "count": 1, "type": "rj45" },
+          { "speedMbps": 2500, "count": 2, "type": "rj45" }
+        ],
+        "wanLanAutoSensing": true,
+        "linkAggregationSupported": false
+      },
+      "hardware": {
+        "socManufacturer": "Qualcomm",
+        "socModel": "IPQ9574 (Networking Pro 1620)",
+        "cpuArchitecture": "ARM Cortex-A73 (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 2200,
+        "ramMb": 2048,
+        "flashMb": 4096,
+        "usbPorts": []
+      },
+      "wireless": {
+        "generation": "wifi-7",
+        "bands": ["2.4GHz", "5GHz", "6GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 688, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz", "maxPhyRateMbps": 8648, "channelWidthMhz": [20, 40, 80, 160], "spatialStreams": "4x4" },
+          { "band": "6GHz", "maxPhyRateMbps": 11529, "channelWidthMhz": [20, 40, 80, 160, 320], "spatialStreams": "4x4" }
+        ],
+        "maxTheoreticalPhyMbps": 20865,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 3350,
+          "midRange5m": 2450,
+          "wallObstruction10m": 920
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "eero TrueMesh" },
+        "dfsSupported": true
+      },
+      "software": {
+        "firmwareEcosystem": "eeroOS",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["cake"], "maxSqmThroughputMbps": 2500 },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": false, "wireguardClient": false, "openVpnServer": false, "openVpnClient": false },
+        "ipv6Supported": true,
+        "vlanSupported": false,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "Amazon eero Max 7 Official Specifications",
+          "url": "https://eero.com/shop/eero-max-7",
+          "publisher": "Amazon.com, Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "software"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization 2AEM4-61722",
+          "url": "https://fccid.io/2AEM4-61722",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Premium price point; full functionality requires Amazon account login and mobile app dependency.",
+        "Does not expose local SSH access, web portal, or custom route tables."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    },
+    {
+      "id": "eero-6",
+      "manufacturer": "eero",
+      "model": "eero 6",
+      "hardwareRevision": "N010001",
+      "regionVariant": "Global",
+      "category": "mesh-system",
+      "releaseYear": 2020,
+      "msrpUsd": 89.99,
+      "description": "Entry-level dual-band Wi-Fi 6 mesh router with dual auto-sensing Gigabit ports and built-in Zigbee hub.",
+      "interfaces": {
+        "wanPorts": [{ "speedMbps": 1000, "type": "rj45" }],
+        "lanPorts": [{ "speedMbps": 1000, "count": 1, "type": "rj45" }],
+        "wanLanAutoSensing": true,
+        "linkAggregationSupported": false
+      },
+      "hardware": {
+        "socManufacturer": "Qualcomm",
+        "socModel": "IPQ6000",
+        "cpuArchitecture": "ARM Cortex-A53 (64-bit)",
+        "cpuCores": 4,
+        "cpuClockMhz": 1200,
+        "ramMb": 512,
+        "flashMb": 4096,
+        "usbPorts": []
+      },
+      "wireless": {
+        "generation": "wifi-6",
+        "bands": ["2.4GHz", "5GHz"],
+        "bandConfigs": [
+          { "band": "2.4GHz", "maxPhyRateMbps": 574, "channelWidthMhz": [20, 40], "spatialStreams": "2x2" },
+          { "band": "5GHz", "maxPhyRateMbps": 1201, "channelWidthMhz": [20, 40, 80], "spatialStreams": "2x2" }
+        ],
+        "maxTheoreticalPhyMbps": 1775,
+        "testedRealWorldThroughputMbps": {
+          "closeRange1m": 680,
+          "midRange5m": 490,
+          "wallObstruction10m": 240
+        },
+        "mimo": { "muMimo": true, "ofdma": true, "beamforming": true },
+        "security": { "wpa2": true, "wpa3": true },
+        "meshSupport": { "supported": true, "ecosystem": "eero TrueMesh" },
+        "dfsSupported": false
+      },
+      "software": {
+        "firmwareEcosystem": "eeroOS",
+        "sqmSupport": { "capable": true, "algorithmsSupported": ["cake"], "maxSqmThroughputMbps": 500 },
+        "openSourceFirmwareSupport": { "openwrt": "unsupported", "ddwrt": "unsupported" },
+        "vpnSupport": { "wireguardServer": false, "wireguardClient": false, "openVpnServer": false, "openVpnClient": false },
+        "ipv6Supported": true,
+        "vlanSupported": false,
+        "guestNetworkSupported": true,
+        "knownVulnerabilities": []
+      },
+      "sources": [
+        {
+          "title": "Amazon eero 6 Technical Specifications",
+          "url": "https://eero.com/shop/eero-6",
+          "publisher": "Amazon.com, Inc.",
+          "type": "manufacturer-specs",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["interfaces", "wireless", "software"]
+        },
+        {
+          "title": "FCC Grant of Equipment Authorization 2AEM4-21111",
+          "url": "https://fccid.io/2AEM4-21111",
+          "publisher": "Federal Communications Commission",
+          "type": "fcc-filing",
+          "verifiedDate": "2026-03-15",
+          "supportedFields": ["hardware", "wireless"]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verificationDate": "2026-03-15",
+        "confidence": "high",
+        "verifiedBy": "NetDetect Technical Research Group"
+      },
+      "knownLimitations": [
+        "Does not support 160 MHz channel width or DFS channels; 5 GHz band maximum channel width is 80 MHz.",
+        "Dual-band design shares wireless capacity across clients and mesh inter-node backhaul."
+      ],
+      "lastVerifiedDate": "2026-03-15"
+    }
+  ]
+}
+

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NetDetect — Free Privacy-First Internet Diagnostics & Network Intelligence</title>
+    <meta name="description" content="NetDetect is a free, privacy-first, multilingual internet diagnostics and network intelligence platform. Understand your internet, inspect your equipment, and optimize your network." />
+    
+    <!-- Canonical & SEO -->
+    <link rel="canonical" href="https://netdetect.org/" />
+    
+    <!-- Open Graph / Meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://netdetect.org/" />
+    <meta property="og:title" content="NetDetect — Understand. Diagnose. Optimize. Upgrade." />
+    <meta property="og:description" content="Free, privacy-first network diagnostics, Wi-Fi inspection, and transparent hardware recommendations." />
+    <meta property="og:site_name" content="NetDetect" />
+    <meta property="og:image" content="https://netdetect.org/favicon.svg" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="NetDetect — Privacy-First Internet Diagnostics" />
+    <meta name="twitter:description" content="Free, client-side network diagnostics, loaded latency (bufferbloat) analysis, Wi-Fi inspection, and topology mapping." />
+    <meta name="twitter:image" content="https://netdetect.org/favicon.svg" />
+    
+    <!-- Multilingual Alternates -->
+    <link rel="alternate" hreflang="x-default" href="https://netdetect.org/" />
+    <link rel="alternate" hreflang="en" href="https://netdetect.org/?lang=en" />
+    <link rel="alternate" hreflang="es" href="https://netdetect.org/?lang=es" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://netdetect.org/?lang=zh-Hans" />
+    <link rel="alternate" hreflang="ar" href="https://netdetect.org/?lang=ar" />
+    <link rel="alternate" hreflang="fr" href="https://netdetect.org/?lang=fr" />
+    <link rel="alternate" hreflang="hi" href="https://netdetect.org/?lang=hi" />
+    <link rel="alternate" hreflang="bn" href="https://netdetect.org/?lang=bn" />
+    <link rel="alternate" hreflang="pt-BR" href="https://netdetect.org/?lang=pt-BR" />
+    <link rel="alternate" hreflang="id" href="https://netdetect.org/?lang=id" />
+    <link rel="alternate" hreflang="ur" href="https://netdetect.org/?lang=ur" />
+
+    <!-- Structured Data (JSON-LD) for SEO, GEO & AEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://netdetect.org/#website",
+          "url": "https://netdetect.org/",
+          "name": "NetDetect",
+          "description": "Free, privacy-first, client-side internet diagnostics and network intelligence platform.",
+          "inLanguage": ["en", "es", "zh-Hans", "ar", "fr", "hi", "bn", "pt-BR", "id", "ur"]
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://netdetect.org/#webapplication",
+          "url": "https://netdetect.org/",
+          "name": "NetDetect",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires WebRTC and modern browser APIs",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "featureList": [
+            "Loaded Latency and Bufferbloat Analysis",
+            "RFC 3550 DataChannel Jitter & Packet Loss Measurement",
+            "Passive Router Config & Equipment Inspector",
+            "Equipment Upgrade Advisor",
+            "Network Inventory & Topology Mapper"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://netdetect.org/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why do speed tests vary between providers and times of day?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Speed tests measure network conditions at a specific instant along a specific route. Variance stems from local Wi-Fi congestion, ISP transit peering routes, and server load."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is Bufferbloat and why does it cause gaming lag and video stuttering?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Bufferbloat occurs when network equipment excessively buffers packets during high-bandwidth transfers, causing latency spikes that disrupt real-time interactive traffic."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does NetDetect preserve privacy during network diagnostic tests?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "NetDetect executes measurements directly in browser memory without tracking cookies, account registration, or selling IP telemetry. Router configs are parsed entirely client-side via Web Workers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the practical difference between Wi-Fi 6, Wi-Fi 6E, and Wi-Fi 7?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Wi-Fi 6 operates on 2.4 GHz and 5 GHz with OFDMA. Wi-Fi 6E introduces clean 6 GHz spectrum. Wi-Fi 7 adds 320 MHz channels and Multi-Link Operation (MLO) for ultra-low latency."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can any website automatically discover all devices connected to my router?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Browser sandbox security and the Same-Origin Policy (SOP) strictly prevent web pages from scanning private RFC 1918 subnets without user authorization."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    
+    <!-- Technical & Accessibility: Warm Atelier Theme Color -->
+    <meta name="theme-color" content="#F8F7F4" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- Google Fonts: Inter (Body & Headings) and JetBrains Mono (Technical/IPs) with font-display: swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-nd-bg text-nd-text font-sans antialiased selection:bg-nd-teal/20">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

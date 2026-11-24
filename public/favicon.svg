@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#F2EBDD"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#DDD3C1" stroke-width="2"/>
+  <!-- Network Concentric Arcs -->
+  <path d="M14 22C24.5 11.5 39.5 11.5 50 22" stroke="#287A72" stroke-width="5" stroke-linecap="round"/>
+  <path d="M21 30C27.5 23.5 36.5 23.5 43 30" stroke="#287A72" stroke-width="5" stroke-linecap="round"/>
+  <path d="M28 38C30.5 35.5 33.5 35.5 36 38" stroke="#287A72" stroke-width="5" stroke-linecap="round"/>
+  <!-- Central Pulse Node -->
+  <circle cx="32" cy="46" r="6" fill="#C28A43"/>
+</svg>

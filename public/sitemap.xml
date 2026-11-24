@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://netdetect.org/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netdetect.org/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netdetect.org/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://netdetect.org/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://netdetect.org/?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://netdetect.org/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://netdetect.org/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://netdetect.org/?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://netdetect.org/?lang=bn"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://netdetect.org/?lang=pt-BR"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://netdetect.org/?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://netdetect.org/?lang=ur"/>
+  </url>
+</urlset>

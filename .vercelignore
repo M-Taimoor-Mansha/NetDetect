@@ -1,0 +1,31 @@
+# Dependencies & Build Output
+node_modules
+dist
+dist-ssr
+
+# Go Measurement Server (Backend component, not part of frontend SPA)
+server/
+
+# Test Suites & Artifacts
+test-results/
+e2e/
+playwright-report/
+
+# Skills, Documentation & Helper Scripts
+.agents/
+docs/
+scripts/
+
+# Local Environment Variables & Secrets
+.env
+.env*.local
+.env.development
+.env.test
+.env.production
+.vercel
+
+# System Files & Logs
+*.log
+npm-debug.log*
+.DS_Store
+*.exe
