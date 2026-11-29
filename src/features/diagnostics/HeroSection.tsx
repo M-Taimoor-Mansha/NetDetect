@@ -75,7 +75,7 @@ export const HeroSection: FC<HeroSectionProps> = ({ onStartDiagnostics }) => {
   };
 
   return (
-    <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 border-b border-nd-border bg-nd-bg">
+    <section className="relative pt-12 pb-10 md:pt-16 md:pb-14 border-b border-nd-border bg-nd-bg">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Product Value Proposition */}

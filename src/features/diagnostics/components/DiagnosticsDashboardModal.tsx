@@ -4,7 +4,7 @@
  * Phase 2 Stage 2.4
  */
 
-import { useCallback, useEffect, useState, type FC } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState, type FC, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { X } from 'lucide-react';
 import { DiagnosticsDashboard } from './DiagnosticsDashboard.tsx';
 import type { FullDiagnosticReport } from '../types/dashboard.ts';
@@ -25,13 +25,27 @@ export const DiagnosticsDashboardModal: FC<DiagnosticsDashboardModalProps> = ({
    * dismissal via Escape, backdrop click, or the ✕ button.
    */
   const [testBusy, setTestBusy] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const handleRequestClose = useCallback(() => {
     if (testBusy) return; // Block close while test is running
     onClose();
   }, [testBusy, onClose]);
 
-  useEffect(() => {
+  const handleDialogKeyDown = useCallback(
+    (e: ReactKeyboardEvent<HTMLDivElement>) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        handleRequestClose();
+      }
+    },
+    [handleRequestClose],
+  );
+
+  // Use useLayoutEffect so the Escape listener and focus transfer are attached
+  // synchronously on commit before paint, preventing any post-mount race.
+  useLayoutEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         handleRequestClose();
@@ -49,15 +63,32 @@ export const DiagnosticsDashboardModal: FC<DiagnosticsDashboardModalProps> = ({
     };
   }, [isOpen, handleRequestClose]);
 
+  // Manage focus entry and restoration on open/close
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    dialogRef.current?.focus({ preventScroll: true });
+
+    return () => {
+      const prev = previousFocusRef.current;
+      if (prev && prev.isConnected) {
+        prev.focus({ preventScroll: true });
+      }
+    };
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-nd-text/45 backdrop-blur-xs transition-opacity duration-200 overflow-y-auto"
+      ref={dialogRef}
+      tabIndex={-1}
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-nd-text/45 backdrop-blur-xs transition-opacity duration-200 overflow-y-auto outline-none"
       role="dialog"
       aria-modal="true"
       aria-labelledby="diagnostics-modal-title"
       onClick={handleRequestClose}
+      onKeyDown={handleDialogKeyDown}
     >
       <div
         className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-xl bg-nd-bg border border-nd-border shadow-2xl relative my-auto"

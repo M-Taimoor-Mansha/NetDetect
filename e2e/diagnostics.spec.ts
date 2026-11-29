@@ -588,4 +588,107 @@ test.describe('NetDetect Consumer Diagnostics Dashboard E2E', () => {
     await expect(page.getByText(/Run Test Again/i).first()).toBeVisible({ timeout: 25000 });
     await expect(page.getByText(/1 Run Saved/i).first()).toBeVisible({ timeout: 5000 });
   });
+
+  // 16. Desktop navigation single-line layout & responsive drawer transition
+  test('16. renders single-line desktop navigation at 1440px/1280px and transitions cleanly at compact widths', async ({ page }) => {
+    for (const width of [1440, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/');
+
+      const desktopNav = page.getByRole('navigation', { name: 'Main Navigation' });
+      await expect(desktopNav).toBeVisible();
+
+      const navLinks = desktopNav.locator('a');
+      const count = await navLinks.count();
+      expect(count).toBeGreaterThanOrEqual(6);
+
+      for (let i = 0; i < count; i++) {
+        const box = await navLinks.nth(i).boundingBox();
+        expect(box).not.toBeNull();
+        // Single-line nav links at 13px font + py-1.5 should never wrap onto 2 lines (> 36px)
+        expect(box!.height).toBeLessThanOrEqual(36);
+      }
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+      expect(overflow).toBe(false);
+    }
+
+    for (const viewport of [
+      { width: 1024, height: 768 },
+      { width: 768, height: 1024 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto('/');
+
+      const desktopNav = page.getByRole('navigation', { name: 'Main Navigation' });
+      await expect(desktopNav).not.toBeVisible();
+
+      const menuToggle = page.getByRole('button', { name: /Open navigation menu/i });
+      await expect(menuToggle).toBeVisible();
+      await menuToggle.click();
+
+      await expect(page.getByRole('button', { name: /Close navigation menu/i })).toBeVisible();
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+      expect(overflow).toBe(false);
+    }
+  });
+
+  // 17. Telemetry readability without truncation across desktop, tablet, and mobile
+  test('17. displays full ConnectionInfoBar telemetry labels without ellipsis clipping', async ({ page }) => {
+    for (const viewport of [
+      { width: 1440, height: 900 },
+      { width: 768, height: 1024 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto('/');
+
+      const diagnosticsSection = page.locator('section#diagnostics');
+      const protocolLabel = diagnosticsSection.getByText(/Protocol: HTTP\/1\.1 or HTTP\/2|ALPN:/i).first();
+      const webrtcLabel = diagnosticsSection.getByText(/WebRTC: Ready for UDP probing/i).first();
+
+      await expect(protocolLabel).toBeVisible();
+      await expect(webrtcLabel).toBeVisible();
+
+      const isProtocolClipped = await protocolLabel.evaluate((el) => {
+        const style = window.getComputedStyle(el);
+        return style.textOverflow === 'ellipsis' || el.scrollWidth > el.clientWidth + 1;
+      });
+      const isWebrtcClipped = await webrtcLabel.evaluate((el) => {
+        const style = window.getComputedStyle(el);
+        return style.textOverflow === 'ellipsis' || el.scrollWidth > el.clientWidth + 1;
+      });
+
+      expect(isProtocolClipped).toBe(false);
+      expect(isWebrtcClipped).toBe(false);
+    }
+  });
+
+  // 18. Arabic and Urdu RTL layout integrity
+  test('18. switches to Arabic and Urdu with dir=rtl and zero horizontal overflow', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+
+    for (const langPattern of [/العربية/, /اردو/]) {
+      const langButton = page.getByRole('button', { name: /Select interface language/i });
+      await langButton.click();
+
+      const menuItem = page.getByRole('menuitem', { name: langPattern });
+      await menuItem.click();
+
+      const dir = await page.evaluate(() => document.documentElement.dir);
+      expect(dir).toBe('rtl');
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+      expect(overflow).toBe(false);
+    }
+  });
 });

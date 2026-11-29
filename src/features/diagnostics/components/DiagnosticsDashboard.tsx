@@ -246,6 +246,7 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
       {/* Unconfigured Node Banner: shown in production when VITE_NETDETECT_NODE_URL is unset */}
       {nodeUnconfigured && (
         <div
+          id="node-unconfigured-notice"
           role="status"
           aria-live="polite"
           className="flex items-start gap-3 p-4 rounded-lg bg-nd-amber-subtle/40 border border-nd-amber/40 text-sm"
@@ -300,9 +301,13 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
                 variant="primary"
                 size="lg"
                 onClick={startTest}
+                disabled={nodeUnconfigured}
+                aria-describedby={nodeUnconfigured ? 'node-unconfigured-notice' : undefined}
               >
                 <Play className="w-4 h-4 mr-2 fill-current" />
-                {state === 'completed' || state === 'partially-completed'
+                {nodeUnconfigured
+                  ? 'Measurement Node Required'
+                  : state === 'completed' || state === 'partially-completed'
                   ? 'Run Test Again'
                   : 'Start Diagnostic Test'}
               </Button>

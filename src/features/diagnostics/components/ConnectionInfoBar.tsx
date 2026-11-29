@@ -33,27 +33,33 @@ export const ConnectionInfoBar: FC<ConnectionInfoBarProps> = ({
         <span>Connection & Environment Telemetry:</span>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1 text-nd-text font-mono">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-nd-text font-mono">
         {/* Node Endpoint */}
-        <div className="flex items-center gap-2 bg-nd-surface px-2.5 py-1.5 rounded-lg border border-nd-border-subtle">
+        <div className="flex items-center gap-2 min-w-0 bg-nd-surface px-3 py-2 rounded-lg border border-nd-border-subtle">
           <Server className="w-3.5 h-3.5 text-nd-teal shrink-0" />
-          <span className="truncate" title={`Node: ${nodeUrl}`}>
+          <span className="min-w-0 break-words leading-snug" title={`Node: ${nodeUrl}`}>
             Node: {nodeUrl.replace(/^https?:\/\//, '')}
           </span>
         </div>
 
         {/* ALPN Protocol */}
-        <div className="flex items-center gap-2 bg-nd-surface px-2.5 py-1.5 rounded-lg border border-nd-border-subtle">
+        <div className="flex items-center gap-2 min-w-0 bg-nd-surface px-3 py-2 rounded-lg border border-nd-border-subtle">
           <ShieldCheck className="w-3.5 h-3.5 text-nd-teal shrink-0" />
-          <span className="truncate">
+          <span
+            className="min-w-0 break-words leading-snug"
+            title={env.protocol ? env.protocol : 'Protocol: HTTP/1.1 or HTTP/2'}
+          >
             {env.protocol ? env.protocol : 'Protocol: HTTP/1.1 or HTTP/2'}
           </span>
         </div>
 
         {/* WebRTC UDP Status */}
-        <div className="flex items-center gap-2 bg-nd-surface px-2.5 py-1.5 rounded-lg border border-nd-border-subtle">
+        <div className="flex items-center gap-2 min-w-0 bg-nd-surface px-3 py-2 rounded-lg border border-nd-border-subtle">
           <Radio className="w-3.5 h-3.5 text-nd-teal shrink-0" />
-          <span className="truncate">
+          <span
+            className="min-w-0 break-words leading-snug"
+            title={webrtcInfo ? webrtcInfo.statusText : 'WebRTC: Ready for UDP probing'}
+          >
             {webrtcInfo
               ? webrtcInfo.statusText
               : 'WebRTC: Ready for UDP probing'}
@@ -61,9 +67,12 @@ export const ConnectionInfoBar: FC<ConnectionInfoBarProps> = ({
         </div>
 
         {/* Browser Connection Estimate (Disclosed) */}
-        <div className="flex items-center gap-2 bg-nd-surface px-2.5 py-1.5 rounded-lg border border-nd-border-subtle">
+        <div className="flex items-center gap-2 min-w-0 bg-nd-surface px-3 py-2 rounded-lg border border-nd-border-subtle">
           <Wifi className="w-3.5 h-3.5 text-nd-amber shrink-0" />
-          <span className="truncate text-nd-text-secondary" title={env.downlinkEstimate ?? 'Browser API estimate unavailable'}>
+          <span
+            className="min-w-0 break-words leading-snug text-nd-text-secondary"
+            title={env.downlinkEstimate ?? 'Browser API estimate unavailable'}
+          >
             {env.downlinkEstimate ?? (env.effectiveType ? `${env.effectiveType} estimate` : 'Browser API: Sandbox')}
           </span>
         </div>

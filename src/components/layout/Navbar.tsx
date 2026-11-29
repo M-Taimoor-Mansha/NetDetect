@@ -58,11 +58,11 @@ export const Navbar: FC<NavbarProps> = ({ onOpenTestModal }) => {
   return (
     <>
       <header className="sticky top-0 z-40 w-full bg-nd-bg/95 border-b border-nd-border transition-colors">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
           {/* Brand */}
           <a
             href="#"
-            className="flex items-center gap-2.5 group focus-visible:outline-2 focus-visible:outline-nd-forest rounded"
+            className="flex items-center gap-2.5 shrink-0 group focus-visible:outline-2 focus-visible:outline-nd-forest rounded"
             aria-label="NetDetect Homepage"
           >
             <div className="w-8 h-8 rounded-md bg-nd-forest flex items-center justify-center">
@@ -87,12 +87,12 @@ export const Navbar: FC<NavbarProps> = ({ onOpenTestModal }) => {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main Navigation">
+          <nav className="hidden min-[1260px]:flex items-center gap-0.5 min-w-0" aria-label="Main Navigation">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="px-3 py-1.5 text-[13px] font-medium text-nd-text-secondary hover:text-nd-text rounded-md transition-colors"
+                className="px-2.5 xl:px-3 py-1.5 text-[13px] font-medium whitespace-nowrap shrink-0 text-nd-text-secondary hover:text-nd-text rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-nd-forest"
               >
                 {link.label}
               </a>
@@ -100,7 +100,7 @@ export const Navbar: FC<NavbarProps> = ({ onOpenTestModal }) => {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {/* Language Selector */}
             <div className="relative" ref={langMenuRef}>
               <button
@@ -159,21 +159,23 @@ export const Navbar: FC<NavbarProps> = ({ onOpenTestModal }) => {
             </div>
 
             {/* CTA */}
-            <Button
-              variant="forest"
-              size="sm"
-              onClick={onOpenTestModal}
-              className="hidden sm:inline-flex"
-            >
-              <Activity className="w-3.5 h-3.5 me-1" />
-              <span>{t.nav.testInternetBtn}</span>
-            </Button>
+            <div className="hidden sm:block">
+              <Button
+                variant="forest"
+                size="sm"
+                onClick={onOpenTestModal}
+                className="whitespace-nowrap"
+              >
+                <Activity className="w-3.5 h-3.5 me-1 shrink-0" />
+                <span>{t.nav.testInternetBtn}</span>
+              </Button>
+            </div>
 
             {/* Mobile Menu Toggle */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-md text-nd-text-secondary hover:bg-nd-surface hover:text-nd-text focus-visible:outline-2 focus-visible:outline-nd-forest cursor-pointer"
+              className="min-[1260px]:hidden p-2 rounded-md text-nd-text-secondary hover:bg-nd-surface hover:text-nd-text focus-visible:outline-2 focus-visible:outline-nd-forest cursor-pointer"
               aria-label={mobileMenuOpen ? t.nav.mobileMenuClose : t.nav.mobileMenuOpen}
               aria-expanded={mobileMenuOpen}
             >
@@ -184,7 +186,7 @@ export const Navbar: FC<NavbarProps> = ({ onOpenTestModal }) => {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-nd-border bg-nd-surface px-4 pt-2 pb-4 space-y-2">
+          <div className="min-[1260px]:hidden border-t border-nd-border bg-nd-surface px-4 pt-2 pb-4 space-y-2">
             <nav className="flex flex-col space-y-0.5">
               {navLinks.map((link) => (
                 <a
