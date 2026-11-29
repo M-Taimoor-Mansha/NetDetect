@@ -202,6 +202,13 @@ export function saveHistoryRecord(
       LOCAL_STORAGE_HISTORY_KEY,
       JSON.stringify(updated)
     );
+    if (
+      typeof window !== 'undefined' &&
+      typeof window.dispatchEvent === 'function' &&
+      typeof CustomEvent !== 'undefined'
+    ) {
+      window.dispatchEvent(new CustomEvent('nd:history-updated'));
+    }
 
     return { success: true };
   } catch (err: unknown) {
@@ -213,6 +220,13 @@ export function saveHistoryRecord(
         LOCAL_STORAGE_HISTORY_KEY,
         JSON.stringify(trimmed)
       );
+      if (
+        typeof window !== 'undefined' &&
+        typeof window.dispatchEvent === 'function' &&
+        typeof CustomEvent !== 'undefined'
+      ) {
+        window.dispatchEvent(new CustomEvent('nd:history-updated'));
+      }
       return { success: true };
     } catch {
       return {

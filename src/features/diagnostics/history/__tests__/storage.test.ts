@@ -267,5 +267,78 @@ describe('Private Local Diagnostic History Storage', () => {
     const records = loadHistoryFromStorage();
     assert.deepStrictEqual(records, []);
   });
+
+  it('dispatches nd:history-updated when browser event APIs exist and stays safe in Node-only environments', () => {
+    const win = (globalThis as unknown as { window: Record<string, unknown> }).window;
+    const origDispatch = win.dispatchEvent;
+    const origCustomEvent = (globalThis as unknown as { CustomEvent?: unknown }).CustomEvent;
+
+    try {
+      // 1. Node-only environment without dispatchEvent / CustomEvent -> no throw
+      delete win.dispatchEvent;
+      const r1: HistoricalDiagnosticRecord = {
+        id: 'nd-event-1',
+        schemaVersion: CURRENT_HISTORY_SCHEMA_VERSION,
+        timestamp: new Date().toISOString(),
+        displayDate: 'Today',
+        nodeEndpoint: 'http://localhost:8080',
+        overallStatus: 'completed',
+        metrics: {
+          downloadMbps: 100,
+          downloadBytes: 1000000,
+          uploadMbps: 50,
+          uploadBytes: 500000,
+          httpRttMs: 12,
+          webrtcRttMs: 14,
+          downlinkJitterMs: 1,
+          uplinkJitterMs: 1,
+          downlinkLossPercent: 0,
+          uplinkLossPercent: 0,
+          transportType: 'udp-srflx',
+          isDirectUdp: true,
+        },
+        readiness: {
+          gamingScore: 95,
+          gamingTier: 'excellent',
+          videoScore: 95,
+          videoTier: 'excellent',
+          confidencePercent: 100,
+        },
+        limitations: [],
+      };
+      const resNoEvent = saveHistoryRecord(r1);
+      assert.strictEqual(resNoEvent.success, true);
+
+      // 2. Browser environment with dispatchEvent & CustomEvent -> dispatches once per save
+      const dispatchedTypes: string[] = [];
+      (globalThis as unknown as { CustomEvent: unknown }).CustomEvent = class MockCustomEvent {
+        type: string;
+        constructor(type: string) {
+          this.type = type;
+        }
+      };
+      win.dispatchEvent = (ev: { type: string }) => {
+        dispatchedTypes.push(ev.type);
+        return true;
+      };
+
+      const resWithEvent = saveHistoryRecord({ ...r1, id: 'nd-event-2' });
+      const resWithEvent2 = saveHistoryRecord({ ...r1, id: 'nd-event-3' });
+      assert.strictEqual(resWithEvent.success, true);
+      assert.strictEqual(resWithEvent2.success, true);
+      assert.deepStrictEqual(dispatchedTypes, ['nd:history-updated', 'nd:history-updated']);
+    } finally {
+      if (origDispatch === undefined) {
+        delete win.dispatchEvent;
+      } else {
+        win.dispatchEvent = origDispatch;
+      }
+      if (origCustomEvent === undefined) {
+        delete (globalThis as unknown as { CustomEvent?: unknown }).CustomEvent;
+      } else {
+        (globalThis as unknown as { CustomEvent: unknown }).CustomEvent = origCustomEvent;
+      }
+    }
+  });
 });
 

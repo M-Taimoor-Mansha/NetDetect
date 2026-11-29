@@ -4,7 +4,7 @@
  * Phase 2 Stage 2.4
  */
 
-import { useState, useMemo, useEffect, type FC } from 'react';
+import { useState, useMemo, useEffect, useRef, type FC } from 'react';
 import {
   Play,
   Square,
@@ -31,7 +31,7 @@ import { BufferbloatCard } from './BufferbloatCard.tsx';
 import { HistorySection } from './HistorySection.tsx';
 import { useDiagnosticsRunner } from '../hooks/useDiagnosticsRunner.ts';
 import type { FullDiagnosticReport } from '../types/dashboard.ts';
-import { getNodeUrl } from '../engine/config.ts';
+import { getNodeUrl, isNodeUnconfigured } from '../engine/config.ts';
 import { evaluateApplicationReadiness } from '../readiness/calculator.ts';
 import { createHistoricalRecordFromReport, saveHistoryRecord } from '../history/storage.ts';
 import { toast } from 'sonner';
@@ -40,12 +40,15 @@ export interface DiagnosticsDashboardProps {
   onClose?: () => void;
   isModalView?: boolean;
   onReportComplete?: (report: FullDiagnosticReport) => void;
+  /** Called with the current busy state so the modal wrapper can guard close events. */
+  onBusyChange?: (busy: boolean) => void;
 }
 
 export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
   onClose,
   isModalView = false,
   onReportComplete,
+  onBusyChange,
 }) => {
   const {
     state,
@@ -59,8 +62,17 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
     setInDepthBufferbloat,
   } = useDiagnosticsRunner();
 
+  const prevBusyRef = useRef(isBusy);
+  useEffect(() => {
+    if (prevBusyRef.current !== isBusy) {
+      prevBusyRef.current = isBusy;
+      onBusyChange?.(isBusy);
+    }
+  }, [isBusy, onBusyChange]);
+
   const [copied, setCopied] = useState(false);
   const nodeUrl = getNodeUrl();
+  const nodeUnconfigured = isNodeUnconfigured();
 
   // Evaluate deterministic application readiness when report is available
   const readiness = useMemo(() => {
@@ -231,6 +243,24 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
 
   return (
     <div className={`space-y-6 ${isModalView ? 'p-1' : 'max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8'}`}>
+      {/* Unconfigured Node Banner: shown in production when VITE_NETDETECT_NODE_URL is unset */}
+      {nodeUnconfigured && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex items-start gap-3 p-4 rounded-lg bg-nd-amber-subtle/40 border border-nd-amber/40 text-sm"
+        >
+          <AlertTriangle className="w-4 h-4 text-nd-amber mt-0.5 shrink-0" />
+          <div className="space-y-0.5">
+            <p className="font-semibold text-nd-text">No Measurement Node Configured</p>
+            <p className="text-nd-text-secondary text-xs leading-relaxed">
+              A NetDetect measurement node URL is required to run diagnostics. Set the{' '}
+              <code className="font-mono bg-nd-bg-secondary px-1 rounded">VITE_NETDETECT_NODE_URL</code>{' '}
+              environment variable to the URL of your deployed Go measurement server and rebuild.
+            </p>
+          </div>
+        </div>
+      )}
       {/* 1. Header & Test Controller Section */}
       <div className="bg-nd-surface p-6 sm:p-8 rounded-lg border border-nd-border space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -365,7 +395,7 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
 
         {/* Connection & Environmental Metadata */}
         <ConnectionInfoBar
-          nodeUrl={nodeUrl}
+          nodeUrl={nodeUrl ?? 'Not configured'}
           report={report}
           environment={report?.environment}
         />
@@ -432,7 +462,7 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
             subValue="Application layer round-trip"
             icon={<Clock className="w-4 h-4" />}
             isActive={state === 'connecting'}
-            footnote="Measured via HTTP HEAD request. Distinct from kernel ICMP ping."
+            footnote="Measured via HTTP GET request. Distinct from kernel ICMP ping."
           />
 
           {/* WebRTC DataChannel RTT */}

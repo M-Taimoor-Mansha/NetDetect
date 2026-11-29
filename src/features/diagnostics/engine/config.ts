@@ -29,17 +29,41 @@ export const ENGINE_CONFIG = {
   DEFAULT_LOCAL_NODE_URL: 'http://localhost:8080',
 } as const;
 
+export interface NodeConfigEnv {
+  VITE_NETDETECT_NODE_URL?: string;
+  DEV?: boolean;
+}
+
 /**
- * Resolves the active measurement server URL without hardcoding localhost into production.
- * Evaluates environment variables first, falling back to local development node.
+ * Returns the configured measurement node URL, or null when no explicit
+ * VITE_NETDETECT_NODE_URL is set and we are running in a production build.
+ *
+ * - Development (import.meta.env.DEV): falls back to localhost:8080 so local
+ *   dev workflow keeps working without configuration.
+ * - Production / preview: returns null when the env var is absent, letting the
+ *   UI show an honest "No measurement node configured" state instead of
+ *   silently attempting to connect to localhost:8080.
  */
-export function getNodeUrl(): string {
-  if (
-    typeof import.meta !== 'undefined' &&
-    import.meta.env &&
-    import.meta.env.VITE_NETDETECT_NODE_URL
-  ) {
-    return String(import.meta.env.VITE_NETDETECT_NODE_URL).replace(/\/+$/, '');
+export function getNodeUrl(envOverride?: NodeConfigEnv): string | null {
+  const env =
+    envOverride !== undefined
+      ? envOverride
+      : typeof import.meta !== 'undefined'
+      ? (import.meta.env as NodeConfigEnv | undefined)
+      : undefined;
+  if (env?.VITE_NETDETECT_NODE_URL) {
+    return String(env.VITE_NETDETECT_NODE_URL).replace(/\/+$/, '');
   }
-  return ENGINE_CONFIG.DEFAULT_LOCAL_NODE_URL;
+  // Allow localhost fallback in Vite dev mode or non-Vite Node.js test environments
+  if (!env || env.DEV) {
+    return ENGINE_CONFIG.DEFAULT_LOCAL_NODE_URL;
+  }
+  return null;
+}
+
+/**
+ * Returns true when no measurement node is explicitly configured for this build.
+ */
+export function isNodeUnconfigured(envOverride?: NodeConfigEnv): boolean {
+  return getNodeUrl(envOverride) === null;
 }

@@ -6,7 +6,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
 import type { FullDiagnosticReport } from '../types/dashboard.ts';
-import { getNodeUrl } from '../engine/config.ts';
+import { getNodeUrl, isNodeUnconfigured } from '../engine/config.ts';
 
 describe('Consumer Diagnostics Dashboard Logic', () => {
   it('correctly resolves active node URL without hardcoded dependencies', () => {
@@ -177,6 +177,30 @@ describe('Consumer Diagnostics Dashboard Logic', () => {
     assert.strictEqual(quotaLimitedReport.download?.quotaReached, true);
     assert.strictEqual(quotaLimitedReport.download?.status, 'quota-limited');
     assert.ok(quotaLimitedReport.limitations[0].includes('quota was reached'));
+  });
+
+  it('resolves node URL across dev, production unconfigured, production configured, and Node.js environments', () => {
+    // 1. Vite development mode with no URL -> localhost fallback
+    assert.strictEqual(getNodeUrl({ DEV: true }), 'http://localhost:8080');
+    assert.strictEqual(isNodeUnconfigured({ DEV: true }), false);
+
+    // 2. Vite production mode with no URL -> null (prevents localhost fallback)
+    assert.strictEqual(getNodeUrl({ DEV: false }), null);
+    assert.strictEqual(isNodeUnconfigured({ DEV: false }), true);
+
+    // 3. Vite production mode with configured URL -> trimmed URL
+    assert.strictEqual(
+      getNodeUrl({ DEV: false, VITE_NETDETECT_NODE_URL: 'https://node.netdetect.org///' }),
+      'https://node.netdetect.org'
+    );
+    assert.strictEqual(
+      isNodeUnconfigured({ DEV: false, VITE_NETDETECT_NODE_URL: 'https://node.netdetect.org/' }),
+      false
+    );
+
+    // 4. Node.js test environment (import.meta.env undefined) -> localhost fallback
+    assert.strictEqual(getNodeUrl(undefined), 'http://localhost:8080');
+    assert.strictEqual(isNodeUnconfigured(undefined), false);
   });
 });
 

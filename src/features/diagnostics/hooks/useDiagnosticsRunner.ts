@@ -147,6 +147,19 @@ export function useDiagnosticsRunner() {
     }
 
     const nodeUrl = getNodeUrl();
+    if (!nodeUrl) {
+      setError({
+        title: 'No Measurement Node Configured',
+        message:
+          'A NetDetect measurement node URL (VITE_NETDETECT_NODE_URL) is not configured for this deployment. Measurement cannot proceed without a live backend node.',
+      });
+      setState('failed');
+      toast.error('No Measurement Node Configured', {
+        description: 'Set VITE_NETDETECT_NODE_URL to connect to a live Go measurement node.',
+      });
+      return;
+    }
+
     setError(null);
     setReport(null);
     abortControllerRef.current = new AbortController();

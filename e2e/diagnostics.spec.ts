@@ -467,4 +467,125 @@ test.describe('NetDetect Consumer Diagnostics Dashboard E2E', () => {
     const startButton = page.getByRole('button', { name: /Start Diagnostic Test/i }).first();
     await expect(startButton).toBeVisible();
   });
+
+  // 14. Modal close protection while measurement is active & state transitions
+  test('14. blocks modal dismissal via Escape, backdrop, and close button while test is running, then allows dismissal after cancel', async ({ page }) => {
+    await page.route('**/health', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ status: 'ok', timestamp: Date.now() / 1000 }),
+      });
+    });
+
+    await page.route('**/api/v1/session', async (route) => {
+      await new Promise((r) => setTimeout(r, 4000));
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          token: 'test_token',
+          expires_in: 300,
+          max_download_bytes: 10000000,
+          max_upload_bytes: 10000000,
+          max_duration_ms: 5000,
+        }),
+      });
+    });
+
+    await page.goto('/');
+
+    // Open modal (idle state)
+    const openModalBtn = page.getByRole('button', { name: /Test Connection|Test My Internet/i }).first();
+    await openModalBtn.click();
+
+    const modal = page.getByRole('dialog');
+    await expect(modal).toBeVisible();
+
+    // Start test inside modal -> transitions to running state
+    const startBtn = modal.getByRole('button', { name: /Start Diagnostic Test/i });
+    await startBtn.click();
+
+    await expect(modal.getByText(/Test in progress/i)).toBeVisible();
+
+    // 1. Escape key must NOT close modal while running
+    await page.keyboard.press('Escape');
+    await expect(modal).toBeVisible();
+
+    // 2. Backdrop click (top-left corner outside dialog card) must NOT close modal while running
+    await modal.click({ position: { x: 5, y: 5 } });
+    await expect(modal).toBeVisible();
+
+    // 3. Close button must be disabled while running
+    const blockedCloseBtn = modal.getByRole('button', { name: /Cannot close while test is running/i });
+    await expect(blockedCloseBtn).toBeDisabled();
+
+    // Cancel test -> transitions out of busy state
+    const cancelBtn = modal.getByRole('button', { name: /Cancel Test/i });
+    await cancelBtn.click();
+    await expect(modal.getByText(/Diagnostic run cancelled by user/i)).toBeVisible();
+
+    // Now Escape key must close the modal
+    await page.keyboard.press('Escape');
+    await expect(modal).not.toBeVisible();
+  });
+
+  // 15. Live history auto-refresh without page reload
+  test('15. updates Private Diagnostic History immediately after a completed run without page reload', async ({ page }) => {
+    await page.route('**/health', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ status: 'ok', timestamp: Date.now() / 1000 }),
+      });
+    });
+
+    await page.route('**/api/v1/session', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          token: 'test_token',
+          expires_in: 300,
+          max_download_bytes: 1000000,
+          max_upload_bytes: 1000000,
+          max_duration_ms: 2000,
+        }),
+      });
+    });
+
+    await page.route('**/api/v1/down*', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/octet-stream',
+        body: Buffer.alloc(65536),
+      });
+    });
+
+    await page.route('**/api/v1/up*', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ status: 'ok', bytes_received: 65536, duration_ms: 50 }),
+      });
+    });
+
+    // Disable WebRTC so the run finishes deterministically as partial-coverage without a live UDP node
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'RTCPeerConnection', {
+        value: undefined,
+        configurable: true,
+      });
+    });
+
+    await page.goto('/');
+    await expect(page.getByText(/0 Runs Saved/i).first()).toBeVisible();
+
+    const startButton = page.getByRole('button', { name: /Start Diagnostic Test/i }).first();
+    await startButton.click();
+
+    // Wait for completion without reloading the page
+    await expect(page.getByText(/Run Test Again/i).first()).toBeVisible({ timeout: 25000 });
+    await expect(page.getByText(/1 Run Saved/i).first()).toBeVisible({ timeout: 5000 });
+  });
 });

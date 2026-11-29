@@ -157,12 +157,17 @@ export class WebRTCDiagnosticsEngine {
       );
 
       // Wait for DataChannel to open (timeout after 5 seconds)
+      let dcTimeoutHandle: ReturnType<typeof setTimeout> | null = null;
       await Promise.race([
         dcOpenPromise,
-        new Promise<void>((_, reject) =>
-          setTimeout(() => reject(new Error('WebRTC DataChannel connection timeout')), 5000)
-        ),
+        new Promise<void>((_, reject) => {
+          dcTimeoutHandle = setTimeout(
+            () => reject(new Error('WebRTC DataChannel connection timeout')),
+            5000
+          );
+        }),
       ]);
+      if (dcTimeoutHandle !== null) clearTimeout(dcTimeoutHandle);
 
       if (abortSignal.aborted) {
         throw new Error('WebRTC diagnostic cancelled');
@@ -390,7 +395,7 @@ export class WebRTCDiagnosticsEngine {
           clearTimeout(timer);
           pc.removeEventListener('icegatheringstatechange', check);
           resolve();
-        });
+        }, { once: true });
       }
     });
   }
@@ -444,7 +449,7 @@ export class WebRTCDiagnosticsEngine {
       // Ignore
     }
 
-    return { type: 'udp-srflx', isDirectUdp: true };
+    return { type: 'unknown', isDirectUdp: false };
   }
 
   private delay(ms: number, signal?: AbortSignal): Promise<void> {

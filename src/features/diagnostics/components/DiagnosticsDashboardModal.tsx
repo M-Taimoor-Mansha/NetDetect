@@ -4,7 +4,7 @@
  * Phase 2 Stage 2.4
  */
 
-import { useEffect, type FC } from 'react';
+import { useCallback, useEffect, useState, type FC } from 'react';
 import { X } from 'lucide-react';
 import { DiagnosticsDashboard } from './DiagnosticsDashboard.tsx';
 import type { FullDiagnosticReport } from '../types/dashboard.ts';
@@ -20,10 +20,21 @@ export const DiagnosticsDashboardModal: FC<DiagnosticsDashboardModalProps> = ({
   onClose,
   onReportComplete,
 }) => {
+  /**
+   * Track whether a measurement is in progress so we can block accidental
+   * dismissal via Escape, backdrop click, or the ✕ button.
+   */
+  const [testBusy, setTestBusy] = useState(false);
+
+  const handleRequestClose = useCallback(() => {
+    if (testBusy) return; // Block close while test is running
+    onClose();
+  }, [testBusy, onClose]);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        handleRequestClose();
       }
     };
 
@@ -36,7 +47,7 @@ export const DiagnosticsDashboardModal: FC<DiagnosticsDashboardModalProps> = ({
       document.body.style.overflow = 'unset';
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, handleRequestClose]);
 
   if (!isOpen) return null;
 
@@ -46,7 +57,7 @@ export const DiagnosticsDashboardModal: FC<DiagnosticsDashboardModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="diagnostics-modal-title"
-      onClick={onClose}
+      onClick={handleRequestClose}
     >
       <div
         className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-xl bg-nd-bg border border-nd-border shadow-2xl relative my-auto"
@@ -58,12 +69,19 @@ export const DiagnosticsDashboardModal: FC<DiagnosticsDashboardModalProps> = ({
             <span className="font-heading font-bold text-nd-text text-base" id="diagnostics-modal-title">
               NetDetect Live Diagnostics
             </span>
+            {testBusy && (
+              <span className="text-xs font-mono text-nd-amber px-2 py-0.5 rounded bg-nd-amber/10 border border-nd-amber/30">
+                Test in progress
+              </span>
+            )}
           </div>
 
           <button
-            onClick={onClose}
-            className="p-1.5 rounded-md text-nd-text-secondary hover:text-nd-text hover:bg-nd-bg-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nd-forest cursor-pointer"
-            aria-label="Close diagnostics modal"
+            onClick={handleRequestClose}
+            disabled={testBusy}
+            className="p-1.5 rounded-md text-nd-text-secondary hover:text-nd-text hover:bg-nd-bg-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nd-forest cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            aria-label={testBusy ? 'Cannot close while test is running' : 'Close diagnostics modal'}
+            title={testBusy ? 'Wait for the test to complete before closing' : undefined}
           >
             <X className="w-5 h-5" />
           </button>
@@ -72,9 +90,10 @@ export const DiagnosticsDashboardModal: FC<DiagnosticsDashboardModalProps> = ({
         {/* Modal Inner Dashboard */}
         <div className="p-4 sm:p-6">
           <DiagnosticsDashboard
-            onClose={onClose}
+            onClose={handleRequestClose}
             isModalView={true}
             onReportComplete={onReportComplete}
+            onBusyChange={setTestBusy}
           />
         </div>
       </div>

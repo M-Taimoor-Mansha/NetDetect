@@ -134,12 +134,17 @@ export class WebRtcProbeSession {
     );
 
     // Wait for DataChannel open (5s timeout)
+    let dcTimeoutHandle: ReturnType<typeof setTimeout> | null = null;
     await Promise.race([
       dcOpenPromise,
-      new Promise<void>((_, reject) =>
-        setTimeout(() => reject(new Error('WebRTC DataChannel connection timeout')), 5000)
-      ),
+      new Promise<void>((_, reject) => {
+        dcTimeoutHandle = setTimeout(
+          () => reject(new Error('WebRTC DataChannel connection timeout')),
+          5000
+        );
+      }),
     ]);
+    if (dcTimeoutHandle !== null) clearTimeout(dcTimeoutHandle);
   }
 
   private handleIncomingMessage(buffer: ArrayBuffer): void {
@@ -405,7 +410,7 @@ export class WebRtcProbeSession {
           clearTimeout(timer);
           pc.removeEventListener('icegatheringstatechange', checkState);
           resolve();
-        });
+        }, { once: true });
       }
     });
   }

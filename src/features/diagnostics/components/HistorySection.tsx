@@ -3,7 +3,7 @@
  * Phase 2 Stage 2.5
  */
 
-import { useState, type FC } from 'react';
+import { useState, useEffect, type FC } from 'react';
 import {
   History,
   Trash2,
@@ -36,6 +36,15 @@ export const HistorySection: FC = () => {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [comparison, setComparison] = useState<HistoricalComparisonResult | null>(null);
   const [isConfirmingClear, setIsConfirmingClear] = useState(false);
+
+  // Subscribe to local history updates so newly completed runs appear immediately
+  useEffect(() => {
+    const handleUpdate = () => {
+      setRecords(loadHistoryFromStorage());
+    };
+    window.addEventListener('nd:history-updated', handleUpdate);
+    return () => window.removeEventListener('nd:history-updated', handleUpdate);
+  }, []);
 
   const refreshHistory = () => {
     const loaded = loadHistoryFromStorage();

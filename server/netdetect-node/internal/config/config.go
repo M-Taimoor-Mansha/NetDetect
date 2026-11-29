@@ -63,7 +63,7 @@ func LoadFromEnv() (*Config, error) {
 
 	maxDownBytes := parseEnvInt64("MAX_DOWNLOAD_BYTES", 100*1024*1024)   // 100 MB default cap
 	maxUpBytes := parseEnvInt64("MAX_UPLOAD_BYTES", 50*1024*1024)        // 50 MB default cap
-	maxDurationMs := parseEnvInt64("MAX_DURATION_MS", 10000)             // 10 seconds default max
+	maxDurationMs := parseEnvInt64("MAX_DURATION_MS", 30000)             // 30 seconds default max (covers 7s DL + 7s UL + ~4s WebRTC + margin)
 	rateLimitPerHour := parseEnvInt("RATE_LIMIT_PER_HOUR", 60)           // 60 sessions per hour per /24
 	rateLimitBurst := parseEnvInt("RATE_LIMIT_BURST", 10)                // burst of 10
 	maxConcurrent := parseEnvInt("MAX_CONCURRENT_SESSIONS", 100)         // 100 active connections
