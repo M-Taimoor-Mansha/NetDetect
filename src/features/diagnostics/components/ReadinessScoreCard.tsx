@@ -14,6 +14,7 @@ import {
   HelpCircle,
   Sparkles,
 } from 'lucide-react';
+import { useI18n } from '../../../hooks/useI18n.ts';
 import { Badge } from '../../../components/ui/Badge.tsx';
 import type { ReadinessScoreResult } from '../readiness/types.ts';
 
@@ -22,6 +23,7 @@ export interface ReadinessScoreCardProps {
 }
 
 export const ReadinessScoreCard: FC<ReadinessScoreCardProps> = ({ readiness }) => {
+  const { t } = useI18n();
   const [isExpanded, setIsExpanded] = useState(false);
 
   const isGaming = readiness.application === 'gaming';
@@ -61,7 +63,7 @@ export const ReadinessScoreCard: FC<ReadinessScoreCardProps> = ({ readiness }) =
               {readiness.title}
             </h3>
             <span className="text-xs text-nd-text-tertiary">
-              Heuristic Assessment • {readiness.confidencePercent}% Confidence
+              {t.diagnostics.readinessConfidence.replace('{percent}', String(readiness.confidencePercent))}
             </span>
           </div>
         </div>
@@ -76,7 +78,7 @@ export const ReadinessScoreCard: FC<ReadinessScoreCardProps> = ({ readiness }) =
         <div className="flex items-baseline gap-2">
           {isInsufficient ? (
             <span className="text-2xl font-mono font-bold text-nd-text-tertiary">
-              Unavailable
+              {t.diagnostics.readinessUnavailable}
             </span>
           ) : (
             <>
@@ -90,7 +92,7 @@ export const ReadinessScoreCard: FC<ReadinessScoreCardProps> = ({ readiness }) =
 
         <div className="flex items-center gap-1.5 text-xs text-nd-text-tertiary">
           <ShieldCheck className="w-3.5 h-3.5 text-nd-online" />
-          <span>Real Metrics Only</span>
+          <span>{t.diagnostics.readinessRealMetrics}</span>
         </div>
       </div>
 
@@ -109,7 +111,7 @@ export const ReadinessScoreCard: FC<ReadinessScoreCardProps> = ({ readiness }) =
         >
           <span className="flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-nd-text-tertiary" />
-            <span>{isExpanded ? 'Hide Factor Breakdown' : 'View Measured Factor Breakdown'}</span>
+            <span>{isExpanded ? t.diagnostics.readinessHideBreakdown : t.diagnostics.readinessViewBreakdown}</span>
           </span>
           {isExpanded ? <ChevronUp className="w-4 h-4 text-nd-text-tertiary" /> : <ChevronDown className="w-4 h-4 text-nd-text-tertiary" />}
         </button>
@@ -125,7 +127,7 @@ export const ReadinessScoreCard: FC<ReadinessScoreCardProps> = ({ readiness }) =
                 >
                   <div className="flex items-center justify-between font-mono">
                     <span className="font-semibold text-nd-text font-sans">
-                      {factor.name} ({factor.weightPercent}% weight)
+                      {factor.name} {t.diagnostics.readinessWeightSuffix.replace('{percent}', String(factor.weightPercent))}
                     </span>
                     <span
                       className={`text-[11px] font-bold px-1.5 py-0.5 rounded ${
@@ -155,7 +157,7 @@ export const ReadinessScoreCard: FC<ReadinessScoreCardProps> = ({ readiness }) =
               <div className="p-3 rounded-lg bg-nd-amber-subtle/30 border border-nd-amber/30 space-y-1.5 text-xs">
                 <div className="flex items-center gap-1.5 font-semibold text-nd-amber">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                  <span>Technical Caveats & Exclusions:</span>
+                  <span>{t.diagnostics.readinessCaveatsHeading}</span>
                 </div>
                 <ul className="list-disc list-inside space-y-1 text-nd-text-secondary text-[11px] leading-relaxed">
                   {readiness.limitations.map((note, idx) => (
@@ -168,7 +170,7 @@ export const ReadinessScoreCard: FC<ReadinessScoreCardProps> = ({ readiness }) =
             <div className="flex items-center gap-1 text-[11px] text-nd-text-tertiary pt-1">
               <HelpCircle className="w-3 h-3 shrink-0" />
               <span>
-                Heuristic interpretation only. Not an official guarantee of third-party game or video provider service.
+                {t.diagnostics.readinessHeuristicDisclaimer}
               </span>
             </div>
           </div>

@@ -25,12 +25,20 @@ interface BrowserEnvironmentState {
   protocol: string;
 }
 
-function inspectBrowserEnvironment(): BrowserEnvironmentState {
+function inspectBrowserEnvironment(heroT: {
+  unavailableBrowser: string;
+  unavailableEstimate: string;
+  unavailableProtocol: string;
+  cellularWifiClass: string;
+  connectionClassNoType: string;
+  downlinkEstimate: string;
+  alpnNegotiated: string;
+}): BrowserEnvironmentState {
   const result: BrowserEnvironmentState = {
     hasNetworkApi: false,
-    effectiveType: 'Network information unavailable in this browser.',
-    downlinkEstimate: 'Estimate unavailable in browser sandbox',
-    protocol: 'Protocol information unavailable.',
+    effectiveType: heroT.unavailableBrowser,
+    downlinkEstimate: heroT.unavailableEstimate,
+    protocol: heroT.unavailableProtocol,
   };
 
   if (typeof window !== 'undefined') {
@@ -40,12 +48,18 @@ function inspectBrowserEnvironment(): BrowserEnvironmentState {
     if (nav.connection) {
       result.hasNetworkApi = true;
       if (nav.connection.effectiveType) {
-        result.effectiveType = `Cellular/Wi-Fi Class: ${nav.connection.effectiveType.toUpperCase()}`;
+        result.effectiveType = heroT.cellularWifiClass.replace(
+          '{type}',
+          nav.connection.effectiveType.toUpperCase(),
+        );
       } else {
-        result.effectiveType = 'Connection class reported without type';
+        result.effectiveType = heroT.connectionClassNoType;
       }
       if (typeof nav.connection.downlink === 'number') {
-        result.downlinkEstimate = `~${nav.connection.downlink} Mbps (Browser Downlink Estimate)`;
+        result.downlinkEstimate = heroT.downlinkEstimate.replace(
+          '{downlink}',
+          String(nav.connection.downlink),
+        );
       }
     }
 
@@ -54,7 +68,10 @@ function inspectBrowserEnvironment(): BrowserEnvironmentState {
       if (navEntries.length > 0) {
         const navTiming = navEntries[0] as PerformanceNavigationTiming;
         if (navTiming.nextHopProtocol) {
-          result.protocol = `ALPN Negotiated: ${navTiming.nextHopProtocol.toUpperCase()}`;
+          result.protocol = heroT.alpnNegotiated.replace(
+            '{protocol}',
+            navTiming.nextHopProtocol.toUpperCase(),
+          );
         }
       }
     }
@@ -65,7 +82,7 @@ function inspectBrowserEnvironment(): BrowserEnvironmentState {
 
 export const HeroSection: FC<HeroSectionProps> = ({ onStartDiagnostics }) => {
   const { t } = useI18n();
-  const [env] = useState(inspectBrowserEnvironment);
+  const env = inspectBrowserEnvironment(t.hero);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -120,11 +137,11 @@ export const HeroSection: FC<HeroSectionProps> = ({ onStartDiagnostics }) => {
             <div className="pt-3 flex flex-wrap items-center gap-5 text-xs text-nd-text-secondary">
               <div className="flex items-center gap-1.5">
                 <Lock className="w-3.5 h-3.5 text-nd-text-tertiary" />
-                <span>No signup required</span>
+                <span>{t.hero.noSignup}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <Shield className="w-3.5 h-3.5 text-nd-text-tertiary" />
-                <span>Deterministic measurement</span>
+                <span>{t.hero.deterministicMeasurement}</span>
               </div>
             </div>
           </div>
@@ -140,11 +157,11 @@ export const HeroSection: FC<HeroSectionProps> = ({ onStartDiagnostics }) => {
                 <div className="flex items-center gap-2">
                   <Info className="w-4 h-4 text-nd-text-secondary" />
                   <span className="font-heading font-semibold text-sm text-nd-text">
-                    Browser Environment
+                    {t.hero.envTitle}
                   </span>
                 </div>
                 <Badge variant="neutral" size="sm">
-                  Sandbox Active
+                  {t.hero.envBadge}
                 </Badge>
               </div>
 
@@ -152,14 +169,14 @@ export const HeroSection: FC<HeroSectionProps> = ({ onStartDiagnostics }) => {
               <div className="p-3.5 rounded-md bg-nd-bg-secondary border border-nd-border space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium text-nd-text">
-                    Diagnostic Engine
+                    {t.hero.engineLabel}
                   </span>
                   <span className="font-mono text-[11px] text-nd-text-tertiary">
-                    Idle
+                    {t.hero.engineIdle}
                   </span>
                 </div>
                 <p className="text-xs text-nd-text-secondary leading-relaxed">
-                  Genuine multi-phase diagnostic. Measures HTTP application latency, streaming downlink bandwidth, server-confirmed upload, and WebRTC jitter.
+                  {t.hero.engineDesc}
                 </p>
                 <Button
                   variant="forest"
@@ -168,7 +185,7 @@ export const HeroSection: FC<HeroSectionProps> = ({ onStartDiagnostics }) => {
                   className="w-full justify-center mt-1"
                 >
                   <Activity className="w-3.5 h-3.5 me-1.5" />
-                  <span>Launch Diagnostic Test</span>
+                  <span>{t.hero.launchBtn}</span>
                 </Button>
               </div>
 
@@ -178,10 +195,10 @@ export const HeroSection: FC<HeroSectionProps> = ({ onStartDiagnostics }) => {
                   <div className="flex items-center justify-between text-nd-text-secondary">
                     <div className="flex items-center gap-1.5">
                       <Wifi className="w-3.5 h-3.5 text-nd-text-tertiary" />
-                      <span>Interface Reporting</span>
+                      <span>{t.hero.interfaceReporting}</span>
                     </div>
                     <span className="font-mono text-[10px] text-nd-text-tertiary">
-                      {env.hasNetworkApi ? 'Chromium API' : 'Guarded'}
+                      {env.hasNetworkApi ? t.hero.chromiumApi : t.hero.guarded}
                     </span>
                   </div>
                   <span className="font-mono font-medium text-nd-text text-[11px] truncate">
@@ -193,10 +210,10 @@ export const HeroSection: FC<HeroSectionProps> = ({ onStartDiagnostics }) => {
                   <div className="flex items-center justify-between text-nd-text-secondary">
                     <div className="flex items-center gap-1.5">
                       <Layers className="w-3.5 h-3.5 text-nd-text-tertiary" />
-                      <span>Transport Protocol</span>
+                      <span>{t.hero.transportProtocol}</span>
                     </div>
                     <span className="font-mono text-[10px] text-nd-text-tertiary">
-                      Navigation API
+                      {t.hero.navigationApi}
                     </span>
                   </div>
                   <span className="font-mono font-medium text-nd-text text-[11px] truncate">
@@ -207,10 +224,10 @@ export const HeroSection: FC<HeroSectionProps> = ({ onStartDiagnostics }) => {
                 <div className="flex items-center justify-between py-1.5 px-3 rounded bg-nd-bg-secondary border border-nd-border">
                   <div className="flex items-center gap-1.5 text-nd-text-secondary">
                     <Shield className="w-3.5 h-3.5 text-nd-text-tertiary" />
-                    <span>Local Subnet Isolation</span>
+                    <span>{t.hero.subnetIsolation}</span>
                   </div>
                   <span className="font-mono text-[11px] text-nd-online">
-                    RFC 1918 Guarded
+                    {t.hero.rfc1918Guarded}
                   </span>
                 </div>
               </div>

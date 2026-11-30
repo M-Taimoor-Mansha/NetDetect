@@ -4,6 +4,7 @@
  */
 
 import type { FC } from 'react';
+import { useI18n } from '../../../hooks/useI18n.ts';
 import type { DiagnosticRunnerState } from '../types/dashboard.ts';
 
 export interface PhaseProgressBarProps {
@@ -13,6 +14,7 @@ export interface PhaseProgressBarProps {
 }
 
 export const PhaseProgressBar: FC<PhaseProgressBarProps> = ({ state, percent, label }) => {
+  const { t } = useI18n();
   const isRunning =
     state !== 'idle' &&
     state !== 'completed' &&
@@ -51,7 +53,7 @@ export const PhaseProgressBar: FC<PhaseProgressBarProps> = ({ state, percent, la
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-label="Diagnostic Measurement Progress"
+        aria-label={t.diagnostics.progressAriaLabel}
       >
         <div
           className={`h-full transition-all duration-300 rounded-full ${

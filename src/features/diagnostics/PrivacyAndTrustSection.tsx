@@ -36,7 +36,7 @@ export const PrivacyAndTrustSection: FC = () => {
         {/* Header Block */}
         <div className="max-w-2xl space-y-2">
           <Badge variant="neutral" size="sm">
-            PRIVACY ARCHITECTURE
+            {t.trust.sectionBadge}
           </Badge>
           <h2 className="font-heading font-bold text-2xl sm:text-3xl text-nd-text tracking-tight">
             {t.trust.title}
@@ -73,29 +73,29 @@ export const PrivacyAndTrustSection: FC = () => {
             <div className="flex items-center gap-2">
               <FileText className="w-4 h-4 text-nd-forest" />
               <h3 className="font-heading font-bold text-base text-nd-text">
-                The NetDetect Browser Sandbox Transparency Statement
+                {t.trust.statementTitle}
               </h3>
             </div>
             <p className="text-xs sm:text-sm text-nd-text-secondary leading-relaxed">
-              Many commercial speed test sites deploy covert fingerprinting scripts or make misleading claims that they can diagnose local Wi-Fi router issues from pure web traffic. NetDetect refuses this deceptive practice:
+              {t.trust.statementDesc}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 text-xs">
               <div className="p-3 rounded bg-nd-bg-secondary border border-nd-border space-y-1">
-                <span className="font-semibold text-nd-text block">1. RFC 1918 Isolation</span>
+                <span className="font-semibold text-nd-text block">{t.trust.rfcIsolationTitle}</span>
                 <p className="text-nd-text-tertiary">
-                  Web browsers cannot bypass SOP (Same-Origin Policy) to scan private subnets without explicit user action.
+                  {t.trust.rfcIsolationDesc}
                 </p>
               </div>
               <div className="p-3 rounded bg-nd-bg-secondary border border-nd-border space-y-1">
-                <span className="font-semibold text-nd-text block">2. No Ad-Tech Tracking</span>
+                <span className="font-semibold text-nd-text block">{t.trust.noAdTechTitle}</span>
                 <p className="text-nd-text-tertiary">
-                  We do not sell IP logs, network ISP headers, or diagnostic payloads to data brokers or surveillance networks.
+                  {t.trust.noAdTechDesc}
                 </p>
               </div>
               <div className="p-3 rounded bg-nd-bg-secondary border border-nd-border space-y-1">
-                <span className="font-semibold text-nd-text block">3. User Authorization</span>
+                <span className="font-semibold text-nd-text block">{t.trust.userAuthTitle}</span>
                 <p className="text-nd-text-tertiary">
-                  Router inspection relies strictly on open API keys or local companion utilities controlled by you.
+                  {t.trust.userAuthDesc}
                 </p>
               </div>
             </div>
@@ -113,10 +113,10 @@ export const PrivacyAndTrustSection: FC = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent flex flex-col justify-end p-4 text-white">
               <p className="font-heading font-semibold text-xs tracking-wide">
-                Engineered for Real-World Workspaces
+                {t.trust.workspaceTitle}
               </p>
               <p className="text-[11px] text-white/80">
-                Transparent internet diagnostics that protect personal privacy inside your home network.
+                {t.trust.workspaceDesc}
               </p>
             </div>
           </div>

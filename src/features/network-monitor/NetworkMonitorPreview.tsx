@@ -77,7 +77,7 @@ export const NetworkMonitorPreview: FC = () => {
               {t.monitorPreview.disclaimerBadge}
             </Badge>
             <span className="text-xs text-nd-text-tertiary">
-              UI Prototype Preview
+              {t.monitorPreview.uiPrototypePreview}
             </span>
           </div>
 
@@ -95,7 +95,7 @@ export const NetworkMonitorPreview: FC = () => {
           <Info className="w-4 h-4 text-nd-forest shrink-0 mt-0.5" />
           <div className="space-y-0.5 text-xs text-nd-text-secondary">
             <span className="font-semibold text-nd-text block">
-              Browser Isolation & Technical Reality:
+              {t.monitorPreview.browserIsolationReality}
             </span>
             <p className="leading-relaxed">
               {t.monitorPreview.technicalNotice}
@@ -182,7 +182,7 @@ export const NetworkMonitorPreview: FC = () => {
               <Radio className="w-3.5 h-3.5 text-nd-teal" />
               {t.monitorPreview.gatewayInfo}
             </span>
-            <span className="text-nd-online">8 Devices Connected · Active Flow</span>
+            <span className="text-nd-online">{t.monitorPreview.devicesConnectedFlow}</span>
           </div>
 
           {/* Device List Table Layout */}
@@ -195,7 +195,7 @@ export const NetworkMonitorPreview: FC = () => {
                   <th className="py-3 px-3 text-start font-medium">{t.monitorPreview.colIp}</th>
                   <th className="py-3 px-3 text-start font-medium">{t.monitorPreview.colSignal}</th>
                   <th className="py-3 px-3 text-start font-medium">{t.monitorPreview.colStatus}</th>
-                  <th className="py-3 px-3 text-end font-medium">Actions</th>
+                  <th className="py-3 px-3 text-end font-medium">{t.monitorPreview.colActions}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-nd-border-subtle text-xs">
@@ -249,7 +249,7 @@ export const NetworkMonitorPreview: FC = () => {
                           </span>
                         </div>
                         <div className="font-mono text-[10px] text-nd-text-tertiary">
-                          Link PHY: {device.linkRateMbps} Mbps
+                          {t.monitorPreview.linkPhyPrefix.replace('{rate}', String(device.linkRateMbps))}
                         </div>
                       </td>
 
@@ -276,7 +276,7 @@ export const NetworkMonitorPreview: FC = () => {
                           }}
                           className="px-2.5 py-1 text-[11px] font-mono rounded border border-nd-border hover:border-nd-teal hover:text-nd-teal transition-colors cursor-pointer bg-nd-surface"
                         >
-                          Inspect
+                          {t.monitorPreview.inspectBtn}
                         </button>
                       </td>
                     </tr>
@@ -292,7 +292,7 @@ export const NetworkMonitorPreview: FC = () => {
               {t.monitorPreview.clickToInspect}
             </span>
             <span className="font-mono text-[11px] text-nd-text-tertiary">
-              Simulated Node: Router OS v4.19
+              {t.monitorPreview.simulatedNode}
             </span>
           </div>
         </Card>

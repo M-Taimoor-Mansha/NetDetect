@@ -4,6 +4,7 @@
  */
 
 import type { FC, ReactNode } from 'react';
+import { useI18n } from '../../../hooks/useI18n.ts';
 import { Badge } from '../../../components/ui/Badge.tsx';
 
 export interface MetricCardProps {
@@ -34,8 +35,9 @@ export const MetricCard: FC<MetricCardProps> = ({
   quotaWarning = false,
   footnote,
 }) => {
+  const { t } = useI18n();
   const displayValue = isUnavailable
-    ? 'Unavailable'
+    ? t.diagnostics.metricUnavailable
     : value === null || value === undefined
     ? '—'
     : typeof value === 'number'
@@ -95,7 +97,7 @@ export const MetricCard: FC<MetricCardProps> = ({
       {quotaWarning && (
         <p className="mt-1.5 text-[11px] font-medium text-nd-amber flex items-center gap-1">
           <span className="w-1.5 h-1.5 rounded-full bg-nd-amber shrink-0" />
-          <span>Server session byte ceiling reached</span>
+          <span>{t.diagnostics.metricQuotaWarning}</span>
         </p>
       )}
 

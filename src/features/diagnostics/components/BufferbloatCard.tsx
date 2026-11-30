@@ -6,6 +6,7 @@
 
 import { type FC } from 'react';
 import { Activity, AlertTriangle, ArrowDown, ArrowUp, Clock, Info, ShieldCheck } from 'lucide-react';
+import { useI18n } from '../../../hooks/useI18n.ts';
 import { Badge } from '../../../components/ui/Badge.tsx';
 import type { BufferbloatReport } from '../types/bufferbloat.ts';
 
@@ -14,6 +15,7 @@ export interface BufferbloatCardProps {
 }
 
 export const BufferbloatCard: FC<BufferbloatCardProps> = ({ report }) => {
+  const { t } = useI18n();
   if (!report) {
     return null;
   }
@@ -55,7 +57,7 @@ export const BufferbloatCard: FC<BufferbloatCardProps> = ({ report }) => {
   return (
     <section
       role="region"
-      aria-label="Bufferbloat and Loaded Latency Diagnostics"
+      aria-label={t.diagnostics.bufferbloatRegionAria}
       className="mt-6 rounded-lg border border-nd-border bg-nd-surface p-5 transition-colors"
     >
       {/* Header */}
@@ -66,10 +68,10 @@ export const BufferbloatCard: FC<BufferbloatCardProps> = ({ report }) => {
           </div>
           <div>
             <h3 className="font-heading text-lg font-semibold text-nd-text">
-              Loaded Latency &amp; Bufferbloat
+              {t.diagnostics.bufferbloatTitle}
             </h3>
             <p className="text-xs text-nd-text-secondary">
-              WebRTC DataChannel (UDP) RTT under simultaneous traffic saturation
+              {t.diagnostics.bufferbloatSubtitle}
             </p>
           </div>
         </div>
@@ -84,7 +86,9 @@ export const BufferbloatCard: FC<BufferbloatCardProps> = ({ report }) => {
             >
               <span>{overallGrade}</span>
               <span className="text-xs font-sans font-medium text-nd-muted">
-                {worstCaseDeltaMs !== null ? `(+${worstCaseDeltaMs.toFixed(1)} ms max delta)` : ''}
+                {worstCaseDeltaMs !== null
+                  ? t.diagnostics.bufferbloatMaxDelta.replace('{delta}', worstCaseDeltaMs.toFixed(1))
+                  : ''}
               </span>
             </div>
           ) : (
@@ -101,7 +105,7 @@ export const BufferbloatCard: FC<BufferbloatCardProps> = ({ report }) => {
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-nd-teal" />
           <div className="space-y-1">
             <p className="font-medium text-xs text-nd-text-secondary uppercase tracking-wider">
-              NetDetect Heuristic Evaluation (RFC 8290 / CAKE Principles)
+              {t.diagnostics.bufferbloatHeuristicHeading}
             </p>
             <p className="text-xs leading-relaxed text-nd-text">{summaryExplanation}</p>
           </div>
@@ -115,16 +119,18 @@ export const BufferbloatCard: FC<BufferbloatCardProps> = ({ report }) => {
           <div className="flex items-center justify-between text-xs text-nd-text-secondary">
             <span className="flex items-center gap-1.5 font-medium">
               <Clock className="h-3.5 w-3.5 text-nd-teal" />
-              Unloaded Baseline
+              {t.diagnostics.bufferbloatUnloadedBaseline}
             </span>
-            <span className="font-mono">{unloadedLatency.validSampleCount} probes</span>
+            <span className="font-mono">
+              {t.diagnostics.bufferbloatProbes.replace('{count}', String(unloadedLatency.validSampleCount))}
+            </span>
           </div>
 
           <div className="mt-3">
             <div className="font-mono text-2xl font-bold text-nd-text">
               {unloadedLatency.medianMs > 0 ? `${unloadedLatency.medianMs.toFixed(1)} ms` : '—'}
             </div>
-            <div className="text-xs text-nd-text-secondary">Median RTT (p50)</div>
+            <div className="text-xs text-nd-text-secondary">{t.diagnostics.bufferbloatMedianRtt}</div>
           </div>
 
           <div className="mt-3 flex items-center justify-between border-t border-nd-border/40 pt-2 text-xs text-nd-text-secondary">
@@ -140,10 +146,10 @@ export const BufferbloatCard: FC<BufferbloatCardProps> = ({ report }) => {
           <div className="flex items-center justify-between text-xs text-nd-text-secondary">
             <span className="flex items-center gap-1.5 font-medium text-nd-text">
               <ArrowDown className="h-3.5 w-3.5 text-nd-teal" />
-              Download Loaded
+              {t.diagnostics.bufferbloatDownloadLoaded}
             </span>
             <span className="font-mono">
-              {downloadPhase ? `${downloadPhase.sampleCount} probes` : '—'}
+              {downloadPhase ? t.diagnostics.bufferbloatProbes.replace('{count}', String(downloadPhase.sampleCount)) : '—'}
             </span>
           </div>
 
@@ -169,12 +175,14 @@ export const BufferbloatCard: FC<BufferbloatCardProps> = ({ report }) => {
               )}
             </div>
             <div className="text-xs text-nd-text-secondary">
-              {downloadPhase ? `During ${downloadPhase.sustainedThroughputMbps.toFixed(1)} Mbps saturation` : 'Download Load'}
+              {downloadPhase
+                ? t.diagnostics.bufferbloatDuringSaturation.replace('{mbps}', downloadPhase.sustainedThroughputMbps.toFixed(1))
+                : t.diagnostics.bufferbloatDownloadLoaded}
             </div>
           </div>
 
           <div className="mt-3 flex items-center justify-between border-t border-nd-border/40 pt-2 text-xs text-nd-text-secondary">
-            <span>p90 Delta:</span>
+            <span>{t.diagnostics.bufferbloatP90Delta}</span>
             <span className="font-mono font-medium text-nd-text">
               {downloadPhase ? `+${downloadPhase.deltaLatencyP90Ms.toFixed(1)} ms` : '—'}
             </span>
@@ -186,10 +194,10 @@ export const BufferbloatCard: FC<BufferbloatCardProps> = ({ report }) => {
           <div className="flex items-center justify-between text-xs text-nd-text-secondary">
             <span className="flex items-center gap-1.5 font-medium text-nd-text">
               <ArrowUp className="h-3.5 w-3.5 text-nd-amber" />
-              Upload Loaded
+              {t.diagnostics.bufferbloatUploadLoaded}
             </span>
             <span className="font-mono">
-              {uploadPhase ? `${uploadPhase.sampleCount} probes` : '—'}
+              {uploadPhase ? t.diagnostics.bufferbloatProbes.replace('{count}', String(uploadPhase.sampleCount)) : '—'}
             </span>
           </div>
 
@@ -215,12 +223,14 @@ export const BufferbloatCard: FC<BufferbloatCardProps> = ({ report }) => {
               )}
             </div>
             <div className="text-xs text-nd-text-secondary">
-              {uploadPhase ? `During ${uploadPhase.sustainedThroughputMbps.toFixed(1)} Mbps saturation` : 'Upload Load'}
+              {uploadPhase
+                ? t.diagnostics.bufferbloatDuringSaturation.replace('{mbps}', uploadPhase.sustainedThroughputMbps.toFixed(1))
+                : t.diagnostics.bufferbloatUploadLoaded}
             </div>
           </div>
 
           <div className="mt-3 flex items-center justify-between border-t border-nd-border/40 pt-2 text-xs text-nd-text-secondary">
-            <span>p90 Delta:</span>
+            <span>{t.diagnostics.bufferbloatP90Delta}</span>
             <span className="font-mono font-medium text-nd-text">
               {uploadPhase ? `+${uploadPhase.deltaLatencyP90Ms.toFixed(1)} ms` : '—'}
             </span>
@@ -232,10 +242,10 @@ export const BufferbloatCard: FC<BufferbloatCardProps> = ({ report }) => {
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-nd-border/50 pt-3 text-xs text-nd-text-secondary">
         <div className="flex items-center gap-1.5">
           <ShieldCheck className="h-3.5 w-3.5 text-nd-teal" />
-          <span>Application-level WebRTC DataChannel (UDP) RTT</span>
+          <span>{t.diagnostics.bufferbloatFooterLabel}</span>
         </div>
         <div className="font-mono text-nd-text-secondary">
-          Tested data transferred: ~{dataMb} MB
+          {t.diagnostics.bufferbloatDataTransferred.replace('{mb}', dataMb)}
         </div>
       </div>
 

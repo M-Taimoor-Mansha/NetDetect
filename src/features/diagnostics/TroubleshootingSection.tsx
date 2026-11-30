@@ -12,6 +12,7 @@
 
 import { lazy, Suspense, type FC } from 'react';
 import { Wrench, Loader2 } from 'lucide-react';
+import { useI18n } from '../../hooks/useI18n.ts';
 import { useDiagnosticsRunner } from './hooks/useDiagnosticsRunner.ts';
 import { Badge } from '../../components/ui/Badge.tsx';
 import type { FullDiagnosticReport } from './types/dashboard.ts';
@@ -31,6 +32,7 @@ export const TroubleshootingSection: FC<TroubleshootingSectionProps> = ({
   onOpenDiagnosticsModal,
   report: propReport,
 }) => {
+  const { t } = useI18n();
   const { report: runnerReport } = useDiagnosticsRunner();
   const report = propReport !== undefined ? propReport : runnerReport;
 
@@ -52,15 +54,15 @@ export const TroubleshootingSection: FC<TroubleshootingSectionProps> = ({
                 id="troubleshooting-section-heading"
                 className="font-heading font-bold text-lg sm:text-xl text-nd-text tracking-tight"
               >
-                Network Troubleshooting
+                {t.diagnostics.troubleshootingSectionHeading}
               </h2>
               <p className="text-xs text-nd-text-secondary">
-                Evidence-based analysis · 12 diagnostic profiles · Deterministic evaluation
+                {t.diagnostics.troubleshootingSectionSubtitle}
               </p>
             </div>
           </div>
           <Badge variant="neutral" size="sm">
-            Deterministic Engine
+            {t.diagnostics.troubleshootingSectionBadge}
           </Badge>
         </div>
       </div>
@@ -70,7 +72,7 @@ export const TroubleshootingSection: FC<TroubleshootingSectionProps> = ({
         fallback={
           <div className="py-16 text-center text-nd-text-secondary flex items-center justify-center gap-2">
             <Loader2 className="w-5 h-5 animate-spin text-nd-forest" />
-            <span>Loading Troubleshooting Engine...</span>
+            <span>{t.diagnostics.troubleshootingLoading}</span>
           </div>
         }
       >

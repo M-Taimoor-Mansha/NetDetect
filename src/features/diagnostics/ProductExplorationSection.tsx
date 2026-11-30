@@ -78,8 +78,8 @@ export const ProductExplorationSection: FC = () => {
                         className="w-full h-24 object-cover"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-between px-3 py-1.5 text-[10px] text-white">
-                        <span>Direct UDP & Edge Measurement Nodes</span>
-                        <span className="text-white/75 font-mono">Real-Time Probing</span>
+                        <span>{t.areas.directUdpNodes}</span>
+                        <span className="text-white/75 font-mono">{t.areas.realTimeProbing}</span>
                       </div>
                     </div>
                   </div>
@@ -90,36 +90,35 @@ export const ProductExplorationSection: FC = () => {
                   <div className="flex items-center justify-between pb-2.5 border-b border-nd-border text-[11px] text-nd-text-tertiary">
                     <span className="flex items-center gap-1.5 font-medium">
                       <Gauge className="w-3.5 h-3.5 text-nd-forest" />
-                      Stream Telemetry
+                      {t.areas.streamTelemetry}
                     </span>
                     <Badge variant="neutral" size="sm">
-                      SPECIMEN PREVIEW
+                      {t.areas.specimenPreview}
                     </Badge>
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     <div className="p-2.5 rounded bg-nd-surface border border-nd-border">
                       <div className="text-[10px] text-nd-text-tertiary uppercase font-medium">
-                        Sample Bufferbloat Grade
+                        {t.areas.sampleBufferbloatGrade}
                       </div>
-                      <div className="text-lg font-bold text-nd-online mt-0.5 font-mono">A+ Grade</div>
+                      <div className="text-lg font-bold text-nd-online mt-0.5 font-mono">{t.areas.sampleBufferbloatValue}</div>
                       <div className="text-[10px] text-nd-text-tertiary mt-0.5 font-mono">
-                        Sample: +4ms delta
+                        {t.areas.sampleBufferbloatDelta}
                       </div>
                     </div>
                     <div className="p-2.5 rounded bg-nd-surface border border-nd-border">
                       <div className="text-[10px] text-nd-text-tertiary uppercase font-medium">
-                        Sample Gaming RTT
+                        {t.areas.sampleGamingRtt}
                       </div>
                       <div className="text-lg font-bold text-nd-online mt-0.5 font-mono">12 ms</div>
                       <div className="text-[10px] text-nd-text-tertiary mt-0.5 font-mono">
-                        Sample: 0% loss
+                        {t.areas.sampleGamingLoss}
                       </div>
                     </div>
                   </div>
                   <div className="p-2.5 rounded bg-nd-surface border border-nd-border text-[11px] leading-relaxed text-nd-text-tertiary">
-                    <span className="text-nd-text-secondary font-semibold">Visual Preview:</span> Measurements
-                    above are illustrative model data demonstrating the diagnostics interface.
-                    No active throughput test is run without user initiation.
+                    <span className="text-nd-text-secondary font-semibold">{t.areas.visualPreviewLabel}</span>{' '}
+                    {t.areas.visualPreviewDesc}
                   </div>
                 </div>
               </div>
@@ -176,20 +175,20 @@ export const ProductExplorationSection: FC = () => {
                         className="w-full h-24 object-cover"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-between px-3 py-1.5 text-[10px] text-white">
-                        <span>Physical Cabling & Port Auditing</span>
-                        <span className="text-white/75 font-mono">Gigabit / Multi-Gig</span>
+                        <span>{t.areas.physicalCabling}</span>
+                        <span className="text-white/75 font-mono">{t.areas.gigabitMultiGig}</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 <div className="pt-3 border-t border-nd-border flex items-center justify-between text-xs text-nd-text-secondary">
-                  <span>Over 1,200 Router & AP Profiles</span>
+                  <span>{t.areas.routerProfilesCount}</span>
                   <a
                     href="#equipment"
                     className="text-nd-forest hover:underline flex items-center gap-1 font-medium"
                   >
-                    Catalog Specs <ArrowRight className="w-3 h-3 ms-0.5 rtl:rotate-180" />
+                    {t.areas.catalogSpecsLink} <ArrowRight className="w-3 h-3 ms-0.5 rtl:rotate-180" />
                   </a>
                 </div>
               </Card>
@@ -234,7 +233,7 @@ export const ProductExplorationSection: FC = () => {
                 <div className="p-3 rounded-md bg-nd-bg-secondary border border-nd-border text-xs text-nd-text-secondary flex items-start gap-2">
                   <ShieldAlert className="w-4 h-4 text-nd-amber shrink-0 mt-0.5" />
                   <span>
-                    Privacy note: Browser sandbox cannot view other devices without an authorized desktop companion. See preview below.
+                    {t.areas.monitorPrivacyNote}
                   </span>
                 </div>
               </Card>
@@ -280,12 +279,12 @@ export const ProductExplorationSection: FC = () => {
                 </div>
 
                 <div className="pt-3 border-t border-nd-border flex items-center justify-between text-xs text-nd-text-secondary">
-                  <span>RF Physics & Channel Math</span>
+                  <span>{t.areas.rfPhysicsMath}</span>
                   <a
                     href="#faq"
                     className="text-nd-forest hover:underline flex items-center gap-1 font-medium"
                   >
-                    Read FAQ <ArrowRight className="w-3 h-3 ms-0.5 rtl:rotate-180" />
+                    {t.areas.readFaqLink} <ArrowRight className="w-3 h-3 ms-0.5 rtl:rotate-180" />
                   </a>
                 </div>
               </Card>
@@ -328,8 +327,8 @@ export const ProductExplorationSection: FC = () => {
                 </div>
 
                 <div className="pt-3 border-t border-nd-border flex items-center justify-between text-xs text-nd-text-secondary">
-                  <span>Disclosed Affiliate Model</span>
-                  <span className="text-nd-forest font-medium">Unbiased Ratings</span>
+                  <span>{t.areas.disclosedAffiliateModel}</span>
+                  <span className="text-nd-forest font-medium">{t.areas.unbiasedRatings}</span>
                 </div>
               </Card>
             </div>

@@ -6,6 +6,7 @@
 
 import { useCallback, useLayoutEffect, useRef, useState, type FC, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { X } from 'lucide-react';
+import { useI18n } from '../../../hooks/useI18n.ts';
 import { DiagnosticsDashboard } from './DiagnosticsDashboard.tsx';
 import type { FullDiagnosticReport } from '../types/dashboard.ts';
 
@@ -20,6 +21,7 @@ export const DiagnosticsDashboardModal: FC<DiagnosticsDashboardModalProps> = ({
   onClose,
   onReportComplete,
 }) => {
+  const { t } = useI18n();
   /**
    * Track whether a measurement is in progress so we can block accidental
    * dismissal via Escape, backdrop click, or the ✕ button.
@@ -98,11 +100,11 @@ export const DiagnosticsDashboardModal: FC<DiagnosticsDashboardModalProps> = ({
         <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-nd-surface border-b border-nd-border">
           <div className="flex items-center gap-2">
             <span className="font-heading font-bold text-nd-text text-base" id="diagnostics-modal-title">
-              NetDetect Live Diagnostics
+              {t.diagnostics.modalTitle}
             </span>
             {testBusy && (
               <span className="text-xs font-mono text-nd-amber px-2 py-0.5 rounded bg-nd-amber/10 border border-nd-amber/30">
-                Test in progress
+                {t.diagnostics.modalTestInProgress}
               </span>
             )}
           </div>
@@ -111,8 +113,8 @@ export const DiagnosticsDashboardModal: FC<DiagnosticsDashboardModalProps> = ({
             onClick={handleRequestClose}
             disabled={testBusy}
             className="p-1.5 rounded-md text-nd-text-secondary hover:text-nd-text hover:bg-nd-bg-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nd-forest cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-            aria-label={testBusy ? 'Cannot close while test is running' : 'Close diagnostics modal'}
-            title={testBusy ? 'Wait for the test to complete before closing' : undefined}
+            aria-label={testBusy ? t.diagnostics.modalCannotCloseAria : t.diagnostics.modalCloseAria}
+            title={testBusy ? t.diagnostics.modalCannotCloseTitle : undefined}
           >
             <X className="w-5 h-5" />
           </button>

@@ -33,14 +33,13 @@ export const Navbar: FC<NavbarProps> = ({ onOpenTestModal }) => {
     setPreviewNoticeDismissed(false);
 
     if (loc.status === 'preview') {
-      toast.info(`${loc.name} (Translation Preview)`, {
-        description:
-          'This language is currently in translation preview. Some content may still appear in English.',
+      toast.info(t.nav.previewToastTitle.replace('{name}', loc.name), {
+        description: t.nav.previewToastDesc,
         duration: 4500,
       });
     } else {
-      toast.success('Language set to English', {
-        description: 'Complete verified primary dictionary active.',
+      toast.success(t.nav.englishToastTitle, {
+        description: t.nav.englishToastDesc,
         duration: 3000,
       });
     }
@@ -63,7 +62,7 @@ export const Navbar: FC<NavbarProps> = ({ onOpenTestModal }) => {
           <a
             href="#"
             className="flex items-center gap-2.5 shrink-0 group focus-visible:outline-2 focus-visible:outline-nd-forest rounded"
-            aria-label="NetDetect Homepage"
+            aria-label={t.nav.homepageAriaLabel}
           >
             <div className="w-8 h-8 rounded-md bg-nd-forest flex items-center justify-center">
               <svg
@@ -87,7 +86,7 @@ export const Navbar: FC<NavbarProps> = ({ onOpenTestModal }) => {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden min-[1260px]:flex items-center gap-0.5 min-w-0" aria-label="Main Navigation">
+          <nav className="hidden min-[1260px]:flex items-center gap-0.5 min-w-0" aria-label={t.nav.mainNavAriaLabel}>
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -121,7 +120,7 @@ export const Navbar: FC<NavbarProps> = ({ onOpenTestModal }) => {
                   role="menu"
                 >
                   <div className="px-3 py-2 text-[11px] text-nd-text-tertiary border-b border-nd-border">
-                    Interface Languages (10)
+                    {t.nav.languagesHeader}
                   </div>
                   {availableLocales.map((loc) => {
                     const isActive = loc.code === locale;
@@ -140,7 +139,7 @@ export const Navbar: FC<NavbarProps> = ({ onOpenTestModal }) => {
                             <span>{loc.nativeName}</span>
                             {isPreview && (
                               <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-nd-amber-subtle text-nd-amber border border-nd-amber/20">
-                                Preview
+                                {t.nav.previewBadge}
                               </span>
                             )}
                           </div>
@@ -229,14 +228,14 @@ export const Navbar: FC<NavbarProps> = ({ onOpenTestModal }) => {
             <div className="flex items-center gap-2">
               <AlertCircle className="w-3.5 h-3.5 text-nd-amber shrink-0" />
               <span>
-                <strong>{localeMeta.name}:</strong> This language is currently in translation preview.
-                Some technical content may still appear in English until professional review is completed.
+                <strong>{t.nav.previewNoticePrefix.replace('{name}', localeMeta.nativeName)}</strong>{' '}
+                {t.nav.previewNoticeText}
               </span>
             </div>
             <button
               onClick={() => setPreviewNoticeDismissed(true)}
               className="text-nd-text-secondary hover:text-nd-text cursor-pointer p-0.5 rounded"
-              aria-label="Dismiss translation preview notice"
+              aria-label={t.nav.previewNoticeDismissAria}
             >
               <X className="w-3.5 h-3.5" />
             </button>

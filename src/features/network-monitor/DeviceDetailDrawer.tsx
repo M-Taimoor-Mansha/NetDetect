@@ -1,5 +1,6 @@
 import { useState, type FC } from 'react';
 import { X, Shield, Radio, Activity, Copy, Check } from 'lucide-react';
+import { useI18n } from '../../hooks/useI18n.ts';
 import type { DeviceTelemetry } from '../../types/index.ts';
 import { formatSignal } from '../../lib/utils.ts';
 import { Card } from '../../components/ui/Card.tsx';
@@ -13,6 +14,7 @@ export interface DeviceDetailDrawerProps {
 }
 
 export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({ device, onClose }) => {
+  const { t } = useI18n();
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
   if (!device) return null;
@@ -22,7 +24,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({ device, onClos
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
     setCopiedField(label);
-    toast.success(`Copied ${label}`, {
+    toast.success(t.monitorPreview.copiedToast.replace('{label}', label), {
       description: text,
       duration: 2500,
     });
@@ -34,7 +36,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({ device, onClos
       className="fixed inset-0 z-50 flex justify-end bg-nd-text/40 backdrop-blur-xs transition-opacity duration-200"
       role="dialog"
       aria-modal="true"
-      aria-label="Device Hardware Profile"
+      aria-label={t.monitorPreview.drawerTitle}
       onClick={onClose}
     >
       <div
@@ -47,13 +49,13 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({ device, onClos
             <div className="flex items-center gap-2">
               <StatusDot status={device.status} pulse={device.status === 'online'} />
               <span className="font-mono text-xs uppercase tracking-wider text-nd-text-secondary">
-                Hardware Inspection
+                {t.monitorPreview.hardwareInspection}
               </span>
             </div>
             <button
               onClick={onClose}
               className="p-1 rounded-md text-nd-text-secondary hover:text-nd-text hover:bg-nd-bg-secondary focus-visible:outline-2 focus-visible:outline-nd-teal cursor-pointer"
-              aria-label="Close device drawer"
+              aria-label={t.monitorPreview.closeDrawerAria}
             >
               <X className="w-5 h-5" />
             </button>
@@ -63,10 +65,10 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({ device, onClos
           <div className="p-3 rounded-md bg-nd-amber/15 border border-nd-amber/30 text-xs text-nd-amber-hover space-y-1">
             <div className="font-semibold flex items-center gap-1.5">
               <Shield className="w-3.5 h-3.5" />
-              <span>Simulated Example Profile</span>
+              <span>{t.monitorPreview.simulatedExampleProfile}</span>
             </div>
             <p className="text-[11px] leading-tight text-nd-text-secondary">
-              This data demonstrates the UI for upcoming router-authorized integrations.
+              {t.monitorPreview.simulatedExampleDesc}
             </p>
           </div>
 
@@ -91,16 +93,16 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({ device, onClos
           {/* Key Specifications Grid */}
           <div className="grid grid-cols-2 gap-3 font-mono text-xs">
             <div className="p-3 rounded bg-nd-bg-secondary/60 border border-nd-border">
-              <span className="text-[10px] text-nd-text-tertiary uppercase">Local IP</span>
+              <span className="text-[10px] text-nd-text-tertiary uppercase">{t.monitorPreview.localIpLabel}</span>
               <div className="flex items-center justify-between mt-1">
                 <span className="font-bold text-nd-text">{device.ip}</span>
                 <button
-                  onClick={() => copyToClipboard(device.ip, 'IP Address')}
+                  onClick={() => copyToClipboard(device.ip, t.monitorPreview.localIpLabel)}
                   className="p-1 hover:text-nd-teal cursor-pointer"
-                  title="Copy IP"
-                  aria-label="Copy IP"
+                  title={t.monitorPreview.copyIpLabel}
+                  aria-label={t.monitorPreview.copyIpLabel}
                 >
-                  {copiedField === 'IP Address' ? (
+                  {copiedField === t.monitorPreview.localIpLabel ? (
                     <Check className="w-3.5 h-3.5 text-nd-online" />
                   ) : (
                     <Copy className="w-3.5 h-3.5" />
@@ -110,16 +112,16 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({ device, onClos
             </div>
 
             <div className="p-3 rounded bg-nd-bg-secondary/60 border border-nd-border">
-              <span className="text-[10px] text-nd-text-tertiary uppercase">Masked MAC</span>
+              <span className="text-[10px] text-nd-text-tertiary uppercase">{t.monitorPreview.maskedMacLabel}</span>
               <div className="flex items-center justify-between mt-1">
                 <span className="font-bold text-nd-text">{device.macMasked}</span>
                 <button
-                  onClick={() => copyToClipboard(device.macMasked, 'MAC Address')}
+                  onClick={() => copyToClipboard(device.macMasked, t.monitorPreview.maskedMacLabel)}
                   className="p-1 hover:text-nd-teal cursor-pointer"
-                  title="Copy MAC"
-                  aria-label="Copy MAC"
+                  title={t.monitorPreview.copyMacLabel}
+                  aria-label={t.monitorPreview.copyMacLabel}
                 >
-                  {copiedField === 'MAC Address' ? (
+                  {copiedField === t.monitorPreview.maskedMacLabel ? (
                     <Check className="w-3.5 h-3.5 text-nd-online" />
                   ) : (
                     <Copy className="w-3.5 h-3.5" />
@@ -134,34 +136,34 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({ device, onClos
             <div className="flex items-center justify-between font-heading font-semibold text-xs text-nd-text pb-2 border-b border-nd-border-subtle">
               <span className="flex items-center gap-1.5">
                 <Radio className="w-4 h-4 text-nd-teal" />
-                Radio Link & PHY Rate
+                {t.monitorPreview.radioLinkPhyRate}
               </span>
               <span className={signal.colorClass}>{signal.quality}</span>
             </div>
 
             <div className="space-y-2 text-xs">
               <div className="flex justify-between py-1 border-b border-nd-border-subtle">
-                <span className="text-nd-text-secondary">Frequency Band</span>
+                <span className="text-nd-text-secondary">{t.monitorPreview.frequencyBand}</span>
                 <span className="font-mono font-medium text-nd-text">{device.band}</span>
               </div>
               <div className="flex justify-between py-1 border-b border-nd-border-subtle">
-                <span className="text-nd-text-secondary">Channel / Width</span>
+                <span className="text-nd-text-secondary">{t.monitorPreview.channelWidth}</span>
                 <span className="font-mono font-medium text-nd-text">{device.channel}</span>
               </div>
               <div className="flex justify-between py-1 border-b border-nd-border-subtle">
-                <span className="text-nd-text-secondary">Signal Strength</span>
+                <span className="text-nd-text-secondary">{t.monitorPreview.signalStrength}</span>
                 <span className={`font-mono font-bold ${signal.colorClass}`}>{signal.label}</span>
               </div>
               <div className="flex justify-between py-1 border-b border-nd-border-subtle">
-                <span className="text-nd-text-secondary">Negotiated PHY Rate</span>
+                <span className="text-nd-text-secondary">{t.monitorPreview.negotiatedPhyRate}</span>
                 <span className="font-mono font-medium text-nd-text">{device.linkRateMbps} Mbps</span>
               </div>
               <div className="flex justify-between py-1 border-b border-nd-border-subtle">
-                <span className="text-nd-text-secondary">Access Point Node</span>
+                <span className="text-nd-text-secondary">{t.monitorPreview.accessPointNode}</span>
                 <span className="font-mono text-nd-text">{device.node}</span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-nd-text-secondary">Encryption Suite</span>
+                <span className="text-nd-text-secondary">{t.monitorPreview.encryptionSuite}</span>
                 <span className="font-mono text-nd-text">{device.securityProtocol}</span>
               </div>
             </div>
@@ -172,17 +174,17 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({ device, onClos
             <div className="flex items-center justify-between text-[11px] text-nd-text-muted-dark">
               <span className="flex items-center gap-1">
                 <Activity className="w-3.5 h-3.5 text-nd-teal" />
-                Simulated Bandwidth Profile
+                {t.monitorPreview.simulatedBandwidthProfile}
               </span>
-              <span className="text-nd-text-muted-dark font-mono text-[10px]">Sample Specimen</span>
+              <span className="text-nd-text-muted-dark font-mono text-[10px]">{t.monitorPreview.sampleSpecimen}</span>
             </div>
             <div className="grid grid-cols-2 gap-2 pt-1">
               <div>
-                <span className="text-[10px] text-nd-text-muted-dark">Downlink (RX)</span>
+                <span className="text-[10px] text-nd-text-muted-dark">{t.monitorPreview.downlinkRx}</span>
                 <div className="text-sm font-bold text-nd-teal">{device.rxTxRate.rx}</div>
               </div>
               <div>
-                <span className="text-[10px] text-nd-text-muted-dark">Uplink (TX)</span>
+                <span className="text-[10px] text-nd-text-muted-dark">{t.monitorPreview.uplinkTx}</span>
                 <div className="text-sm font-bold text-nd-text-inverse">{device.rxTxRate.tx}</div>
               </div>
             </div>
@@ -198,7 +200,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({ device, onClos
             onClick={onClose}
             className="text-xs font-mono font-medium text-nd-teal hover:underline cursor-pointer"
           >
-            Close Inspector
+            {t.monitorPreview.closeInspectorBtn}
           </button>
         </div>
       </div>

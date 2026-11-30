@@ -45,7 +45,7 @@ export const Footer: FC = () => {
             </p>
             <div className="flex items-center gap-2 pt-1 text-xs text-[#7A9687]">
               <ShieldCheck className="w-3.5 h-3.5 text-nd-online" />
-              <span>No user tracking · No account needed</span>
+              <span>{t.footer.noTrackingNotice}</span>
             </div>
           </div>
 
@@ -120,16 +120,15 @@ export const Footer: FC = () => {
           {/* Ethics & Voluntary Support */}
           <div className="space-y-3">
             <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-nd-footer-text">
-              Transparency
+              {t.footer.transparencyHeading}
             </h4>
             <div className="p-3 rounded-md bg-[#122E22] border border-[#1A3B2E] text-xs text-nd-footer-muted leading-relaxed space-y-2">
               <div className="flex items-center gap-1.5 font-medium text-nd-footer-text">
                 <HeartHandshake className="w-4 h-4 text-nd-teal" />
-                <span>Zero Pay-to-Win</span>
+                <span>{t.footer.zeroPayToWin}</span>
               </div>
               <p className="text-[#8FA89C]">
-                NetDetect is funded through voluntary contributions and transparent hardware
-                referrals. Hardware ratings are never sold.
+                {t.footer.fundingDesc}
               </p>
             </div>
           </div>

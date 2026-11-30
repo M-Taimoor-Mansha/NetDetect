@@ -26,7 +26,7 @@ export const TechnicalFaqSection: FC = () => {
         {/* Header Block */}
         <div className="max-w-2xl space-y-2">
           <Badge variant="neutral" size="sm">
-            TECHNICAL KNOWLEDGE BASE
+            {t.faq.sectionBadge}
           </Badge>
           <h2 className="font-heading font-bold text-2xl sm:text-3xl text-nd-text tracking-tight">
             {t.faq.title}

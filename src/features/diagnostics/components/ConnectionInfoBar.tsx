@@ -6,6 +6,7 @@
 
 import type { FC } from 'react';
 import { ShieldCheck, Wifi, Server, Radio, Info } from 'lucide-react';
+import { useI18n } from '../../../hooks/useI18n.ts';
 import type { FullDiagnosticReport } from '../types/dashboard.ts';
 
 export interface ConnectionInfoBarProps {
@@ -23,22 +24,30 @@ export const ConnectionInfoBar: FC<ConnectionInfoBarProps> = ({
   report,
   environment,
 }) => {
+  const { t } = useI18n();
   const env = report?.environment ?? environment ?? {};
   const webrtcInfo = report?.webrtc;
+
+  const nodeDisplay = t.diagnostics.nodeLabel.replace('{value}', nodeUrl.replace(/^https?:\/\//, ''));
+  const protocolDisplay = env.protocol ? env.protocol : t.diagnostics.protocolFallback;
+  const webrtcDisplay = webrtcInfo ? webrtcInfo.statusText : t.diagnostics.webrtcReadyFallback;
+  const browserApiDisplay =
+    env.downlinkEstimate ??
+    (env.effectiveType ? `${env.effectiveType}` : t.diagnostics.browserApiSandbox);
 
   return (
     <div className="p-3.5 sm:p-4 rounded-xl bg-nd-bg-secondary/50 border border-nd-border space-y-2 text-xs">
       <div className="flex items-center gap-1.5 text-nd-text-secondary font-medium font-sans">
         <Info className="w-3.5 h-3.5 text-nd-teal shrink-0" />
-        <span>Connection & Environment Telemetry:</span>
+        <span>{t.diagnostics.connectionTelemetryTitle}</span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-nd-text font-mono">
         {/* Node Endpoint */}
         <div className="flex items-center gap-2 min-w-0 bg-nd-surface px-3 py-2 rounded-lg border border-nd-border-subtle">
           <Server className="w-3.5 h-3.5 text-nd-teal shrink-0" />
-          <span className="min-w-0 break-words leading-snug" title={`Node: ${nodeUrl}`}>
-            Node: {nodeUrl.replace(/^https?:\/\//, '')}
+          <span className="min-w-0 break-words leading-snug" title={nodeDisplay}>
+            {nodeDisplay}
           </span>
         </div>
 
@@ -47,9 +56,9 @@ export const ConnectionInfoBar: FC<ConnectionInfoBarProps> = ({
           <ShieldCheck className="w-3.5 h-3.5 text-nd-teal shrink-0" />
           <span
             className="min-w-0 break-words leading-snug"
-            title={env.protocol ? env.protocol : 'Protocol: HTTP/1.1 or HTTP/2'}
+            title={protocolDisplay}
           >
-            {env.protocol ? env.protocol : 'Protocol: HTTP/1.1 or HTTP/2'}
+            {protocolDisplay}
           </span>
         </div>
 
@@ -58,11 +67,9 @@ export const ConnectionInfoBar: FC<ConnectionInfoBarProps> = ({
           <Radio className="w-3.5 h-3.5 text-nd-teal shrink-0" />
           <span
             className="min-w-0 break-words leading-snug"
-            title={webrtcInfo ? webrtcInfo.statusText : 'WebRTC: Ready for UDP probing'}
+            title={webrtcDisplay}
           >
-            {webrtcInfo
-              ? webrtcInfo.statusText
-              : 'WebRTC: Ready for UDP probing'}
+            {webrtcDisplay}
           </span>
         </div>
 
@@ -71,9 +78,9 @@ export const ConnectionInfoBar: FC<ConnectionInfoBarProps> = ({
           <Wifi className="w-3.5 h-3.5 text-nd-amber shrink-0" />
           <span
             className="min-w-0 break-words leading-snug text-nd-text-secondary"
-            title={env.downlinkEstimate ?? 'Browser API estimate unavailable'}
+            title={env.downlinkEstimate ?? t.diagnostics.browserApiUnavailable}
           >
-            {env.downlinkEstimate ?? (env.effectiveType ? `${env.effectiveType} estimate` : 'Browser API: Sandbox')}
+            {browserApiDisplay}
           </span>
         </div>
       </div>
