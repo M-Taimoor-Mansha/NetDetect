@@ -676,7 +676,7 @@ test.describe('NetDetect Consumer Diagnostics Dashboard E2E', () => {
     await page.goto('/');
 
     for (const langPattern of [/العربية/, /اردو/]) {
-      const langButton = page.getByRole('button', { name: /Select interface language/i });
+      const langButton = page.locator('header button[aria-haspopup="true"]');
       await langButton.click();
 
       const menuItem = page.getByRole('menuitem', { name: langPattern });
