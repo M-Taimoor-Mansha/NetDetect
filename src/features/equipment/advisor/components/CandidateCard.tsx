@@ -202,10 +202,10 @@ export const CandidateCard: FC<CandidateCardProps> = ({
           <div className="p-2.5 rounded-xl bg-nd-bg-secondary/50 border border-nd-border/50">
             <div className="flex items-center gap-1.5 text-[11px] font-mono text-nd-text-tertiary">
               <Wifi className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Wi-Fi</span>
+              <span>{adv.wifiLabel}</span>
             </div>
             <p className="font-mono text-xs font-bold text-nd-text mt-0.5 truncate capitalize">
-              {equipment.wireless.generation !== 'none' ? equipment.wireless.generation : 'Wired Only'}
+              {equipment.wireless.generation !== 'none' ? equipment.wireless.generation : adv.wiredOnlyLabel}
             </p>
           </div>
 
@@ -215,7 +215,7 @@ export const CandidateCard: FC<CandidateCardProps> = ({
               <span>SQM</span>
             </div>
             <p className="font-mono text-xs font-bold text-nd-text mt-0.5 truncate">
-              {equipment.software.sqmSupport.capable === true ? 'Capable' : 'Unsupported'}
+              {equipment.software.sqmSupport.capable === true ? adv.supportedLabel : adv.unsupportedLabel}
             </p>
           </div>
         </div>

@@ -99,7 +99,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
             </h3>
             {device.isGateway && (
               <Badge variant="teal" size="sm">
-                Gateway
+                {top.gatewayBadge}
               </Badge>
             )}
           </div>
@@ -127,7 +127,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
         <div className="space-y-3">
           <h4 className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold flex items-center gap-1.5">
             <Network className="w-4 h-4 text-blue-600" />
-            Network Identifiers
+            {top.networkIdentifiers}
           </h4>
           <div className="bg-slate-50 rounded-lg p-3 border border-nd-border space-y-2 text-xs">
             <div className="flex justify-between items-center py-1 border-b border-slate-200">
@@ -234,7 +234,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
               ))}
             </div>
           ) : (
-            <p className="text-xs text-slate-400 italic">No network interfaces declared.</p>
+            <p className="text-xs text-slate-400 italic">{top.noInterfacesDeclared}</p>
           )}
         </div>
 
@@ -258,7 +258,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
                   >
                     <div>
                       <span className="font-heading font-bold text-slate-800">
-                        {otherDevice?.name ?? 'Unknown Device'}
+                        {otherDevice?.name ?? top.unknownDevice}
                       </span>
                       <div className="flex items-center gap-2 mt-0.5">
                         <span className="font-mono text-[10px] text-slate-500">
@@ -279,7 +279,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
                         }
                       }}
                       className="p-1.5 rounded hover:bg-red-50 text-slate-400 hover:text-red-600 transition-colors"
-                      title="Remove link"
+                      title={top.removeLinkTitle}
                     >
                       <Unlink className="w-3.5 h-3.5" />
                     </button>
@@ -288,7 +288,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
               })}
             </div>
           ) : (
-            <p className="text-xs text-slate-400 italic">No active links connected to this device.</p>
+            <p className="text-xs text-slate-400 italic">{top.noActiveLinks}</p>
           )}
         </div>
 
@@ -334,7 +334,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
                 onClick={() => setIsEditingNotes(true)}
                 className="text-xs text-blue-600 hover:underline font-medium"
               >
-                Edit
+                {top.editNotesBtn}
               </button>
             )}
           </div>
@@ -345,7 +345,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
                 onChange={(e) => setNotesText(e.target.value)}
                 rows={3}
                 className="w-full text-xs p-2.5 bg-slate-50 border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 focus:bg-white"
-                placeholder="Add private operational notes, switch port labels, location..."
+                placeholder={top.notesPlaceholder}
               />
               <div className="flex justify-end gap-2">
                 <Button size="sm" variant="ghost" onClick={() => setIsEditingNotes(false)}>
@@ -361,7 +361,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
               {device.customNotes ? (
                 device.customNotes
               ) : (
-                <span className="text-slate-400 italic">No notes added.</span>
+                <span className="text-slate-400 italic">{top.noNotesAdded}</span>
               )}
             </p>
           )}

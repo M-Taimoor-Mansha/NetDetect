@@ -132,6 +132,7 @@ export const fr: Translations = {
     feedbackChangeBtn: 'Modifier la réponse',
   },
   equipment: {
+    ...en.equipment,
     sectionBadge: 'ZONE 02 · INTELLIGENCE MATÉRIELLE',
     sectionTitle: 'Inspecteur d\'équipement et catalogue vérifié',
     sectionSubtitle: 'Auditez les spécifications matérielles vérifiées des routeurs, passerelles et systèmes maillés, ou inspectez en toute confidentialité l\'export de votre routeur local dans votre navigateur. Aucune configuration, identifiant ou adresse MAC client ne quitte votre machine.',
@@ -359,6 +360,7 @@ export const fr: Translations = {
     activeLease: 'Actif',
   },
   advisor: {
+    ...en.advisor,
       "wizardTitle": "Conseiller Matériel Intelligent & Comparateur",
       "wizardSubtitle": "Évaluez la compatibilité matérielle selon vos besoins réseau réels, votre débit FAI et vos données de diagnostic, sans biais commercial.",
       "stepIndicator": "Étape {current} sur {total}",
@@ -597,6 +599,7 @@ export const fr: Translations = {
     corroborationCaveatDesc: 'Le remplacement du matériel réseau ne résoudra pas les problèmes provenant de votre FAI, du routage externe ou des câbles Ethernet.'
   },
   topology: {
+    ...en.topology,
       "sectionBadge": "ZONE 02.4 · TOPOLOGIE & INVENTAIRE",
       "sectionTitle": "Inventaire Réseau Assisté & Cartographie Topologique",
       "sectionSubtitle": "Inspectez, cartographiez et organisez les équipements et liaisons locaux grâce à une analyse privée côté client, une visualisation interactive et une persistance facultative.",

@@ -229,7 +229,7 @@ const ContextPanel: FC<ContextPanelProps> = ({ context, onChange }) => {
           <span className="font-normal text-nd-text-secondary">{t.troubleshooting.contextSubtitle}</span>
         </h3>
         <p className="text-xs text-nd-text-secondary mt-0.5">
-          Answers are used only locally. Nothing is transmitted to external servers.
+          {t.troubleshooting.contextLocalPrivacyNote}
         </p>
       </div>
 
@@ -399,7 +399,7 @@ export const TroubleshootingView: FC<TroubleshootingViewProps> = ({ report, onRu
 
       {/* Actionable findings — always visible */}
       {grouped.actionable.length > 0 ? (
-        <section aria-label="Actionable findings" className="space-y-4">
+        <section aria-label={t.troubleshooting.actionableFindingsAria} className="space-y-4">
           <div className="flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-nd-status-offline shrink-0" aria-hidden="true" />
             <h3 className="font-heading font-bold text-base text-nd-text">

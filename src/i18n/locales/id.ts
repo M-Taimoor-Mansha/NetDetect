@@ -132,6 +132,7 @@ export const id: Translations = {
     feedbackChangeBtn: 'Ubah respons',
   },
   equipment: {
+    ...en.equipment,
     sectionBadge: 'AREA 02 · INTELIJEN PERANGKAT KERAS',
     sectionTitle: 'Inspektor Perangkat dan Katalog Terverifikasi',
     sectionSubtitle: 'Audit spesifikasi perangkat keras router, gateway, dan sistem mesh yang terverifikasi, atau periksa ekspor router lokal Anda secara privat di dalam sandbox browser. Tidak ada konfigurasi, kredensial, atau alamat MAC klien yang keluar dari perangkat Anda.',
@@ -359,6 +360,7 @@ export const id: Translations = {
     activeLease: 'Aktif',
   },
   advisor: {
+    ...en.advisor,
       "wizardTitle": "Pencari & Penasihat Perangkat Cerdas",
       "wizardSubtitle": "Evaluasi kompatibilitas perangkat keras berdasarkan kebutuhan jaringan fisik, paket ISP, dan hasil diagnostik tanpa bias komersial.",
       "stepIndicator": "Langkah {current} dari {total}",
@@ -597,6 +599,7 @@ export const id: Translations = {
     corroborationCaveatDesc: 'Mengganti perangkat keras jaringan tidak akan memperbaiki masalah yang bersumber dari ISP, rute eksternal, atau kabel Ethernet fisik.'
   },
   topology: {
+    ...en.topology,
       "sectionBadge": "AREA 02.4 · TOPOLOGI & INVENTARIS",
       "sectionTitle": "Inventaris Jaringan Berbantu & Pembuat Topologi",
       "sectionSubtitle": "Periksa, petakan, dan atur perangkat dan tautan lokal dengan penguraian sisi klien yang aman, visualisasi interaktif, dan penyimpanan browser opsional.",

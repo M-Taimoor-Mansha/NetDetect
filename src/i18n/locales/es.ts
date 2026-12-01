@@ -132,6 +132,7 @@ export const es: Translations = {
     feedbackChangeBtn: 'Cambiar respuesta',
   },
   equipment: {
+    ...en.equipment,
     sectionBadge: 'ÁREA 02 · INTELIGENCIA DE HARDWARE',
     sectionTitle: 'Inspector de Equipos y Catálogo Verificado',
     sectionSubtitle: 'Audite especificaciones verificadas de enrutadores, puertas de enlace y sistemas mesh, o inspeccione de forma privada la exportación de su enrutador local dentro del entorno aislado de su navegador. Ninguna configuración, credencial o dirección MAC sale de su equipo.',
@@ -359,6 +360,7 @@ export const es: Translations = {
     activeLease: 'Activo',
   },
   advisor: {
+    ...en.advisor,
       "wizardTitle": "Buscador y Asesor Inteligente de Equipos",
       "wizardSubtitle": "Evalúe la compatibilidad de hardware según sus necesidades de red, plan de ISP y mediciones diagnósticas sin sesgos comerciales.",
       "stepIndicator": "Paso {current} de {total}",
@@ -597,6 +599,7 @@ export const es: Translations = {
     corroborationCaveatDesc: 'Reemplazar el hardware de red no resolverá problemas originados en su ISP, enrutamiento externo o cables Ethernet físicos.'
   },
   topology: {
+    ...en.topology,
       "sectionBadge": "ÁREA 02.4 · TOPOLOGÍA E INVENTARIO",
       "sectionTitle": "Mapeador de Topología e Inventario de Red Asistido",
       "sectionSubtitle": "Inspeccione, mapee y organice dispositivos y enlaces locales con análisis privado en cliente, visualización interactiva y persistencia opcional en el navegador.",

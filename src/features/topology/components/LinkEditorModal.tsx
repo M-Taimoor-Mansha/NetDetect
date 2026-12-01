@@ -50,11 +50,11 @@ export const LinkEditorModal: FC<LinkEditorModalProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!sourceId || !targetId) {
-      setValidationError('Please select both source and target devices.');
+      setValidationError(top.linkSelectSourceError);
       return;
     }
     if (sourceId === targetId) {
-      setValidationError('Cannot connect a device to itself.');
+      setValidationError(top.linkSelfError);
       return;
     }
 
@@ -92,7 +92,7 @@ export const LinkEditorModal: FC<LinkEditorModalProps> = ({
             }}
             className="w-full text-sm px-3 py-2 bg-slate-50 border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 cursor-pointer"
           >
-            <option value="">Select source device...</option>
+            <option value="">{top.linkSelectSourcePlaceholder}</option>
             {allDevices.map((d) => (
               <option key={d.id} value={d.id} disabled={d.id === targetId}>
                 {d.name} ({d.category})
@@ -115,7 +115,7 @@ export const LinkEditorModal: FC<LinkEditorModalProps> = ({
             }}
             className="w-full text-sm px-3 py-2 bg-slate-50 border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 cursor-pointer"
           >
-            <option value="">Select target device...</option>
+            <option value="">{top.linkSelectTargetPlaceholder}</option>
             {allDevices.map((d) => (
               <option key={d.id} value={d.id} disabled={d.id === sourceId}>
                 {d.name} ({d.category})

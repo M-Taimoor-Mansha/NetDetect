@@ -132,6 +132,7 @@ export const ptBR: Translations = {
     feedbackChangeBtn: 'Alterar resposta',
   },
   equipment: {
+    ...en.equipment,
     sectionBadge: 'ÁREA 02 · INTELIGÊNCIA DE HARDWARE',
     sectionTitle: 'Inspetor de Equipamentos e Catálogo Verificado',
     sectionSubtitle: 'Audite especificações verificadas de roteadores, gateways e sistemas mesh, ou inspecione de forma privada a exportação do seu roteador local dentro do sandbox do navegador. Nenhuma configuração, credencial ou endereço MAC de cliente sai do seu dispositivo.',
@@ -359,6 +360,7 @@ export const ptBR: Translations = {
     activeLease: 'Ativo',
   },
   advisor: {
+    ...en.advisor,
       "wizardTitle": "Buscador e Consultor Inteligente de Equipamentos",
       "wizardSubtitle": "Avalie a compatibilidade do hardware com base nas suas necessidades reais de rede, velocidade do provedor e evidências diagnósticas, sem viés comercial.",
       "stepIndicator": "Etapa {current} de {total}",
@@ -597,6 +599,7 @@ export const ptBR: Translations = {
     corroborationCaveatDesc: 'A substituição de hardware de rede não resolverá falhas originadas no provedor (ISP), roteamento externo ou cabeamento físico.'
   },
   topology: {
+    ...en.topology,
       "sectionBadge": "ÁREA 02.4 · TOPOLOGIA E INVENTÁRIO",
       "sectionTitle": "Inventário de Rede Assistido e Mapeador de Topologia",
       "sectionSubtitle": "Inspecione, mapeie e organize dispositivos e conexões locais com análise estritamente privada no cliente, visualização interativa e persistência opcional.",

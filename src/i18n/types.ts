@@ -365,12 +365,31 @@ export interface Translations {
     feedbackTitle: string;
     feedbackYes: string;
     feedbackNo: string;
-    feedbackPrompt: string;
+  feedbackPrompt: string;
     feedbackPlaceholder: string;
     feedbackSaveBtn: string;
     feedbackPrivacyNotice: string;
     feedbackThankYou: string;
     feedbackChangeBtn: string;
+    originMeasured: string;
+    originDerived: string;
+    originUserReported: string;
+    reliabilityReliable: string;
+    reliabilityDegraded: string;
+    reliabilityUnavailable: string;
+    disqualifierBadge: string;
+    contradictionBadge: string;
+    correlationGroupLabel: string;
+    criteriaCount: string;
+    metricsCount: string;
+    criteriaAria: string;
+    measurementsAria: string;
+    feedbackSavedAria: string;
+    feedbackSectionAria: string;
+    storedLocally: string;
+    remediationChecklistAria: string;
+    actionableFindingsAria: string;
+    contextLocalPrivacyNote: string;
   };
   equipment: EquipmentTranslations;
   advisor: AdvisorTranslations;
@@ -752,6 +771,8 @@ export interface EquipmentTranslations {
   unverifiedClientHostname: string;
   unknownHostname: string;
   activeLease: string;
+  loadingAdvisor: string;
+  loadingTopology: string;
 }
 
 export interface AdvisorTranslations {
@@ -1009,6 +1030,15 @@ export interface AdvisorTranslations {
   corroborationDesc: string;
   corroborationCaveatTitle: string;
   corroborationCaveatDesc: string;
+  compareTrayAria: string;
+  compareBtn: string;
+  stepsNavAria: string;
+  verificationLabel: string;
+  wiredOnlyLabel: string;
+  supportedLabel: string;
+  unsupportedLabel: string;
+  unknownLabel: string;
+  wifiLabel: string;
 }
 
 export interface TopologyTranslations {
@@ -1130,5 +1160,72 @@ export interface TopologyTranslations {
   stagingField: string;
   stagingCurrent: string;
   stagingIncoming: string;
+
+  // Persistence, ICE, Staging, Modals & Graph
+  persistenceTitle: string;
+  persistenceActiveBadge: string;
+  persistenceMemoryBadge: string;
+  persistenceActiveDesc: string;
+  persistenceMemoryDesc: string;
+  currentInventoryCount: string;
+  clearAllInventoryBtn: string;
+  confirmPurgePrompt: string;
+  confirmPurgeBtn: string;
+  icePassiveProbeBadge: string;
+  iceSandboxNoticeTitle: string;
+  iceStunReflexCandidate: string;
+  iceStunReflexive: string;
+  iceStunReflexDesc: string;
+  iceDirectPeerDesc: string;
+  iceRfc8828Privacy: string;
+  iceActive: string;
+  iceProtected: string;
+  iceMdnsDesc: string;
+  importTitle: string;
+  importSubtitle: string;
+  importCloseAria: string;
+  importUploadAria: string;
+  importDropzoneTitle: string;
+  importDropzoneDesc: string;
+  importWorkerPrivacy: string;
+  importParsing: string;
+  importFailed: string;
+  importCandidatesFound: string;
+  importSelectAll: string;
+  importDeselectAll: string;
+  importLeaseActive: string;
+  importLeaseExpired: string;
+  importInferredGateway: string;
+  importDupLikely: string;
+  importDupIpWarn: string;
+  importCreateSeparate: string;
+  importUpdateExisting: string;
+  importHideChanges: string;
+  importViewChanges: string;
+  importSelectAnother: string;
+  importAddDevicesBtn: string;
+  importParseError: string;
+  importReadError: string;
+  linkSelectSourceError: string;
+  linkSelfError: string;
+  linkSelectSourcePlaceholder: string;
+  linkSelectTargetPlaceholder: string;
+  gatewayBadge: string;
+  networkIdentifiers: string;
+  noInterfacesDeclared: string;
+  noActiveLinks: string;
+  unknownDevice: string;
+  removeLinkTitle: string;
+  editNotesBtn: string;
+  notesPlaceholder: string;
+  noNotesAdded: string;
+  deviceNamePlaceholder: string;
+  hostnameLabel: string;
+  addPortBtn: string;
+  portNamePlaceholder: string;
+  notesFormPlaceholder: string;
+  viewDetailsTitle: string;
+  loopBadge: string;
+  gatewayRoleLabel: string;
 }
 

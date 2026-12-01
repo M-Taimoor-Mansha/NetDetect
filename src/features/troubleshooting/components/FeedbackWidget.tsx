@@ -105,7 +105,7 @@ export const FeedbackWidget: FC<FeedbackWidgetProps> = ({ profileId, className }
         )}
         role="status"
         aria-live="polite"
-        aria-label="Feedback saved confirmation"
+        aria-label={t.troubleshooting.feedbackSavedAria}
       >
         <div className="flex items-center gap-2 text-nd-text">
           <CheckCircle2 className="w-4 h-4 text-nd-status-online shrink-0" aria-hidden="true" />
@@ -114,7 +114,7 @@ export const FeedbackWidget: FC<FeedbackWidgetProps> = ({ profileId, className }
           </span>
           <span className="font-mono text-[10px] text-nd-text-tertiary flex items-center gap-1 ms-1">
             <ShieldCheck className="w-3 h-3 text-nd-teal inline" aria-hidden="true" />
-            Stored locally in your browser
+            {t.troubleshooting.storedLocally}
           </span>
         </div>
 
@@ -136,7 +136,7 @@ export const FeedbackWidget: FC<FeedbackWidgetProps> = ({ profileId, className }
         className,
       )}
       role="group"
-      aria-label="Diagnostic feedback section"
+      aria-label={t.troubleshooting.feedbackSectionAria}
     >
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2">

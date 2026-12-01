@@ -264,7 +264,7 @@ export const DeviceInventoryList: FC<DeviceInventoryListProps> = ({
                       <button
                         type="button"
                         onClick={() => onSelectDevice(device.id)}
-                        title="View details"
+                        title={top.viewDetailsTitle}
                         className="p-1.5 rounded hover:bg-slate-200 text-slate-600 hover:text-slate-900 transition-colors"
                       >
                         <Eye className="w-4 h-4" />

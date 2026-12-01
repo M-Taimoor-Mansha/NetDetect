@@ -285,7 +285,7 @@ export const AdvisorResultsView: FC<AdvisorResultsViewProps> = ({
       {selectedForCompare.length > 0 && (
         <div
           role="region"
-          aria-label="Compare Tray"
+          aria-label={adv.compareTrayAria}
           className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-2xl p-3 sm:p-4 rounded-2xl bg-nd-forest text-nd-surface shadow-2xl border border-nd-forest/60 flex items-center justify-between gap-3 animate-in slide-in-from-bottom-4 duration-200"
         >
           <div className="flex items-center gap-2 overflow-hidden">
@@ -315,7 +315,7 @@ export const AdvisorResultsView: FC<AdvisorResultsViewProps> = ({
                   : 'bg-nd-surface/20 text-nd-surface/50 cursor-not-allowed'
               )}
             >
-              Compare
+              {adv.compareBtn}
             </button>
           </div>
         </div>

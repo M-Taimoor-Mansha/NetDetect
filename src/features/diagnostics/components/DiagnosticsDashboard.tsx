@@ -21,6 +21,7 @@ import {
   Activity,
   HelpCircle,
 } from 'lucide-react';
+import { useI18n } from '../../../hooks/useI18n.ts';
 import { Button } from '../../../components/ui/Button.tsx';
 import { Badge } from '../../../components/ui/Badge.tsx';
 import { MetricCard } from './MetricCard.tsx';
@@ -50,6 +51,7 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
   onReportComplete,
   onBusyChange,
 }) => {
+  const { t } = useI18n();
   const {
     state,
     progress,
@@ -153,12 +155,12 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
       .then(() => {
         setCopied(true);
         setTimeout(() => setCopied(false), 2500);
-        toast.success('Report Copied to Clipboard', {
-          description: 'Technical diagnostic metrics copied in plain-text markdown format.',
+        toast.success(t.diagnostics.copyToastTitle, {
+          description: t.diagnostics.copyToastDesc,
         });
       })
       .catch(() => {
-        toast.error('Failed to copy report to clipboard');
+        toast.error(t.diagnostics.copyToastError);
       });
   };
 
@@ -177,7 +179,7 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
     a.download = `netdetect-report-${Date.now()}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    toast.success('JSON Report Downloaded');
+    toast.success(t.diagnostics.jsonToastTitle);
   };
 
   // Derive current values based on whether test is live or completed
@@ -192,9 +194,11 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
     : null;
 
   const downloadBytes = report?.download
-    ? `${(report.download.bytesReceived / 1_000_000).toFixed(1)} MB received (${(report.download.durationMs / 1000).toFixed(1)}s)`
+    ? t.diagnostics.bytesReceived
+        .replace('{mb}', (report.download.bytesReceived / 1_000_000).toFixed(1))
+        .replace('{sec}', (report.download.durationMs / 1000).toFixed(1))
     : isMeasuringDownload
-    ? `${(progress.bytesDownloaded / 1_000_000).toFixed(1)} MB stream`
+    ? t.diagnostics.bytesStream.replace('{mb}', (progress.bytesDownloaded / 1_000_000).toFixed(1))
     : undefined;
 
   const uploadValue = report?.upload
@@ -204,9 +208,11 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
     : null;
 
   const uploadBytes = report?.upload
-    ? `${(report.upload.bytesAcknowledged / 1_000_000).toFixed(1)} MB confirmed (${(report.upload.durationMs / 1000).toFixed(1)}s)`
+    ? t.diagnostics.bytesConfirmed
+        .replace('{mb}', (report.upload.bytesAcknowledged / 1_000_000).toFixed(1))
+        .replace('{sec}', (report.upload.durationMs / 1000).toFixed(1))
     : isMeasuringUpload
-    ? `${(progress.bytesUploaded / 1_000_000).toFixed(1)} MB acknowledged`
+    ? t.diagnostics.bytesAcknowledged.replace('{mb}', (progress.bytesUploaded / 1_000_000).toFixed(1))
     : undefined;
 
   const httpRttValue = report?.httpRtt
@@ -253,11 +259,11 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
         >
           <AlertTriangle className="w-4 h-4 text-nd-amber mt-0.5 shrink-0" />
           <div className="space-y-0.5">
-            <p className="font-semibold text-nd-text">No Measurement Node Configured</p>
+            <p className="font-semibold text-nd-text">{t.diagnostics.nodeUnconfiguredTitle}</p>
             <p className="text-nd-text-secondary text-xs leading-relaxed">
-              A NetDetect measurement node URL is required to run diagnostics. Set the{' '}
+              {t.diagnostics.nodeUnconfiguredDescPrefix}{' '}
               <code className="font-mono bg-nd-bg-secondary px-1 rounded">VITE_NETDETECT_NODE_URL</code>{' '}
-              environment variable to the URL of your deployed Go measurement server and rebuild.
+              {t.diagnostics.nodeUnconfiguredDescSuffix}
             </p>
           </div>
         </div>
@@ -268,19 +274,17 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <Badge variant="teal" size="sm">
-                Phase 2 Engine Live
+                {t.diagnostics.engineBadge}
               </Badge>
               <span className="text-xs font-mono text-nd-text-tertiary">
-                RFC 3550 / WebRTC SCTP / Stream HTTP
+                {t.diagnostics.engineSpecs}
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-heading font-bold text-nd-text tracking-tight">
-              Network Diagnostics Engine
+              {t.diagnostics.engineTitle}
             </h2>
             <p className="text-sm text-nd-text-secondary max-w-2xl leading-relaxed">
-              Genuine multi-phase network measurement. Measures HTTP application latency, streaming
-              downlink bandwidth, server-confirmed uplink throughput, and genuine UDP DataChannel
-              jitter and packet loss.
+              {t.diagnostics.engineDesc}
             </p>
           </div>
 
@@ -293,8 +297,8 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
                 onClick={cancelTest}
                 className="border-nd-offline text-nd-offline hover:bg-nd-offline/10"
               >
-                <Square className="w-4 h-4 mr-2 fill-current" />
-                Cancel Test
+                <Square className="w-4 h-4 me-2 fill-current" />
+                {t.diagnostics.cancelTestBtn}
               </Button>
             ) : (
               <Button
@@ -304,18 +308,18 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
                 disabled={nodeUnconfigured}
                 aria-describedby={nodeUnconfigured ? 'node-unconfigured-notice' : undefined}
               >
-                <Play className="w-4 h-4 mr-2 fill-current" />
+                <Play className="w-4 h-4 me-2 fill-current" />
                 {nodeUnconfigured
-                  ? 'Measurement Node Required'
+                  ? t.diagnostics.nodeRequiredBtn
                   : state === 'completed' || state === 'partially-completed'
-                  ? 'Run Test Again'
-                  : 'Start Diagnostic Test'}
+                  ? t.diagnostics.runAgainBtn
+                  : t.diagnostics.startTestBtn}
               </Button>
             )}
 
             {onClose && isModalView && !isBusy && (
               <Button variant="ghost" size="lg" onClick={onClose}>
-                Close
+                {t.diagnostics.closeBtn}
               </Button>
             )}
           </div>
@@ -329,15 +333,15 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
               className="flex items-center gap-2 text-sm font-semibold text-nd-text"
             >
               <Zap className="w-4 h-4 text-nd-forest" />
-              In-Depth Diagnostics (Bufferbloat &amp; Loaded Latency)
+              {t.diagnostics.inDepthTitle}
             </span>
             <p className="text-xs text-nd-text-secondary">
-              Concurrently measures WebRTC UDP latency under active download and upload saturation.
+              {t.diagnostics.inDepthDesc}
             </p>
             <p className="text-[11px] text-nd-text-tertiary">
-              Estimated data transfer: ~50–150 MB (subject to configured 100 MiB download / 50 MiB upload server cap).
-              <span className="text-amber-800 dark:text-amber-400 font-medium ml-1">
-                ⚠️ Notice: Enable on metered/mobile links only if you have adequate data quota.
+              {t.diagnostics.inDepthEstimate}
+              <span className="text-amber-800 dark:text-amber-400 font-medium ms-1">
+                {t.diagnostics.inDepthMeteredNotice}
               </span>
             </p>
           </div>
@@ -358,12 +362,12 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
               <span
                 aria-hidden="true"
                 className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
-                  inDepthBufferbloat ? 'translate-x-5' : 'translate-x-0'
+                  inDepthBufferbloat ? 'translate-x-5 rtl:-translate-x-5' : 'translate-x-0'
                 }`}
               />
             </button>
             <span className="text-xs font-mono font-medium text-nd-text">
-              {inDepthBufferbloat ? 'Enabled' : 'Disabled (Default)'}
+              {inDepthBufferbloat ? t.diagnostics.inDepthEnabled : t.diagnostics.inDepthDisabled}
             </span>
           </div>
         </div>
@@ -391,7 +395,7 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
               <p className="text-xs leading-relaxed text-nd-text">{error.message}</p>
               {error.retryAfterSec && (
                 <span className="text-[11px] font-mono text-nd-text-secondary block mt-1">
-                  Retry after: {error.retryAfterSec} seconds.
+                  {t.diagnostics.retryAfter.replace('{seconds}', String(error.retryAfterSec))}
                 </span>
               )}
             </div>
@@ -400,7 +404,7 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
 
         {/* Connection & Environmental Metadata */}
         <ConnectionInfoBar
-          nodeUrl={nodeUrl ?? 'Not configured'}
+          nodeUrl={nodeUrl ?? t.diagnostics.nodeNotConfiguredValue}
           report={report}
           environment={report?.environment}
         />
@@ -410,7 +414,7 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Download Speed */}
         <MetricCard
-          label="Download Speed"
+          label={t.diagnostics.downloadSpeedLabel}
           value={downloadValue}
           unit="Mbps"
           subValue={downloadBytes}
@@ -419,17 +423,17 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
           quotaWarning={report?.download?.quotaReached}
           badge={
             isMeasuringDownload
-              ? { text: 'Streaming...', variant: 'teal' }
+              ? { text: t.diagnostics.streamingBadge, variant: 'teal' }
               : report?.download
-              ? { text: 'Sustained', variant: 'teal' }
+              ? { text: t.diagnostics.sustainedBadge, variant: 'teal' }
               : undefined
           }
-          footnote="Calculated from ReadableStream byte counts over multi-worker pool. TCP slow-start warmup excluded."
+          footnote={t.diagnostics.downloadFootnote}
         />
 
         {/* Upload Speed */}
         <MetricCard
-          label="Upload Speed"
+          label={t.diagnostics.uploadSpeedLabel}
           value={uploadValue}
           unit="Mbps"
           subValue={uploadBytes}
@@ -438,12 +442,12 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
           quotaWarning={report?.upload?.quotaReached}
           badge={
             isMeasuringUpload
-              ? { text: 'Uploading...', variant: 'teal' }
+              ? { text: t.diagnostics.uploadingBadge, variant: 'teal' }
               : report?.upload
-              ? { text: report.upload.method === 'streaming' ? 'Streaming' : 'Pipelined Chunk', variant: 'teal' }
+              ? { text: report.upload.method === 'streaming' ? t.diagnostics.streamingBadge : t.diagnostics.pipelinedChunkBadge, variant: 'teal' }
               : undefined
           }
-          footnote="Strictly calculated from server-confirmed received bytes, not unverified local client write buffers."
+          footnote={t.diagnostics.uploadFootnote}
         />
       </div>
 
@@ -451,44 +455,46 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-nd-text-secondary tracking-wide uppercase font-sans">
-            Latency & UDP Reliability Matrix
+            {t.diagnostics.latencyMatrixTitle}
           </span>
           <span className="text-[11px] font-mono text-nd-text-tertiary">
-            Monotonic performance.now() • No ICMP simulation
+            {t.diagnostics.latencyMatrixMeta}
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Origin HTTP Latency */}
           <MetricCard
-            label="HTTP Origin RTT"
+            label={t.diagnostics.httpOriginRttLabel}
             value={httpRttValue}
             unit="ms"
-            subValue="Application layer round-trip"
+            subValue={t.diagnostics.httpOriginRttSub}
             icon={<Clock className="w-4 h-4" />}
             isActive={state === 'connecting'}
-            footnote="Measured via HTTP GET request. Distinct from kernel ICMP ping."
+            footnote={t.diagnostics.httpOriginRttFootnote}
           />
 
           {/* WebRTC DataChannel RTT */}
           <MetricCard
-            label="WebRTC DataChannel RTT"
+            label={t.diagnostics.webrtcRttLabel}
             value={webrtcRttValue}
             unit="ms"
             subValue={
               report?.webrtc.rtt
-                ? `Min: ${report.webrtc.rtt.min}ms / Max: ${report.webrtc.rtt.max}ms`
+                ? t.diagnostics.webrtcRttMinMax
+                    .replace('{min}', String(report.webrtc.rtt.min))
+                    .replace('{max}', String(report.webrtc.rtt.max))
                 : undefined
             }
             icon={<Zap className="w-4 h-4" />}
             isActive={state === 'measuring-webrtc-rtt'}
             isUnavailable={isWebrtcUnavailable}
-            footnote="Direct SCTP-over-DTLS ping/pong latency. Median of 15 monotonic probes."
+            footnote={t.diagnostics.webrtcRttFootnote}
           />
 
           {/* Jitter (Downlink & Uplink) */}
           <MetricCard
-            label="Jitter (Down / Up)"
+            label={t.diagnostics.jitterLabel}
             value={
               downlinkJitterValue !== null && uplinkJitterValue !== null
                 ? `${downlinkJitterValue} / ${uplinkJitterValue}`
@@ -499,18 +505,18 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
             unit="ms"
             subValue={
               report?.webrtc.jitter
-                ? `Peak Spike: ${report.webrtc.jitter.downlinkMaxSpikeMs} ms`
+                ? t.diagnostics.jitterPeakSpike.replace('{ms}', String(report.webrtc.jitter.downlinkMaxSpikeMs))
                 : undefined
             }
             icon={<Activity className="w-4 h-4" />}
             isActive={isMeasuringWebRtc}
             isUnavailable={isWebrtcUnavailable}
-            footnote="RFC 3550 inter-arrival variance. Immune to sender/receiver clock skew."
+            footnote={t.diagnostics.jitterFootnote}
           />
 
           {/* Packet Loss (Downlink & Uplink) */}
           <MetricCard
-            label="Packet Loss (Down / Up)"
+            label={t.diagnostics.packetLossLabel}
             value={
               downlinkLossValue !== null && uplinkLossValue !== null
                 ? `${downlinkLossValue}% / ${uplinkLossValue}%`
@@ -520,13 +526,15 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
             }
             subValue={
               report?.webrtc.packetLoss
-                ? `Down: ${report.webrtc.packetLoss.downlinkLost}/${report.webrtc.packetLoss.downlinkExpected} lost`
+                ? t.diagnostics.packetLossLost
+                    .replace('{lost}', String(report.webrtc.packetLoss.downlinkLost))
+                    .replace('{expected}', String(report.webrtc.packetLoss.downlinkExpected))
                 : undefined
             }
             icon={<Radio className="w-4 h-4" />}
             isActive={isMeasuringWebRtc}
             isUnavailable={isWebrtcUnavailable}
-            footnote="Unordered, unreliable DataChannel probes with late packet observation grace."
+            footnote={t.diagnostics.packetLossFootnote}
           />
         </div>
       </div>
@@ -536,10 +544,10 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-nd-text-secondary tracking-wide uppercase font-sans">
-              Application Readiness Indices
+              {t.diagnostics.readinessSectionTitle}
             </span>
             <span className="text-[11px] font-mono text-nd-text-tertiary">
-              Deterministic Heuristic Models • Zero Fabrication
+              {t.diagnostics.readinessSectionMeta}
             </span>
           </div>
 
@@ -563,17 +571,19 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-nd-online" />
                 <span className="font-heading font-semibold text-nd-text">
-                  Verified Diagnostic Summary
+                  {t.diagnostics.verifiedSummaryTitle}
                 </span>
                 <Badge
                   variant={report.overallStatus === 'completed' ? 'teal' : 'amber'}
                   size="sm"
                 >
-                  {report.overallStatus === 'completed' ? 'Complete' : 'Partial Coverage'}
+                  {report.overallStatus === 'completed' ? t.diagnostics.statusComplete : t.diagnostics.statusPartial}
                 </Badge>
               </div>
               <p className="text-xs font-mono text-nd-text-secondary">
-                Report ID: {report.id} • Completed at {report.timestamp}
+                {t.diagnostics.reportIdTimestamp
+                  .replace('{id}', report.id)
+                  .replace('{timestamp}', report.timestamp)}
               </p>
             </div>
 
@@ -585,8 +595,8 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
                 onClick={handleCopyReport}
                 className="text-xs"
               >
-                <Copy className="w-3.5 h-3.5 mr-1.5" />
-                {copied ? 'Copied!' : 'Copy Summary'}
+                <Copy className="w-3.5 h-3.5 me-1.5" />
+                {copied ? t.diagnostics.copiedBtn : t.diagnostics.copySummaryBtn}
               </Button>
               <Button
                 variant="outline"
@@ -594,7 +604,7 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
                 onClick={handleDownloadJson}
                 className="text-xs"
               >
-                <Download className="w-3.5 h-3.5 mr-1.5" />
+                <Download className="w-3.5 h-3.5 me-1.5" />
                 JSON
               </Button>
               <Button
@@ -603,8 +613,8 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
                 onClick={startTest}
                 className="text-xs"
               >
-                <RotateCcw className="w-3.5 h-3.5 mr-1.5" />
-                Retest
+                <RotateCcw className="w-3.5 h-3.5 me-1.5" />
+                {t.diagnostics.retestBtn}
               </Button>
             </div>
           </div>
@@ -614,7 +624,7 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
             <div className="p-3.5 rounded-lg bg-nd-amber-subtle/40 border border-nd-amber/30 space-y-1.5 text-xs">
               <div className="flex items-center gap-1.5 font-semibold text-nd-amber">
                 <HelpCircle className="w-3.5 h-3.5 shrink-0" />
-                <span>Measurement Limitations & Environmental Context:</span>
+                <span>{t.diagnostics.limitationsHeading}</span>
               </div>
               <ul className="list-disc list-inside space-y-1 text-nd-text-secondary text-[11px] leading-relaxed">
                 {report.limitations.map((note, idx) => (
@@ -625,8 +635,8 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
           )}
 
           <div className="text-[11px] font-mono text-nd-text-tertiary flex items-center justify-between pt-1">
-            <span>NetDetect Diagnostic Engine • Privacy-First Architecture</span>
-            <span>Zero Tracking • No PII Persisted</span>
+            <span>{t.diagnostics.footerArchitecture}</span>
+            <span>{t.diagnostics.footerZeroTracking}</span>
           </div>
         </div>
       )}

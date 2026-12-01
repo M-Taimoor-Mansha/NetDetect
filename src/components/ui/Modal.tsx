@@ -1,5 +1,6 @@
 import { useEffect, type FC, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { useI18n } from '../../hooks/useI18n.ts';
 import { Card } from './Card.tsx';
 
 export interface ModalProps {
@@ -10,6 +11,7 @@ export interface ModalProps {
 }
 
 export const Modal: FC<ModalProps> = ({ isOpen, onClose, title, children }) => {
+  const { t } = useI18n();
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -50,7 +52,7 @@ export const Modal: FC<ModalProps> = ({ isOpen, onClose, title, children }) => {
             <button
               onClick={onClose}
               className="p-1 rounded-md text-nd-text-secondary hover:text-nd-text hover:bg-nd-bg-secondary focus-visible:outline-2 focus-visible:outline-nd-forest cursor-pointer"
-              aria-label="Close dialog"
+              aria-label={t.common.close}
             >
               <X className="w-5 h-5" />
             </button>

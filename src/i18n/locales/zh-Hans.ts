@@ -132,6 +132,7 @@ export const zhHans: Translations = {
     feedbackChangeBtn: '修改评价',
   },
   equipment: {
+    ...en.equipment,
     sectionBadge: '领域 02 · 硬件情报',
     sectionTitle: '设备检测与已验证产品目录',
     sectionSubtitle: '审计经权威验证的路由器、网关和 Mesh 硬件规格，或在浏览器隔离沙箱中本地私密分析您的路由器配置导出。没有任何配置、凭据或 MAC 地址会离开您的设备。',
@@ -359,6 +360,7 @@ export const zhHans: Translations = {
     activeLease: '有效中',
   },
   advisor: {
+    ...en.advisor,
       "wizardTitle": "智能设备选型与升级顾问",
       "wizardSubtitle": "根据您的真实网络环境、带宽规格与实测诊断证据评估硬件兼容性，零商业推广偏见。",
       "stepIndicator": "第 {current} 步，共 {total} 步",
@@ -597,6 +599,7 @@ export const zhHans: Translations = {
     corroborationCaveatDesc: '更换网络硬件无法解决源自 ISP、外部路由或物理以太网线缆的问题。请务必先检查本地布线。'
   },
   topology: {
+    ...en.topology,
       "sectionBadge": "区域 02.4 · 网络拓扑与清单",
       "sectionTitle": "辅助网络清单与拓扑制图",
       "sectionSubtitle": "使用本地隐私分析、交互式图形和可选浏览器持久化，管理和映射局域网设备与链路。",

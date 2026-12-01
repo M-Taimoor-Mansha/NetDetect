@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { Button } from '../../../components/ui/Button.tsx';
 import { Badge } from '../../../components/ui/Badge.tsx';
+import { useI18n } from '../../../hooks/useI18n.ts';
 import {
   clearAllHistory,
   deleteHistoryRecord,
@@ -32,6 +33,7 @@ import { ComparisonModal } from './ComparisonModal.tsx';
 import { toast } from 'sonner';
 
 export const HistorySection: FC = () => {
+  const { t } = useI18n();
   const [records, setRecords] = useState<HistoricalDiagnosticRecord[]>(() => loadHistoryFromStorage());
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [comparison, setComparison] = useState<HistoricalComparisonResult | null>(null);
@@ -85,8 +87,8 @@ export const HistorySection: FC = () => {
     deleteHistoryRecord(id);
     setSelectedIds((prev) => prev.filter((item) => item !== id));
     refreshHistory();
-    toast.success('Record Removed', {
-      description: 'Historical diagnostic record deleted from local browser storage.',
+    toast.success(t.diagnostics.historyDeletedToastTitle, {
+      description: t.diagnostics.historyDeletedToastDesc,
     });
   };
 
@@ -95,8 +97,8 @@ export const HistorySection: FC = () => {
     setSelectedIds([]);
     setIsConfirmingClear(false);
     refreshHistory();
-    toast.info('Local History Purged', {
-      description: 'All diagnostic summaries were removed from this device.',
+    toast.info(t.diagnostics.historyPurgedToastTitle, {
+      description: t.diagnostics.historyPurgedToastDesc,
     });
   };
 
@@ -108,14 +110,14 @@ export const HistorySection: FC = () => {
           <div className="flex items-center gap-2">
             <History className="w-5 h-5 text-nd-teal" />
             <h3 className="text-xl font-heading font-bold text-nd-text">
-              Private Diagnostic History
+              {t.diagnostics.historyTitle}
             </h3>
             <Badge variant="neutral" size="sm">
-              {records.length} {records.length === 1 ? 'Run' : 'Runs'} Saved
+              {records.length} {records.length === 1 ? t.diagnostics.historyRunSingle : t.diagnostics.historyRunPlural} {t.diagnostics.historySavedSuffix}
             </Badge>
           </div>
           <p className="text-xs text-nd-text-secondary leading-relaxed">
-            Stored exclusively in your local browser storage. Never transmitted to remote servers.
+            {t.diagnostics.historyPrivacyDesc}
           </p>
         </div>
 
@@ -128,8 +130,8 @@ export const HistorySection: FC = () => {
               onClick={handleCompare}
               className="text-xs"
             >
-              <GitCompare className="w-3.5 h-3.5 mr-1.5" />
-              Compare (2 Selected)
+              <GitCompare className="w-3.5 h-3.5 me-1.5" />
+              {t.diagnostics.historyCompareBtn}
             </Button>
           )}
 
@@ -140,15 +142,15 @@ export const HistorySection: FC = () => {
               onClick={() => setIsConfirmingClear(true)}
               className="text-xs text-nd-offline hover:bg-nd-offline/10 border-nd-border"
             >
-              <Trash2 className="w-3.5 h-3.5 mr-1.5" />
-              Clear History
+              <Trash2 className="w-3.5 h-3.5 me-1.5" />
+              {t.diagnostics.historyClearBtn}
             </Button>
           )}
 
           {isConfirmingClear && (
             <div className="flex items-center gap-2 bg-nd-offline/10 p-1.5 rounded-lg border border-nd-offline/30">
               <span className="text-xs font-semibold text-nd-offline px-1">
-                Confirm Purge?
+                {t.diagnostics.historyConfirmPurge}
               </span>
               <Button
                 variant="primary"
@@ -156,7 +158,7 @@ export const HistorySection: FC = () => {
                 onClick={handleClearAll}
                 className="text-xs bg-nd-offline hover:bg-nd-offline/90 text-white"
               >
-                Yes, Clear All
+                {t.diagnostics.historyConfirmYes}
               </Button>
               <Button
                 variant="ghost"
@@ -164,7 +166,7 @@ export const HistorySection: FC = () => {
                 onClick={() => setIsConfirmingClear(false)}
                 className="text-xs"
               >
-                Cancel
+                {t.diagnostics.historyCancelBtn}
               </Button>
             </div>
           )}
@@ -175,16 +177,16 @@ export const HistorySection: FC = () => {
       {records.length === 0 ? (
         <div className="text-center py-10 space-y-2 border border-dashed border-nd-border rounded-xl p-6">
           <Shield className="w-8 h-8 text-nd-text-tertiary mx-auto" />
-          <h4 className="text-sm font-semibold text-nd-text">No Historical Tests Recorded</h4>
+          <h4 className="text-sm font-semibold text-nd-text">{t.diagnostics.historyEmptyTitle}</h4>
           <p className="text-xs text-nd-text-secondary max-w-md mx-auto">
-            Diagnostic tests completed in this browser will be automatically saved here for historical tracking and comparison.
+            {t.diagnostics.historyEmptyDesc}
           </p>
         </div>
       ) : (
         <div className="space-y-3">
           <div className="flex items-center justify-between text-xs text-nd-text-secondary font-mono px-1">
-            <span>Select any 2 runs to compare changes over time</span>
-            <span>{selectedIds.length} / 2 selected</span>
+            <span>{t.diagnostics.historySelectHint}</span>
+            <span>{t.diagnostics.historySelectedCount.replace('{count}', String(selectedIds.length))}</span>
           </div>
 
           <div className="divide-y divide-nd-border-subtle border border-nd-border rounded-xl overflow-hidden bg-nd-bg/50">
@@ -218,11 +220,11 @@ export const HistorySection: FC = () => {
                           variant={rec.overallStatus === 'completed' ? 'teal' : 'amber'}
                           size="sm"
                         >
-                          {rec.overallStatus === 'completed' ? 'Complete' : 'Partial'}
+                          {rec.overallStatus === 'completed' ? t.diagnostics.historyStatusComplete : t.diagnostics.historyStatusPartial}
                         </Badge>
                       </div>
                       <span className="text-xs font-mono text-nd-text-secondary block">
-                        Node: {rec.nodeEndpoint} • ID: {rec.id}
+                        {t.diagnostics.nodeLabel.replace('{value}', rec.nodeEndpoint)} • ID: {rec.id}
                       </span>
                     </div>
                   </div>
@@ -260,22 +262,22 @@ export const HistorySection: FC = () => {
                       {/* Gaming Score Pill */}
                       <span
                         className="inline-flex items-center gap-1 px-2 py-1 rounded bg-nd-surface border border-nd-border-subtle"
-                        title="Gaming Readiness Score"
+                        title={t.diagnostics.historyGamingTitle}
                       >
                         <Gamepad2 className="w-3 h-3 text-nd-teal" />
                         <span className="font-bold">
-                          {r.gamingScore !== null ? r.gamingScore : 'N/A'}
+                          {r.gamingScore !== null ? r.gamingScore : t.diagnostics.comparisonNa}
                         </span>
                       </span>
 
                       {/* Video Score Pill */}
                       <span
                         className="inline-flex items-center gap-1 px-2 py-1 rounded bg-nd-surface border border-nd-border-subtle"
-                        title="Video Conferencing Score"
+                        title={t.diagnostics.historyVideoTitle}
                       >
                         <Video className="w-3 h-3 text-nd-teal" />
                         <span className="font-bold">
-                          {r.videoScore !== null ? r.videoScore : 'N/A'}
+                          {r.videoScore !== null ? r.videoScore : t.diagnostics.comparisonNa}
                         </span>
                       </span>
                     </div>
@@ -283,8 +285,8 @@ export const HistorySection: FC = () => {
                     <button
                       onClick={() => handleDelete(rec.id)}
                       className="p-1.5 text-nd-text-tertiary hover:text-nd-offline hover:bg-nd-surface rounded-lg transition-colors"
-                      title="Delete this record"
-                      aria-label={`Delete run from ${rec.displayDate}`}
+                      title={t.diagnostics.historyDeleteTitle}
+                      aria-label={`${t.diagnostics.historyDeleteTitle} (${rec.displayDate})`}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

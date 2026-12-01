@@ -14,6 +14,7 @@ import {
   Calendar,
   Layers,
 } from 'lucide-react';
+import { useI18n } from '../../../hooks/useI18n.ts';
 import { Button } from '../../../components/ui/Button.tsx';
 import { Badge } from '../../../components/ui/Badge.tsx';
 import type { HistoricalComparisonResult } from '../history/types.ts';
@@ -29,6 +30,7 @@ export const ComparisonModal: FC<ComparisonModalProps> = ({
   isOpen,
   onClose,
 }) => {
+  const { t } = useI18n();
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -64,25 +66,25 @@ export const ComparisonModal: FC<ComparisonModalProps> = ({
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <Badge variant="teal" size="sm">
-                <Layers className="w-3.5 h-3.5 mr-1" />
-                Historical Comparison
+                <Layers className="w-3.5 h-3.5 me-1" />
+                {t.diagnostics.comparisonBadge}
               </Badge>
               <span className="text-xs font-mono text-nd-text-secondary">
-                Separated by {elapsedBetween}
+                {t.diagnostics.comparisonSeparatedBy.replace('{elapsed}', elapsedBetween)}
               </span>
             </div>
             <h2
               id="comparison-modal-title"
               className="text-xl sm:text-2xl font-heading font-bold text-nd-text tracking-tight"
             >
-              Diagnostic Run Comparison
+              {t.diagnostics.comparisonTitle}
             </h2>
           </div>
 
           <button
             onClick={onClose}
             className="p-1.5 rounded-lg text-nd-text-secondary hover:text-nd-text hover:bg-nd-surface transition-colors"
-            aria-label="Close comparison modal"
+            aria-label={t.diagnostics.comparisonCloseAria}
           >
             <X className="w-5 h-5" />
           </button>
@@ -92,41 +94,41 @@ export const ComparisonModal: FC<ComparisonModalProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
           <div className="p-3.5 rounded-xl bg-nd-surface border border-nd-border space-y-1">
             <span className="text-nd-text-tertiary block text-[11px] uppercase tracking-wider font-sans font-semibold">
-              Baseline (Earlier Run)
+              {t.diagnostics.comparisonBaselineLabel}
             </span>
             <div className="flex items-center gap-1.5 font-bold text-nd-text">
               <Calendar className="w-3.5 h-3.5 text-nd-teal" />
               <span>{baselineRecord.displayDate}</span>
             </div>
             <span className="text-[11px] text-nd-text-secondary block">
-              Node: {baselineRecord.nodeEndpoint}
+              {t.diagnostics.nodeLabel.replace('{value}', baselineRecord.nodeEndpoint)}
             </span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-nd-surface border border-nd-border space-y-1">
             <span className="text-nd-text-tertiary block text-[11px] uppercase tracking-wider font-sans font-semibold">
-              Current (Later Run)
+              {t.diagnostics.comparisonCurrentLabel}
             </span>
             <div className="flex items-center gap-1.5 font-bold text-nd-text">
               <Calendar className="w-3.5 h-3.5 text-nd-teal" />
               <span>{currentRecord.displayDate}</span>
             </div>
             <span className="text-[11px] text-nd-text-secondary block">
-              Node: {currentRecord.nodeEndpoint}
+              {t.diagnostics.nodeLabel.replace('{value}', currentRecord.nodeEndpoint)}
             </span>
           </div>
         </div>
 
         {/* Narrative Summary */}
         <div className="p-4 rounded-xl bg-nd-surface border border-nd-border text-xs text-nd-text leading-relaxed">
-          <span className="font-heading font-bold block mb-1">Comparison Assessment:</span>
+          <span className="font-heading font-bold block mb-1">{t.diagnostics.comparisonAssessmentHeading}</span>
           <p>{summary}</p>
         </div>
 
         {/* Detailed Metric Differential Table */}
         <div className="space-y-2">
           <span className="text-xs font-semibold text-nd-text-secondary tracking-wide uppercase font-sans">
-            Metric Differences
+            {t.diagnostics.comparisonDifferencesHeading}
           </span>
 
           <div className="space-y-2">
@@ -159,29 +161,29 @@ export const ComparisonModal: FC<ComparisonModalProps> = ({
                     </div>
 
                     {/* Direction Badge */}
-                    <div className="w-24 text-right">
+                    <div className="w-24 text-end">
                       {isImproved && (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-nd-teal/10 text-nd-teal">
                           <TrendingUp className="w-3 h-3" />
-                          Improved
+                          {t.diagnostics.comparisonImproved}
                         </span>
                       )}
                       {isDegraded && (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-nd-offline/10 text-nd-offline">
                           <TrendingDown className="w-3 h-3" />
-                          Degraded
+                          {t.diagnostics.comparisonDegraded}
                         </span>
                       )}
                       {isUnchanged && (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-nd-border-subtle text-nd-text-secondary">
                           <Minus className="w-3 h-3" />
-                          Unchanged
+                          {t.diagnostics.comparisonUnchanged}
                         </span>
                       )}
                       {isIncomparable && (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-nd-amber/15 text-nd-amber">
                           <HelpCircle className="w-3 h-3" />
-                          N/A
+                          {t.diagnostics.comparisonNa}
                         </span>
                       )}
                     </div>
@@ -195,10 +197,10 @@ export const ComparisonModal: FC<ComparisonModalProps> = ({
         {/* Modal Footer */}
         <div className="flex items-center justify-between pt-4 border-t border-nd-border-subtle">
           <span className="text-[11px] text-nd-text-tertiary font-mono">
-            Only comparable measurements evaluated • Noise thresholds applied
+            {t.diagnostics.comparisonFooterNote}
           </span>
           <Button variant="primary" size="sm" onClick={onClose}>
-            Close Comparison
+            {t.diagnostics.comparisonCloseBtn}
           </Button>
         </div>
       </div>

@@ -208,7 +208,7 @@ export const CandidateComparisonModal: FC<CandidateComparisonModalProps> = ({
                         </p>
                       </div>
                     ) : (
-                      <span className="text-nd-text-tertiary italic">Wired Only</span>
+                      <span className="text-nd-text-tertiary italic">{adv.wiredOnlyLabel}</span>
                     )}
                   </td>
                 ))}
@@ -225,7 +225,7 @@ export const CandidateComparisonModal: FC<CandidateComparisonModalProps> = ({
                       <div className="space-y-0.5">
                         <span className="inline-flex items-center gap-1 font-semibold text-nd-teal">
                           <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                          Supported
+                          {adv.supportedLabel}
                         </span>
                         {equipment.software.sqmSupport.algorithmsSupported.length > 0 && (
                           <p className="font-mono text-[11px] text-nd-text-secondary">
@@ -234,7 +234,7 @@ export const CandidateComparisonModal: FC<CandidateComparisonModalProps> = ({
                         )}
                       </div>
                     ) : (
-                      <span className="text-nd-status-offline font-medium">Unsupported</span>
+                      <span className="text-nd-status-offline font-medium">{adv.unsupportedLabel}</span>
                     )}
                   </td>
                 ))}
@@ -247,7 +247,7 @@ export const CandidateComparisonModal: FC<CandidateComparisonModalProps> = ({
                 </td>
                 {selectedCandidates.map(({ equipment }) => (
                   <td key={equipment.id} className="p-3 font-mono capitalize">
-                    {equipment.software.openSourceFirmwareSupport.openwrt || 'Unsupported'}
+                    {equipment.software.openSourceFirmwareSupport.openwrt || adv.unsupportedLabel}
                   </td>
                 ))}
               </tr>

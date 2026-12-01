@@ -255,7 +255,7 @@ export const Step3CurrentEquipment: FC<Step3CurrentEquipmentProps> = ({
                 'appearance-none cursor-pointer'
               )}
             >
-              <option value="">Unknown</option>
+              <option value="">{adv.unknownLabel}</option>
               {wifiGenerations.map((g) => (
                 <option key={g.id} value={g.id}>
                   {g.label}

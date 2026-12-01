@@ -47,7 +47,7 @@ export const WizardProgressBar: FC<WizardProgressBarProps> = ({
       </div>
 
       {/* Step Pills & Labels */}
-      <nav aria-label="Advisor Wizard Steps" className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+      <nav aria-label={adv.stepsNavAria} className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
         {steps.map((step) => {
           const isCompleted = step.number < currentStep;
           const isCurrent = step.number === currentStep;

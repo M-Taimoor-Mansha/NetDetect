@@ -111,7 +111,7 @@ export const RemediationChecklist: FC<RemediationChecklistProps> = ({
         'border border-nd-border rounded-xl overflow-hidden bg-nd-surface',
         className,
       )}
-      aria-label={`Remediation checklist for ${profile.title}`}
+      aria-label={t.troubleshooting.remediationChecklistAria.replace('{title}', profile.title)}
     >
       {/* Header with expand/collapse */}
       <button
@@ -155,7 +155,7 @@ export const RemediationChecklist: FC<RemediationChecklistProps> = ({
             {profile.summary}
           </p>
 
-          <div className="space-y-3" role="list" aria-label="Remediation steps">
+          <div className="space-y-3" role="list" aria-label={t.troubleshooting.remediationTitle}>
             {profile.steps.map((step: RemediationStep, index: number) => {
               const isChecked = checkedIds.has(step.id);
 

@@ -51,16 +51,14 @@ export const InventoryPersistenceControl: FC<InventoryPersistenceControlProps> =
           <div className="flex items-center gap-2">
             <Database className="w-4 h-4 text-nd-teal" aria-hidden="true" />
             <h4 className="font-heading font-bold text-sm text-nd-text">
-              Local Storage & Privacy Preferences
+              {top.persistenceTitle}
             </h4>
             <Badge variant={persisting ? 'teal' : 'neutral'} size="sm">
-              {persisting ? 'Persistent Storage Active' : 'Session Memory Only'}
+              {persisting ? top.persistenceActiveBadge : top.persistenceMemoryBadge}
             </Badge>
           </div>
           <p className="text-xs text-nd-text-secondary">
-            {persisting
-              ? 'Topology data is saved unencrypted in this local browser profile. It will persist across refreshes.'
-              : 'Topology data is kept strictly in volatile session memory. Closing or refreshing the tab clears all data.'}
+            {persisting ? top.persistenceActiveDesc : top.persistenceMemoryDesc}
           </p>
         </div>
 
@@ -79,7 +77,7 @@ export const InventoryPersistenceControl: FC<InventoryPersistenceControlProps> =
       {/* Clear All Action Bar */}
       <div className="pt-3 border-t border-nd-border/60 flex items-center justify-between gap-3 text-xs">
         <span className="text-nd-text-secondary font-mono">
-          Current Inventory: <strong className="text-nd-text">{deviceCount}</strong> device(s)
+          {top.currentInventoryCount.replace('{count}', String(deviceCount))}
         </span>
 
         {!showConfirmPurge ? (
@@ -90,13 +88,13 @@ export const InventoryPersistenceControl: FC<InventoryPersistenceControlProps> =
             className="text-nd-status-offline hover:bg-nd-status-offline-bg text-xs"
           >
             <Trash2 className="w-3.5 h-3.5 me-1" />
-            Clear All Inventory Data
+            {top.clearAllInventoryBtn}
           </Button>
         ) : (
           <div className="flex items-center gap-2 p-2 rounded-lg bg-nd-status-offline-bg border border-nd-status-offline/30 animate-in fade-in duration-200">
             <ShieldAlert className="w-4 h-4 text-nd-status-offline shrink-0" />
             <span className="text-nd-status-offline text-xs font-semibold">
-              Delete all {deviceCount} devices permanently?
+              {top.confirmPurgePrompt.replace('{count}', String(deviceCount))}
             </span>
             <Button
               variant="primary"
@@ -104,7 +102,7 @@ export const InventoryPersistenceControl: FC<InventoryPersistenceControlProps> =
               onClick={handlePurge}
               className="bg-nd-status-offline hover:bg-nd-status-offline/90 text-nd-surface text-xs h-7 px-2"
             >
-              Confirm Purge
+              {top.confirmPurgeBtn}
             </Button>
             <Button
               variant="secondary"
@@ -112,7 +110,7 @@ export const InventoryPersistenceControl: FC<InventoryPersistenceControlProps> =
               onClick={() => setShowConfirmPurge(false)}
               className="text-xs h-7 px-2"
             >
-              Cancel
+              {top.cancel}
             </Button>
           </div>
         )}

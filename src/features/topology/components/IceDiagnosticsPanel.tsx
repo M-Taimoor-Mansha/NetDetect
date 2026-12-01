@@ -129,7 +129,7 @@ export const IceDiagnosticsPanel: FC = () => {
               {top.icePanelTitle}
             </h3>
             <Badge variant="teal" size="sm">
-              Passive Probe
+              {top.icePassiveProbeBadge}
             </Badge>
           </div>
           <p className="text-xs text-slate-500 mt-0.5">{top.icePanelSubtitle}</p>
@@ -152,7 +152,7 @@ export const IceDiagnosticsPanel: FC = () => {
         <ShieldCheck className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
         <div className="space-y-1">
           <p className="font-semibold text-slate-800">
-            Client-Side Sandbox Integrity Notice
+            {top.iceSandboxNoticeTitle}
           </p>
           <p className="leading-relaxed">{top.iceCaveat}</p>
         </div>
@@ -182,17 +182,17 @@ export const IceDiagnosticsPanel: FC = () => {
           {/* Card 2: STUN Server-Reflexive Discovery */}
           <div className="p-3 bg-slate-50 rounded-lg border border-nd-border space-y-1">
             <span className="text-[11px] font-mono uppercase text-slate-500">
-              STUN Reflex Candidate
+              {top.iceStunReflexCandidate}
             </span>
             <div className="flex items-center gap-1.5">
               <span className="font-mono font-bold text-slate-900 capitalize">
                 {diagnostics.remoteCandidateType}
               </span>
               <span className="text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.2 rounded font-mono">
-                STUN Reflexive
+                {top.iceStunReflexive}
               </span>
             </div>
-            <p className="text-[11px] text-slate-500">External mapped socket (does not prove gateway identity)</p>
+            <p className="text-[11px] text-slate-500">{top.iceStunReflexDesc}</p>
           </div>
 
           {/* Card 3: Transport Protocol */}
@@ -205,22 +205,22 @@ export const IceDiagnosticsPanel: FC = () => {
                 {top.iceDirectUdp}
               </span>
             </div>
-            <p className="text-[11px] text-slate-500">Direct peer socket (isolated session)</p>
+            <p className="text-[11px] text-slate-500">{top.iceDirectPeerDesc}</p>
           </div>
 
           {/* Card 4: mDNS Masking */}
           <div className="p-3 bg-slate-50 rounded-lg border border-nd-border space-y-1">
             <span className="text-[11px] font-mono uppercase text-slate-500">
-              RFC 8828 Privacy
+              {top.iceRfc8828Privacy}
             </span>
             <div className="flex items-center gap-1.5">
-              <span className="font-mono font-bold text-slate-900">Active</span>
+              <span className="font-mono font-bold text-slate-900">{top.iceActive}</span>
               <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded font-mono">
-                Protected
+                {top.iceProtected}
               </span>
             </div>
             <p className="text-[11px] text-slate-500 leading-tight">
-              Local IP masked via .local mDNS UUID (browser enforced)
+              {top.iceMdnsDesc}
             </p>
           </div>
         </div>

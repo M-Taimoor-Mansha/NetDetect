@@ -17,6 +17,7 @@ import { useState, type FC } from 'react';
 import { ChevronDown, ChevronUp, FlaskConical, Gauge, User, Info } from 'lucide-react';
 import type { CriterionEvaluationResult } from '../types/decision.ts';
 import type { DiagnosticEvidenceItem, EvidenceOrigin, EvidenceReliability } from '../types/troubleshooting.ts';
+import type { Translations } from '../../../i18n/types.ts';
 import { useI18n } from '../../../hooks/useI18n.ts';
 import { cn } from '../../../lib/utils.ts';
 
@@ -37,10 +38,12 @@ function originIcon(origin: EvidenceOrigin) {
   return <User className="w-3 h-3" aria-hidden="true" />;
 }
 
-function originLabel(origin: EvidenceOrigin): string {
-  if (origin === 'measured') return 'Measured';
-  if (origin === 'derived') return 'Derived';
-  return 'User-reported';
+type TroubleshootingT = Translations['troubleshooting'];
+
+function originLabel(origin: EvidenceOrigin, tr: TroubleshootingT): string {
+  if (origin === 'measured') return tr.originMeasured;
+  if (origin === 'derived') return tr.originDerived;
+  return tr.originUserReported;
 }
 
 function reliabilityPillClasses(reliability: EvidenceReliability): string {
@@ -49,10 +52,10 @@ function reliabilityPillClasses(reliability: EvidenceReliability): string {
   return 'bg-nd-offline-bg text-nd-offline border-nd-offline/30';
 }
 
-function reliabilityLabel(reliability: EvidenceReliability): string {
-  if (reliability === 'reliable') return 'Reliable';
-  if (reliability === 'degraded') return 'Degraded';
-  return 'Unavailable';
+function reliabilityLabel(reliability: EvidenceReliability, tr: TroubleshootingT): string {
+  if (reliability === 'reliable') return tr.reliabilityReliable;
+  if (reliability === 'degraded') return tr.reliabilityDegraded;
+  return tr.reliabilityUnavailable;
 }
 
 function statusRowClasses(status: CriterionEvaluationResult['status']): string {
@@ -75,25 +78,25 @@ function statusDotClasses(status: CriterionEvaluationResult['status']): string {
   }
 }
 
-function humanStatus(status: CriterionEvaluationResult['status']): string {
+function humanStatus(status: CriterionEvaluationResult['status'], tr: TroubleshootingT): string {
   switch (status) {
-    case 'satisfied': return 'Supporting';
-    case 'contradicted': return 'Contradicts';
-    case 'missing': return 'Missing';
-    case 'invalid': return 'Invalid';
-    default: return 'Neutral';
+    case 'satisfied': return tr.statusSupporting;
+    case 'contradicted': return tr.statusContradicts;
+    case 'missing': return tr.statusMissing;
+    case 'invalid': return tr.statusInvalid;
+    default: return tr.statusNeutral;
   }
 }
 
 // ─── Sub-component: single criterion row ─────────────────────────────────────
 
-const CriterionRow: FC<{ criterion: CriterionEvaluationResult }> = ({ criterion }) => (
+const CriterionRow: FC<{ criterion: CriterionEvaluationResult; tr: TroubleshootingT }> = ({ criterion, tr }) => (
   <div
     className={cn(
       'px-3 py-2.5 rounded-md text-xs',
       statusRowClasses(criterion.status),
     )}
-    aria-label={`${criterion.labelKey}: ${humanStatus(criterion.status)}`}
+    aria-label={`${criterion.labelKey}: ${humanStatus(criterion.status, tr)}`}
   >
     <div className="flex items-start justify-between gap-2 flex-wrap">
       <div className="flex items-center gap-2 min-w-0 flex-1">
@@ -104,12 +107,12 @@ const CriterionRow: FC<{ criterion: CriterionEvaluationResult }> = ({ criterion 
         <span className="font-medium text-nd-text truncate">{criterion.labelKey}</span>
         {criterion.disqualifier && (
           <span className="font-mono text-[9px] px-1 py-0.5 rounded bg-nd-amber/20 text-nd-amber-hover border border-nd-amber/30 uppercase tracking-wider shrink-0">
-            Disqualifier
+            {tr.disqualifierBadge}
           </span>
         )}
         {criterion.contradiction && (
           <span className="font-mono text-[9px] px-1 py-0.5 rounded bg-nd-status-offline-bg text-nd-status-offline border border-nd-status-offline/30 uppercase tracking-wider shrink-0">
-            Contradiction
+            {tr.contradictionBadge}
           </span>
         )}
       </div>
@@ -120,7 +123,7 @@ const CriterionRow: FC<{ criterion: CriterionEvaluationResult }> = ({ criterion 
             reliabilityPillClasses(criterion.reliability),
           )}
         >
-          {reliabilityLabel(criterion.reliability)}
+          {reliabilityLabel(criterion.reliability, tr)}
         </span>
         <span className="font-mono text-[10px] font-semibold text-nd-text bg-nd-bg px-1.5 py-0.5 rounded border border-nd-border">
           {criterion.measuredValueFormatted}
@@ -132,7 +135,7 @@ const CriterionRow: FC<{ criterion: CriterionEvaluationResult }> = ({ criterion 
     </div>
     {criterion.correlationGroup && (
       <div className="mt-1 ms-4 text-nd-text-tertiary text-[10px] font-mono">
-        Correlation group: <span className="text-nd-teal">{criterion.correlationGroup}</span>
+        {tr.correlationGroupLabel}: <span className="text-nd-teal">{criterion.correlationGroup}</span>
       </div>
     )}
   </div>
@@ -140,20 +143,20 @@ const CriterionRow: FC<{ criterion: CriterionEvaluationResult }> = ({ criterion 
 
 // ─── Sub-component: raw evidence item row ─────────────────────────────────────
 
-const EvidenceItemRow: FC<{ item: DiagnosticEvidenceItem }> = ({ item }) => (
+const EvidenceItemRow: FC<{ item: DiagnosticEvidenceItem; tr: TroubleshootingT }> = ({ item, tr }) => (
   <div className="px-3 py-2 rounded-md border border-nd-border-subtle bg-nd-surface text-xs flex items-start gap-3">
     <div className="text-nd-text-tertiary mt-0.5 shrink-0">{originIcon(item.origin)}</div>
     <div className="flex-1 min-w-0 space-y-0.5">
       <div className="flex items-center gap-2 flex-wrap">
         <span className="font-medium text-nd-text">{item.labelKey}</span>
-        <span className="text-nd-text-tertiary text-[10px] font-mono">{originLabel(item.origin)}</span>
+        <span className="text-nd-text-tertiary text-[10px] font-mono">{originLabel(item.origin, tr)}</span>
         <span
           className={cn(
             'font-mono text-[9px] px-1.5 py-0.5 rounded border uppercase tracking-wider',
             reliabilityPillClasses(item.reliability),
           )}
         >
-          {reliabilityLabel(item.reliability)}
+          {reliabilityLabel(item.reliability, tr)}
         </span>
       </div>
       <div className="font-mono text-nd-text font-semibold">{item.measuredValueFormatted}</div>
@@ -198,8 +201,8 @@ export const EvidenceInspector: FC<EvidenceInspectorProps> = ({
         <div className="flex items-center gap-2">
           <FlaskConical className="w-3.5 h-3.5 text-nd-teal shrink-0" aria-hidden="true" />
           <span>
-            {t.troubleshooting.inspectToggle} ({criterionResults.length} criteria
-            {hasAdditionalEvidence ? `, ${evidenceItems.length} metrics` : ''})
+            {t.troubleshooting.inspectToggle} ({t.troubleshooting.criteriaCount.replace('{count}', String(criterionResults.length))}
+            {hasAdditionalEvidence ? `, ${t.troubleshooting.metricsCount.replace('{count}', String(evidenceItems.length))}` : ''})
           </span>
         </div>
         {expanded
@@ -216,13 +219,13 @@ export const EvidenceInspector: FC<EvidenceInspectorProps> = ({
         >
           {/* Criteria evaluation records */}
           {criterionResults.length > 0 && (
-            <section aria-label="Criterion evaluations">
+            <section aria-label={t.troubleshooting.criteriaAria}>
               <h4 className="font-heading text-[11px] font-bold uppercase tracking-widest text-nd-text-tertiary mb-2">
                 {t.troubleshooting.inspectCriteria}
               </h4>
               <div className="space-y-2">
                 {criterionResults.map((cr) => (
-                  <CriterionRow key={cr.criterionId} criterion={cr} />
+                  <CriterionRow key={cr.criterionId} criterion={cr} tr={t.troubleshooting} />
                 ))}
               </div>
             </section>
@@ -230,13 +233,13 @@ export const EvidenceInspector: FC<EvidenceInspectorProps> = ({
 
           {/* Raw evidence supplementary items */}
           {hasAdditionalEvidence && (
-            <section aria-label="Supporting measurements">
+            <section aria-label={t.troubleshooting.measurementsAria}>
               <h4 className="font-heading text-[11px] font-bold uppercase tracking-widest text-nd-text-tertiary mb-2">
                 {t.troubleshooting.inspectMeasurements}
               </h4>
               <div className="space-y-1.5">
                 {evidenceItems.map((item) => (
-                  <EvidenceItemRow key={item.id} item={item} />
+                  <EvidenceItemRow key={item.id} item={item} tr={t.troubleshooting} />
                 ))}
               </div>
             </section>

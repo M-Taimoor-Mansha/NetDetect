@@ -133,7 +133,7 @@ export const EquipmentSection: FC = () => {
             fallback={
               <div className="py-16 text-center text-nd-text-secondary flex items-center justify-center gap-2">
                 <Loader2 className="w-5 h-5 animate-spin text-nd-forest" />
-                <span>Loading Advisor...</span>
+                <span>{eq.loadingAdvisor}</span>
               </div>
             }
           >
@@ -152,7 +152,7 @@ export const EquipmentSection: FC = () => {
             fallback={
               <div className="py-16 text-center text-nd-text-secondary flex items-center justify-center gap-2">
                 <Loader2 className="w-5 h-5 animate-spin text-nd-forest" />
-                <span>Loading Topology Modeler...</span>
+                <span>{eq.loadingTopology}</span>
               </div>
             }
           >

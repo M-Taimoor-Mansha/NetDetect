@@ -66,13 +66,13 @@ export const ImportStagingModal: FC<ImportStagingModalProps> = ({
       const res = await processFileForStaging(text, file.name, existingDevices);
 
       if (!res.success) {
-        setParseError(res.error ?? 'Failed to parse configuration file.');
+        setParseError(res.error ?? top.importParseError);
         setCandidates([]);
       } else {
         setCandidates(res.candidates);
       }
     } catch (err) {
-      setParseError(err instanceof Error ? err.message : 'Error reading file.');
+      setParseError(err instanceof Error ? err.message : top.importReadError);
       setCandidates([]);
     } finally {
       setIsParsing(false);
@@ -156,18 +156,18 @@ export const ImportStagingModal: FC<ImportStagingModalProps> = ({
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-nd-teal" aria-hidden="true" />
               <h3 id="import-staging-title" className="font-heading font-extrabold text-lg sm:text-xl text-nd-text">
-                Review Network Inventory Import
+                {top.importTitle}
               </h3>
             </div>
             <p className="text-xs text-nd-text-secondary">
-              Inspect parsed configuration candidates and confirm changes before adding to inventory. Zero silent merges.
+              {top.importSubtitle}
             </p>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close import review dialog"
+            aria-label={top.importCloseAria}
             className="p-2 rounded-xl text-nd-text-secondary hover:text-nd-text hover:bg-nd-surface transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-nd-teal"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -199,17 +199,17 @@ export const ImportStagingModal: FC<ImportStagingModalProps> = ({
                 accept=".uci,.txt,.csv,.json"
                 onChange={handleFileInputChange}
                 className="hidden"
-                aria-label="Upload configuration or DHCP lease file"
+                aria-label={top.importUploadAria}
               />
               <Upload className="w-10 h-10 mx-auto text-nd-teal mb-3" aria-hidden="true" />
               <h4 className="font-heading font-bold text-base text-nd-text">
-                Select OpenWrt UCI Export or DHCP Leases
+                {top.importDropzoneTitle}
               </h4>
               <p className="text-xs text-nd-text-secondary mt-1">
-                Drop your <code className="font-mono text-nd-teal">/etc/config/network</code>, <code className="font-mono text-nd-teal">dhcp.leases</code> (CSV), or JSON export here (Max 256 KB)
+                {top.importDropzoneDesc}
               </p>
               <p className="text-[11px] text-nd-text-tertiary mt-3">
-                100% Client-Side Web Worker Isolation — Secrets & passwords permanently redacted before parsing.
+                {top.importWorkerPrivacy}
               </p>
             </div>
           )}
@@ -217,7 +217,7 @@ export const ImportStagingModal: FC<ImportStagingModalProps> = ({
           {isParsing && (
             <div className="text-center py-10 space-y-2">
               <div className="inline-block w-8 h-8 border-3 border-nd-teal border-t-transparent rounded-full animate-spin" />
-              <p className="text-sm font-heading font-semibold text-nd-text">Parsing file safely in Web Worker...</p>
+              <p className="text-sm font-heading font-semibold text-nd-text">{top.importParsing}</p>
             </div>
           )}
 
@@ -225,7 +225,7 @@ export const ImportStagingModal: FC<ImportStagingModalProps> = ({
             <div role="alert" className="p-4 rounded-xl border border-nd-status-offline/30 bg-nd-status-offline-bg text-nd-status-offline text-xs flex items-start gap-3">
               <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold">Failed to process import:</p>
+                <p className="font-bold">{top.importFailed}</p>
                 <p className="mt-0.5">{parseError}</p>
               </div>
             </div>
@@ -239,7 +239,7 @@ export const ImportStagingModal: FC<ImportStagingModalProps> = ({
                   <FileText className="w-4 h-4 text-nd-teal" />
                   <span className="font-semibold text-nd-text">{sourceFileName}</span>
                   <Badge variant="teal" size="sm">
-                    {candidates.length} Candidate(s) Found
+                    {top.importCandidatesFound.replace('{count}', String(candidates.length))}
                   </Badge>
                 </div>
 
@@ -249,7 +249,7 @@ export const ImportStagingModal: FC<ImportStagingModalProps> = ({
                     onClick={() => toggleSelectAll(true)}
                     className="text-xs font-semibold text-nd-teal hover:underline cursor-pointer"
                   >
-                    Select All
+                    {top.importSelectAll}
                   </button>
                   <span className="text-nd-border">|</span>
                   <button
@@ -257,7 +257,7 @@ export const ImportStagingModal: FC<ImportStagingModalProps> = ({
                     onClick={() => toggleSelectAll(false)}
                     className="text-xs font-semibold text-nd-text-secondary hover:underline cursor-pointer"
                   >
-                    Deselect All
+                    {top.importDeselectAll}
                   </button>
                 </div>
               </div>
@@ -297,17 +297,17 @@ export const ImportStagingModal: FC<ImportStagingModalProps> = ({
                               </Badge>
                               {cand.evidenceState === 'lease-recorded-active' && (
                                 <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-nd-forest/10 text-nd-forest font-semibold">
-                                  Recorded Lease (Active)
+                                  {top.importLeaseActive}
                                 </span>
                               )}
                               {cand.evidenceState === 'lease-recorded-expired' && (
                                 <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-nd-bg-secondary text-nd-text-tertiary font-semibold">
-                                  Recorded Lease (Expired)
+                                  {top.importLeaseExpired}
                                 </span>
                               )}
                               {cand.evidenceState === 'inferred-gateway' && (
                                 <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-nd-amber/15 text-nd-amber font-semibold">
-                                  Inferred Gateway Router
+                                  {top.importInferredGateway}
                                 </span>
                               )}
                             </div>
@@ -329,8 +329,8 @@ export const ImportStagingModal: FC<ImportStagingModalProps> = ({
                             <div>
                               <p className="font-semibold text-nd-text">
                                 {cand.duplicateMatch.confidence === 'likely-duplicate'
-                                  ? 'Possible Duplicate Device Detected'
-                                  : 'IP Address Reassignment Warning'}
+                                  ? top.importDupLikely
+                                  : top.importDupIpWarn}
                               </p>
                               <p className="text-nd-text-secondary mt-0.5">{cand.duplicateMatch.reason}</p>
                             </div>
@@ -346,7 +346,7 @@ export const ImportStagingModal: FC<ImportStagingModalProps> = ({
                                 onChange={() => updateDecision(cand.candidateId, 'create-new')}
                                 className="accent-nd-forest"
                               />
-                              <span className="text-xs font-medium text-nd-text">Create Separate Device (Recommended)</span>
+                              <span className="text-xs font-medium text-nd-text">{top.importCreateSeparate}</span>
                             </label>
 
                             <label className="flex items-center gap-1.5 cursor-pointer">
@@ -358,7 +358,7 @@ export const ImportStagingModal: FC<ImportStagingModalProps> = ({
                                 className="accent-nd-forest"
                               />
                               <span className="text-xs font-medium text-nd-text">
-                                Update Existing ({cand.duplicateMatch.matchedDeviceName})
+                                {top.importUpdateExisting.replace('{name}', cand.duplicateMatch.matchedDeviceName)}
                               </span>
                             </label>
 
@@ -377,9 +377,9 @@ export const ImportStagingModal: FC<ImportStagingModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => toggleDiff(cand.candidateId)}
-                                className="text-xs font-semibold text-nd-teal hover:underline flex items-center gap-1 ml-auto cursor-pointer"
+                                className="text-xs font-semibold text-nd-teal hover:underline flex items-center gap-1 ms-auto cursor-pointer"
                               >
-                                <span>{isExpanded ? 'Hide Changes' : 'View Proposed Changes'}</span>
+                                <span>{isExpanded ? top.importHideChanges : top.importViewChanges}</span>
                                 {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                               </button>
                             )}
@@ -421,13 +421,13 @@ export const ImportStagingModal: FC<ImportStagingModalProps> = ({
         {/* Footer */}
         <div className="flex items-center justify-between gap-3 p-4 sm:p-5 border-t border-nd-border bg-nd-bg-secondary/40 shrink-0">
           <Button variant="secondary" size="sm" onClick={onClose}>
-            Cancel
+            {top.cancel}
           </Button>
 
           {candidates.length > 0 && (
             <div className="flex items-center gap-3">
               <Button variant="secondary" size="sm" onClick={handleReset}>
-                Select Another File
+                {top.importSelectAnother}
               </Button>
               <Button
                 variant="forest"
@@ -436,7 +436,7 @@ export const ImportStagingModal: FC<ImportStagingModalProps> = ({
                 disabled={selectedCount === 0}
               >
                 <CheckCircle2 className="w-4 h-4 me-1.5" />
-                Add {selectedCount} Device(s) to Inventory
+                {top.importAddDevicesBtn.replace('{count}', String(selectedCount))}
               </Button>
             </div>
           )}

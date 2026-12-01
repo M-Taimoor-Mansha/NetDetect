@@ -1,5 +1,6 @@
 import React, { type FC } from 'react';
 import type { GraphEdge } from '../types/graph.ts';
+import { useI18n } from '../../../hooks/useI18n.ts';
 
 export interface TopologyGraphEdgeProps {
   edge: GraphEdge;
@@ -16,6 +17,7 @@ export const TopologyGraphEdge: FC<TopologyGraphEdgeProps> = ({
   isSelected,
   onSelect,
 }) => {
+  const { t } = useI18n();
   const x1 = sourceCoords.x;
   const y1 = sourceCoords.y;
   const x2 = targetCoords.x;
@@ -127,7 +129,7 @@ export const TopologyGraphEdge: FC<TopologyGraphEdgeProps> = ({
             fontFamily="var(--nd-font-mono)"
             fontWeight="bold"
           >
-            LOOP
+            {t.topology.loopBadge}
           </text>
         </g>
       ) : speedBadgeText ? (
