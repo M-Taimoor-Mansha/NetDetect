@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "test": "node --test src/features/diagnostics/engine/__tests__/*.test.ts src/features/diagnostics/engine/webrtc/__tests__/*.test.ts src/features/diagnostics/__tests__/*.test.ts src/features/diagnostics/readiness/__tests__/*.test.ts src/features/diagnostics/history/__tests__/*.test.ts src/features/troubleshooting/__tests__/*.test.ts src/features/equipment/__tests__/*.test.ts src/features/equipment/advisor/__tests__/*.test.ts src/features/topology/__tests__/*.test.ts",
