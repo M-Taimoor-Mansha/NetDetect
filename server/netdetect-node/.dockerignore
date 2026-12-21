@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+!.env.example
+bin/
+*.exe
+*_test.go
+deployment/
+README.md

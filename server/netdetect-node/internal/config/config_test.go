@@ -94,3 +94,48 @@ func TestLoadFromEnvExplicitAndInvalidValues(t *testing.T) {
 		t.Errorf("expected error for HMAC_SECRET shorter than 32 chars")
 	}
 }
+
+func TestLoadFromEnvProductionAndWebRTCValidation(t *testing.T) {
+	t.Setenv("NETDETECT_ENV", "production")
+	t.Setenv("HMAC_SECRET", "")
+	t.Setenv("ALLOWED_ORIGINS", "https://netdetect.org")
+	if _, err := LoadFromEnv(); err == nil {
+		t.Errorf("expected error in production mode when HMAC_SECRET is missing")
+	}
+
+	t.Setenv("HMAC_SECRET", "0123456789abcdef0123456789abcdef")
+	t.Setenv("ALLOWED_ORIGINS", "http://localhost:5173")
+	if _, err := LoadFromEnv(); err == nil {
+		t.Errorf("expected error in production mode when ALLOWED_ORIGINS contains localhost")
+	}
+
+	t.Setenv("ALLOWED_ORIGINS", "*")
+	if _, err := LoadFromEnv(); err == nil {
+		t.Errorf("expected error in production mode when ALLOWED_ORIGINS contains wildcard *")
+	}
+
+	t.Setenv("ALLOWED_ORIGINS", "https://netdetect.org")
+	t.Setenv("WEBRTC_UDP_MIN_PORT", "10100")
+	t.Setenv("WEBRTC_UDP_MAX_PORT", "10000")
+	if _, err := LoadFromEnv(); err == nil {
+		t.Errorf("expected error when WEBRTC_UDP_MIN_PORT > WEBRTC_UDP_MAX_PORT")
+	}
+
+	t.Setenv("WEBRTC_UDP_MIN_PORT", "10000")
+	t.Setenv("WEBRTC_UDP_MAX_PORT", "10100")
+	t.Setenv("WEBRTC_PUBLIC_IP", "not-an-ip")
+	if _, err := LoadFromEnv(); err == nil {
+		t.Errorf("expected error for invalid WEBRTC_PUBLIC_IP")
+	}
+
+	t.Setenv("WEBRTC_PUBLIC_IP", "203.0.113.10")
+	t.Setenv("STUN_SERVERS", "stun:stun.example.com:3478")
+	t.Setenv("TRUST_PROXY", "true")
+	cfg, err := LoadFromEnv()
+	if err != nil {
+		t.Fatalf("expected valid production config, got %v", err)
+	}
+	if !cfg.TrustProxy || cfg.WebRTCUDPMinPort != 10000 || cfg.WebRTCUDPMaxPort != 10100 || cfg.WebRTCPublicIP != "203.0.113.10" {
+		t.Errorf("unexpected parsed production WebRTC/proxy fields: %+v", cfg)
+	}
+}

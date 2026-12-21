@@ -209,4 +209,3 @@ func (rl *SubnetRateLimiter) ActiveConnections() int {
 	defer rl.mu.Unlock()
 	return rl.activeConns
 }
-

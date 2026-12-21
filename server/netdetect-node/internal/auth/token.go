@@ -108,4 +108,3 @@ func ValidateToken(tokenStr string, secret []byte) (*SessionClaims, error) {
 
 	return &claims, nil
 }
-

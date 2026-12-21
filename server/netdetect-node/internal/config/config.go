@@ -4,6 +4,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"fmt"
+	"net"
 	"os"
 	"strconv"
 	"strings"
@@ -12,6 +13,7 @@ import (
 
 // Config holds the server runtime configuration.
 type Config struct {
+	NetDetectEnv          string
 	Port                  string
 	AllowedOrigins        []string
 	HMACSecret            []byte
@@ -24,17 +26,31 @@ type Config struct {
 	MaxRequestBodyBytes   int64
 	TrustProxy            bool
 	EphemeralSecret       bool
+	STUNServers           []string
+	WebRTCUDPMinPort      uint16
+	WebRTCUDPMaxPort      uint16
+	WebRTCPublicIP        string
 }
 
 // LoadFromEnv loads configuration from environment variables with sensible defaults.
 func LoadFromEnv() (*Config, error) {
+	netdetectEnv := strings.ToLower(strings.TrimSpace(os.Getenv("NETDETECT_ENV")))
+	isProd := netdetectEnv == "production"
+
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
 	}
+	portNum, portErr := strconv.Atoi(port)
+	if portErr != nil || portNum < 1 || portNum > 65535 {
+		return nil, fmt.Errorf("invalid PORT %q: must be between 1 and 65535", port)
+	}
 
 	originsStr := os.Getenv("ALLOWED_ORIGINS")
 	if originsStr == "" {
+		if isProd {
+			return nil, fmt.Errorf("ALLOWED_ORIGINS must be explicitly set when NETDETECT_ENV=production")
+		}
 		originsStr = "http://localhost:5173,http://localhost:4173,http://localhost:3000,https://netdetect.org"
 	}
 	rawOrigins := strings.Split(originsStr, ",")
@@ -42,8 +58,14 @@ func LoadFromEnv() (*Config, error) {
 	for _, o := range rawOrigins {
 		trimmed := strings.TrimSpace(o)
 		if trimmed != "" {
+			if isProd && (trimmed == "*" || strings.Contains(strings.ToLower(trimmed), "localhost") || strings.Contains(trimmed, "127.0.0.1")) {
+				return nil, fmt.Errorf("disallowed origin %q in ALLOWED_ORIGINS when NETDETECT_ENV=production", trimmed)
+			}
 			allowedOrigins = append(allowedOrigins, trimmed)
 		}
+	}
+	if len(allowedOrigins) == 0 {
+		return nil, fmt.Errorf("ALLOWED_ORIGINS must contain at least one valid origin")
 	}
 
 	rawSecret := os.Getenv("HMAC_SECRET")
@@ -55,6 +77,9 @@ func LoadFromEnv() (*Config, error) {
 			return nil, fmt.Errorf("HMAC_SECRET must be at least 32 characters long for security")
 		}
 	} else {
+		if isProd {
+			return nil, fmt.Errorf("HMAC_SECRET is required when NETDETECT_ENV=production")
+		}
 		// Generate an ephemeral secret for local development/testing if not provided.
 		// Logs will indicate that this is an ephemeral secret.
 		ephemeral := make([]byte, 32)
@@ -74,7 +99,35 @@ func LoadFromEnv() (*Config, error) {
 	maxReqBody := parseEnvInt64("MAX_REQUEST_BODY_BYTES", 100*1024*1024) // 100 MB max request body
 	trustProxy := strings.EqualFold(os.Getenv("TRUST_PROXY"), "true")
 
+	var stunServers []string
+	if stunEnv := strings.TrimSpace(os.Getenv("STUN_SERVERS")); stunEnv != "" {
+		for _, s := range strings.Split(stunEnv, ",") {
+			if trimmed := strings.TrimSpace(s); trimmed != "" {
+				stunServers = append(stunServers, trimmed)
+			}
+		}
+	}
+
+	udpMinStr := strings.TrimSpace(os.Getenv("WEBRTC_UDP_MIN_PORT"))
+	udpMaxStr := strings.TrimSpace(os.Getenv("WEBRTC_UDP_MAX_PORT"))
+	var udpMinPort, udpMaxPort uint16
+	if udpMinStr != "" || udpMaxStr != "" {
+		minVal, err1 := strconv.Atoi(udpMinStr)
+		maxVal, err2 := strconv.Atoi(udpMaxStr)
+		if err1 != nil || err2 != nil || minVal < 1 || maxVal > 65535 || minVal > maxVal {
+			return nil, fmt.Errorf("invalid WEBRTC_UDP_MIN_PORT/MAX_PORT (%q, %q): must be 1..65535 with min <= max", udpMinStr, udpMaxStr)
+		}
+		udpMinPort = uint16(minVal)
+		udpMaxPort = uint16(maxVal)
+	}
+
+	webrtcPublicIP := strings.TrimSpace(os.Getenv("WEBRTC_PUBLIC_IP"))
+	if webrtcPublicIP != "" && net.ParseIP(webrtcPublicIP) == nil {
+		return nil, fmt.Errorf("invalid WEBRTC_PUBLIC_IP %q: must be a valid IPv4 or IPv6 address", webrtcPublicIP)
+	}
+
 	return &Config{
+		NetDetectEnv:          netdetectEnv,
 		Port:                  port,
 		AllowedOrigins:        allowedOrigins,
 		HMACSecret:            hmacSecret,
@@ -87,6 +140,10 @@ func LoadFromEnv() (*Config, error) {
 		MaxRequestBodyBytes:   maxReqBody,
 		TrustProxy:            trustProxy,
 		EphemeralSecret:       ephemeralSecret,
+		STUNServers:           stunServers,
+		WebRTCUDPMinPort:      udpMinPort,
+		WebRTCUDPMaxPort:      udpMaxPort,
+		WebRTCPublicIP:        webrtcPublicIP,
 	}, nil
 }
 
@@ -118,4 +175,3 @@ func parseEnvInt64(key string, defaultVal int64) int64 {
 	}
 	return n
 }
-

@@ -197,7 +197,7 @@ func sendControlFrame(conn net.Conn, opcode byte, payload []byte) error {
 	}
 	frame := make([]byte, 2+len(payload))
 	frame[0] = 0x80 | (opcode & 0x0F) // FIN + Opcode
-	frame[1] = byte(len(payload))      // Server frames are NOT masked
+	frame[1] = byte(len(payload))     // Server frames are NOT masked
 	copy(frame[2:], payload)
 	_ = conn.SetWriteDeadline(time.Now().Add(5 * time.Second))
 	_, err := conn.Write(frame)
@@ -235,4 +235,3 @@ func sendDataFrame(conn net.Conn, opcode byte, payload []byte) error {
 	_, err := conn.Write(payload)
 	return err
 }
-

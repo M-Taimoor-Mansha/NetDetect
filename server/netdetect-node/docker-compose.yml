@@ -1,0 +1,24 @@
+services:
+  netdetect-node:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: netdetect-node
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      # Bind HTTP port to loopback when fronted by host Caddy/Nginx
+      - "127.0.0.1:8080:8080"
+      # Bounded WebRTC ICE UDP port range (must match WEBRTC_UDP_MIN_PORT..MAX_PORT and firewall)
+      - "10000-10100:10000-10100/udp"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

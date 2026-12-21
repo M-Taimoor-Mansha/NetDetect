@@ -97,4 +97,3 @@ func OfferHandler(cfg *config.Config, tracker *session.Tracker, mgr *Manager) ht
 		})
 	}
 }
-

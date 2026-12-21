@@ -382,4 +382,3 @@ func TestWebRTCDataChannelConfigRejection(t *testing.T) {
 
 	_ = srv.Shutdown(nil)
 }
-

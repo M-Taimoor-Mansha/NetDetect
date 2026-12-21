@@ -14,18 +14,18 @@ const (
 
 // Message types
 const (
-	MsgTypeRTTPing           byte = 0x01 // Client -> Server: RTT measurement ping
-	MsgTypeRTTPong           byte = 0x02 // Server -> Client: RTT measurement pong echo
-	MsgTypeUplinkProbe       byte = 0x03 // Client -> Server: Uplink jitter & loss probe
-	MsgTypeDownlinkProbe     byte = 0x04 // Server -> Client: Downlink jitter & loss probe
-	MsgTypeUplinkStatsReq    byte = 0x05 // Client -> Server: Request summary of uplink stats
-	MsgTypeUplinkStatsResp   byte = 0x06 // Server -> Client: Uplink loss & jitter summary
+	MsgTypeRTTPing         byte = 0x01 // Client -> Server: RTT measurement ping
+	MsgTypeRTTPong         byte = 0x02 // Server -> Client: RTT measurement pong echo
+	MsgTypeUplinkProbe     byte = 0x03 // Client -> Server: Uplink jitter & loss probe
+	MsgTypeDownlinkProbe   byte = 0x04 // Server -> Client: Downlink jitter & loss probe
+	MsgTypeUplinkStatsReq  byte = 0x05 // Client -> Server: Request summary of uplink stats
+	MsgTypeUplinkStatsResp byte = 0x06 // Server -> Client: Uplink loss & jitter summary
 )
 
 var (
-	ErrPacketTooShort   = errors.New("datagram shorter than minimum NetDetect packet size")
-	ErrInvalidMagic     = errors.New("invalid NetDetect packet magic header")
-	ErrUnknownMsgType   = errors.New("unknown NetDetect message type")
+	ErrPacketTooShort = errors.New("datagram shorter than minimum NetDetect packet size")
+	ErrInvalidMagic   = errors.New("invalid NetDetect packet magic header")
+	ErrUnknownMsgType = errors.New("unknown NetDetect message type")
 )
 
 // ProbePacket represents a binary diagnostic probe transmitted over the DataChannel.
@@ -78,4 +78,3 @@ func DecodeProbe(data []byte) (*ProbePacket, error) {
 		Reserved:    binary.BigEndian.Uint32(data[28:32]),
 	}, nil
 }
-

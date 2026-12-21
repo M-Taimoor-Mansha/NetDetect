@@ -21,8 +21,8 @@ func setupTestServer(t *testing.T) (*server.Server, *config.Config) {
 		Port:                  "0",
 		AllowedOrigins:        []string{"http://localhost:5173", "https://netdetect.org"},
 		HMACSecret:            []byte("01234567890123456789012345678901"), // 32 bytes
-		MaxDownloadBytes:      1024 * 1024,                               // 1 MB
-		MaxUploadBytes:        512 * 1024,                                // 512 KB
+		MaxDownloadBytes:      1024 * 1024,                                // 1 MB
+		MaxUploadBytes:        512 * 1024,                                 // 512 KB
 		MaxDuration:           5 * time.Second,
 		RateLimitPerHour:      10,
 		RateLimitBurst:        2,
@@ -701,4 +701,64 @@ func TestSecurityHardeningEdgeCases(t *testing.T) {
 	}
 }
 
+func TestPhase411ProductionSecurityHardening(t *testing.T) {
+	cfg := &config.Config{
+		Port:                  "0",
+		AllowedOrigins:        []string{"https://netdetect.org"},
+		HMACSecret:            []byte("01234567890123456789012345678901"),
+		MaxDownloadBytes:      1024 * 1024,
+		MaxUploadBytes:        1024 * 1024,
+		MaxDuration:           5 * time.Second,
+		RateLimitPerHour:      10,
+		RateLimitBurst:        1,
+		MaxConcurrentSessions: 5,
+		MaxRequestBodyBytes:   128, // Strict 128-byte limit for test
+		TrustProxy:            false,
+	}
+	srv := server.New(cfg)
+	defer func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+		defer cancel()
+		_ = srv.Shutdown(ctx)
+	}()
 
+	// 1. Untrusted X-Forwarded-For must be ignored when TRUST_PROXY=false
+	req1 := httptest.NewRequest(http.MethodPost, "/api/v1/session", strings.NewReader(`{"tier":"standard"}`))
+	req1.RemoteAddr = "198.51.100.10:12345"
+	req1.Header.Set("Origin", "https://netdetect.org")
+	req1.Header.Set("X-Forwarded-For", "203.0.113.1")
+	w1 := httptest.NewRecorder()
+	srv.Handler().ServeHTTP(w1, req1)
+	if w1.Code != http.StatusOK {
+		t.Fatalf("expected first session 200 OK, got %d", w1.Code)
+	}
+	if expose := w1.Header().Get("Access-Control-Expose-Headers"); !strings.Contains(expose, "Retry-After") {
+		t.Errorf("expected Access-Control-Expose-Headers to contain Retry-After, got %q", expose)
+	}
+
+	var sessResp struct {
+		Token string `json:"token"`
+	}
+	_ = json.Unmarshal(w1.Body.Bytes(), &sessResp)
+
+	// Second request from same RemoteAddr with spoofed X-Forwarded-For must still hit burst=1 rate limit
+	req2 := httptest.NewRequest(http.MethodPost, "/api/v1/session", strings.NewReader(`{"tier":"standard"}`))
+	req2.RemoteAddr = "198.51.100.10:12346"
+	req2.Header.Set("Origin", "https://netdetect.org")
+	req2.Header.Set("X-Forwarded-For", "203.0.113.99")
+	w2 := httptest.NewRecorder()
+	srv.Handler().ServeHTTP(w2, req2)
+	if w2.Code != http.StatusTooManyRequests {
+		t.Errorf("expected 429 when TRUST_PROXY=false ignores spoofed X-Forwarded-For, got %d", w2.Code)
+	}
+
+	// 2. MAX_REQUEST_BODY_BYTES must be enforced on /api/v1/up
+	oversized := bytes.Repeat([]byte("a"), 64*1024)
+	reqUp := httptest.NewRequest(http.MethodPost, "/api/v1/up", bytes.NewReader(oversized))
+	reqUp.Header.Set("X-NetDetect-Token", sessResp.Token)
+	wUp := httptest.NewRecorder()
+	srv.Handler().ServeHTTP(wUp, reqUp)
+	if wUp.Code != http.StatusRequestEntityTooLarge {
+		t.Errorf("expected 413 Payload Too Large for body > MAX_REQUEST_BODY_BYTES, got %d", wUp.Code)
+	}
+}

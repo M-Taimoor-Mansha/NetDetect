@@ -21,6 +21,9 @@ type Config struct {
 	MaxSessions    int
 	STUNServers    []string
 	SessionTimeout time.Duration
+	UDPMinPort     uint16
+	UDPMaxPort     uint16
+	PublicIP       string
 }
 
 // Manager orchestrates WebRTC peer connections and diagnostic probing.
@@ -62,7 +65,12 @@ func NewManager(cfg Config) *Manager {
 	}
 
 	settingEngine := pion.SettingEngine{}
-	// DetachDataChannels is not needed for simple packet processing
+	if cfg.UDPMinPort > 0 && cfg.UDPMaxPort >= cfg.UDPMinPort {
+		_ = settingEngine.SetEphemeralUDPPortRange(cfg.UDPMinPort, cfg.UDPMaxPort)
+	}
+	if cfg.PublicIP != "" {
+		settingEngine.SetNAT1To1IPs([]string{cfg.PublicIP}, pion.ICECandidateTypeHost)
+	}
 	api := pion.NewAPI(pion.WithSettingEngine(settingEngine))
 
 	m := &Manager{
@@ -309,7 +317,7 @@ func (m *Manager) handleDataChannelMessage(sess *SessionContext, dc *pion.DataCh
 			Seq:         uint32(lossStats.LostCount),
 			SendTimeMs:  int64(lossStats.TotalReceived),
 			RecvTimeMs:  int64(lossStats.LossPercent * 100), // Pack loss percentage * 100
-			ExtraMetric: uint32(jitterMs * 100),            // Jitter * 100 in millisecond units
+			ExtraMetric: uint32(jitterMs * 100),             // Jitter * 100 in millisecond units
 		}
 		_ = dc.Send(resp.Encode())
 
@@ -344,4 +352,3 @@ func (m *Manager) sendDownlinkProbeBurst(ctx context.Context, dc *pion.DataChann
 		}
 	}
 }
-

@@ -171,4 +171,3 @@ func (t *SequenceLossTracker) CalculateStats(expectedPackets int) LossStats {
 		OutOfOrder:    t.outOfOrder,
 	}
 }
-

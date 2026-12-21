@@ -1,0 +1,30 @@
+# Example systemd unit for running netdetect-node natively on Linux
+# Install binary to /usr/local/bin/netdetect-node and env to /etc/netdetect-node/env (chmod 600)
+
+[Unit]
+Description=NetDetect Measurement Edge Server (netdetect-node)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=netdetect
+Group=netdetect
+EnvironmentFile=/etc/netdetect-node/env
+ExecStart=/usr/local/bin/netdetect-node
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=15s
+
+# Process hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictRealtime=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

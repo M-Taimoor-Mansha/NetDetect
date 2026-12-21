@@ -9,11 +9,11 @@ import (
 )
 
 var (
-	ErrSessionNotFound     = errors.New("session not found")
-	ErrSessionExpired      = errors.New("session has expired")
-	ErrDownloadQuotaFull   = errors.New("session download quota exceeded")
-	ErrUploadQuotaFull     = errors.New("session upload quota exceeded")
-	ErrMaxWorkersExceeded  = errors.New("maximum concurrent workers for session exceeded")
+	ErrSessionNotFound      = errors.New("session not found")
+	ErrSessionExpired       = errors.New("session has expired")
+	ErrDownloadQuotaFull    = errors.New("session download quota exceeded")
+	ErrUploadQuotaFull      = errors.New("session upload quota exceeded")
+	ErrMaxWorkersExceeded   = errors.New("maximum concurrent workers for session exceeded")
 	ErrRegistryCapacityFull = errors.New("session registry at maximum capacity")
 )
 
@@ -303,4 +303,3 @@ func (t *Tracker) ActiveSessionCount() int {
 	defer t.mu.RUnlock()
 	return len(t.sessions)
 }
-

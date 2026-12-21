@@ -136,4 +136,3 @@ func TestSessionTrackerExpiration(t *testing.T) {
 		t.Errorf("expected ErrSessionExpired, got %v", err)
 	}
 }
-

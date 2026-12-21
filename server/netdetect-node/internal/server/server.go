@@ -39,7 +39,11 @@ func New(cfg *config.Config) *Server {
 	}
 	webrtcMgr := webrtc.NewManager(webrtc.Config{
 		MaxSessions:    50,
+		STUNServers:    cfg.STUNServers,
 		SessionTimeout: webrtcTimeout,
+		UDPMinPort:     cfg.WebRTCUDPMinPort,
+		UDPMaxPort:     cfg.WebRTCUDPMaxPort,
+		PublicIP:       cfg.WebRTCPublicIP,
 	})
 
 	mux := http.NewServeMux()

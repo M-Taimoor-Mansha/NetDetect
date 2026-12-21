@@ -1,0 +1,31 @@
+# Example Caddy v2 configuration for NetDetect Measurement Node
+# Replace node.example.com with your actual measurement subdomain before deploying.
+# Caddy automatically provisions and renews Let's Encrypt TLS certificates on TCP 443.
+
+node.example.com {
+    # Enforce strict request body ceiling matching MAX_REQUEST_BODY_BYTES (100 MB)
+    request_body {
+        max_size 100MB
+    }
+
+    # Proxy HTTP, SSE/streaming, and WebSocket (/api/v1/ws) to local netdetect-node
+    # Caddy automatically handles Connection/Upgrade headers and sets X-Forwarded-For.
+    reverse_proxy 127.0.0.1:8080 {
+        transport http {
+            read_timeout 60s
+            write_timeout 60s
+            dial_timeout 5s
+        }
+        # Only set TRUST_PROXY=true in netdetect-node when Caddy is the sole ingress
+        header_up X-Real-IP {remote_host}
+    }
+
+    # Security headers
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+}

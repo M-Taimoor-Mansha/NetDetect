@@ -35,4 +35,3 @@ func HealthHandler() http.HandlerFunc {
 		}
 	}
 }
-
