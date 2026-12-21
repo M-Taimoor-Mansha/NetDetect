@@ -62,6 +62,11 @@ export const ImportStagingModal: FC<ImportStagingModalProps> = ({
     setSourceFileName(file.name);
 
     try {
+      if (file.size > 256 * 1024) {
+        setParseError('File exceeds maximum allowed size of 256 KB.');
+        setCandidates([]);
+        return;
+      }
       const text = await file.text();
       const res = await processFileForStaging(text, file.name, existingDevices);
 

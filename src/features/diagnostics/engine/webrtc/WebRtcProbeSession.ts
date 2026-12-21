@@ -133,18 +133,33 @@ export class WebRtcProbeSession {
       new RTCSessionDescription({ type: 'answer', sdp: answerSDP })
     );
 
-    // Wait for DataChannel open (5s timeout)
+    // Wait for DataChannel open (5s timeout or abort)
     let dcTimeoutHandle: ReturnType<typeof setTimeout> | null = null;
-    await Promise.race([
-      dcOpenPromise,
-      new Promise<void>((_, reject) => {
-        dcTimeoutHandle = setTimeout(
-          () => reject(new Error('WebRTC DataChannel connection timeout')),
-          5000
-        );
-      }),
-    ]);
-    if (dcTimeoutHandle !== null) clearTimeout(dcTimeoutHandle);
+    let onAbort: (() => void) | null = null;
+    try {
+      await Promise.race([
+        dcOpenPromise,
+        new Promise<void>((_, reject) => {
+          dcTimeoutHandle = setTimeout(
+            () => reject(new Error('WebRTC DataChannel connection timeout')),
+            5000
+          );
+          if (options.signal) {
+            if (options.signal.aborted) {
+              reject(new Error('WebRTC connection aborted'));
+              return;
+            }
+            onAbort = () => reject(new Error('WebRTC connection aborted'));
+            options.signal.addEventListener('abort', onAbort, { once: true });
+          }
+        }),
+      ]);
+    } finally {
+      if (dcTimeoutHandle !== null) clearTimeout(dcTimeoutHandle);
+      if (onAbort && options.signal) {
+        options.signal.removeEventListener('abort', onAbort);
+      }
+    }
   }
 
   private handleIncomingMessage(buffer: ArrayBuffer): void {
@@ -391,10 +406,6 @@ export class WebRtcProbeSession {
         return resolve();
       }
 
-      const timer = setTimeout(() => {
-        resolve();
-      }, timeoutMs);
-
       const checkState = () => {
         if (pc.iceGatheringState === 'complete') {
           clearTimeout(timer);
@@ -402,6 +413,11 @@ export class WebRtcProbeSession {
           resolve();
         }
       };
+
+      const timer = setTimeout(() => {
+        pc.removeEventListener('icegatheringstatechange', checkState);
+        resolve();
+      }, timeoutMs);
 
       pc.addEventListener('icegatheringstatechange', checkState);
 

@@ -1,4 +1,4 @@
-import { useState, type FC } from 'react';
+import { useState, useEffect, useRef, type FC } from 'react';
 import { X, Shield, Radio, Activity, Copy, Check } from 'lucide-react';
 import { useI18n } from '../../hooks/useI18n.ts';
 import type { DeviceTelemetry } from '../../types/index.ts';
@@ -16,19 +16,40 @@ export interface DeviceDetailDrawerProps {
 export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({ device, onClose }) => {
   const { t } = useI18n();
   const [copiedField, setCopiedField] = useState<string | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (!device) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [device, onClose]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   if (!device) return null;
 
   const signal = formatSignal(device.signalDbm);
 
-  const copyToClipboard = (text: string, label: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedField(label);
-    toast.success(t.monitorPreview.copiedToast.replace('{label}', label), {
-      description: text,
-      duration: 2500,
-    });
-    setTimeout(() => setCopiedField(null), 2000);
+  const copyToClipboard = async (text: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedField(label);
+      toast.success(t.monitorPreview.copiedToast.replace('{label}', label), {
+        description: text,
+        duration: 2500,
+      });
+      if (copyTimerRef.current !== null) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedField(null), 2000);
+    } catch {
+      toast.error('Clipboard access unavailable');
+    }
   };
 
   return (

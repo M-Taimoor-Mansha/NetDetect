@@ -84,6 +84,7 @@ export class WorkerCoordinator {
 
     if (signal) {
       if (signal.aborted) {
+        this.isRunning = false;
         throw new AbortedError();
       }
       signal.addEventListener('abort', abortHandler, { once: true });

@@ -355,7 +355,7 @@ export class DeterministicDecisionEngine {
       profileId,
       verdict,
       isActionable,
-      satisfiedRequiredCount: satisfied.filter((s) => !s.correlationGroup || !s.disqualifier).length,
+      satisfiedRequiredCount: satisfied.filter((s) => !s.correlationGroup && !s.disqualifier).length,
       totalRequiredCount,
       satisfiedCorroboratingGroups,
       corroboratingCount: satisfiedCorroboratingGroups.length,

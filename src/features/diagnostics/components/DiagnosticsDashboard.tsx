@@ -41,6 +41,8 @@ export interface DiagnosticsDashboardProps {
   onClose?: () => void;
   isModalView?: boolean;
   onReportComplete?: (report: FullDiagnosticReport) => void;
+  /** Called when a new diagnostic run starts so downstream consumers can clear stale findings. */
+  onRunStart?: () => void;
   /** Called with the current busy state so the modal wrapper can guard close events. */
   onBusyChange?: (busy: boolean) => void;
 }
@@ -49,6 +51,7 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
   onClose,
   isModalView = false,
   onReportComplete,
+  onRunStart,
   onBusyChange,
 }) => {
   const { t } = useI18n();
@@ -69,8 +72,11 @@ export const DiagnosticsDashboard: FC<DiagnosticsDashboardProps> = ({
     if (prevBusyRef.current !== isBusy) {
       prevBusyRef.current = isBusy;
       onBusyChange?.(isBusy);
+      if (isBusy) {
+        onRunStart?.();
+      }
     }
-  }, [isBusy, onBusyChange]);
+  }, [isBusy, onBusyChange, onRunStart]);
 
   const [copied, setCopied] = useState(false);
   const nodeUrl = getNodeUrl();

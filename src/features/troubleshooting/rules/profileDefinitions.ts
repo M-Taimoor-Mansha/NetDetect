@@ -33,6 +33,38 @@ function isReliableNumber(item: DiagnosticEvidenceItem | undefined): item is Dia
   );
 }
 
+// Helper to create an optional user-reported symptom corroboration criterion (never treated as measured evidence)
+function createSymptomCorroborationCriterion(
+  id: string,
+  allowedSymptoms: readonly string[],
+  explanationKey: string
+) {
+  return {
+    id,
+    metricKey: 'user.reported_symptom',
+    labelKey: 'troubleshooting.criteria.user_reported_symptom',
+    correlationGroup: 'user_reported_symptom',
+    evaluator: (item: DiagnosticEvidenceItem | undefined) => {
+      if (!item || item.origin !== 'user-reported') {
+        return {
+          satisfied: false,
+          contradicted: false,
+          missing: true,
+          invalid: false,
+          explanationKey,
+        };
+      }
+      return {
+        satisfied: allowedSymptoms.includes(item.measuredValueFormatted),
+        contradicted: false,
+        missing: false,
+        invalid: false,
+        explanationKey,
+      };
+    },
+  };
+}
+
 // ============================================================================
 // Profile 1: Elevated Base Round-Trip Latency
 // ============================================================================
@@ -346,6 +378,11 @@ export const downlinkBufferbloatRule: ProfileRuleDefinition = {
         explanationKey: 'troubleshooting.reasons.download_pipe_saturated',
       }),
     },
+    createSymptomCorroborationCriterion(
+      'dl-bloat-corrob-symptom',
+      ['slow-downloads', 'general-sluggishness'],
+      'troubleshooting.reasons.symptom_corroborates_bufferbloat'
+    ),
   ],
 };
 
@@ -910,6 +947,11 @@ export const realtimeGamingConstraintsRule: ProfileRuleDefinition = {
         explanationKey: 'troubleshooting.reasons.packet_loss_impairs_gaming',
       }),
     },
+    createSymptomCorroborationCriterion(
+      'gaming-corrob-symptom',
+      ['gaming-lag', 'general-sluggishness'],
+      'troubleshooting.reasons.symptom_corroborates_gaming'
+    ),
   ],
 };
 
@@ -1007,6 +1049,11 @@ export const realtimeVideoCollaborationConstraintsRule: ProfileRuleDefinition = 
         explanationKey: 'troubleshooting.reasons.video_loss_corroboration',
       }),
     },
+    createSymptomCorroborationCriterion(
+      'video-corrob-symptom',
+      ['video-call-drops', 'general-sluggishness'],
+      'troubleshooting.reasons.symptom_corroborates_video'
+    ),
   ],
 };
 

@@ -22,6 +22,8 @@ type Config struct {
 	RateLimitBurst        int
 	MaxConcurrentSessions int
 	MaxRequestBodyBytes   int64
+	TrustProxy            bool
+	EphemeralSecret       bool
 }
 
 // LoadFromEnv loads configuration from environment variables with sensible defaults.
@@ -46,6 +48,7 @@ func LoadFromEnv() (*Config, error) {
 
 	rawSecret := os.Getenv("HMAC_SECRET")
 	var hmacSecret []byte
+	ephemeralSecret := false
 	if rawSecret != "" {
 		hmacSecret = []byte(rawSecret)
 		if len(hmacSecret) < 32 {
@@ -59,6 +62,7 @@ func LoadFromEnv() (*Config, error) {
 			return nil, fmt.Errorf("failed to generate ephemeral HMAC secret: %w", err)
 		}
 		hmacSecret = ephemeral
+		ephemeralSecret = true
 	}
 
 	maxDownBytes := parseEnvInt64("MAX_DOWNLOAD_BYTES", 100*1024*1024)   // 100 MB default cap
@@ -68,6 +72,7 @@ func LoadFromEnv() (*Config, error) {
 	rateLimitBurst := parseEnvInt("RATE_LIMIT_BURST", 10)                // burst of 10
 	maxConcurrent := parseEnvInt("MAX_CONCURRENT_SESSIONS", 100)         // 100 active connections
 	maxReqBody := parseEnvInt64("MAX_REQUEST_BODY_BYTES", 100*1024*1024) // 100 MB max request body
+	trustProxy := strings.EqualFold(os.Getenv("TRUST_PROXY"), "true")
 
 	return &Config{
 		Port:                  port,
@@ -80,6 +85,8 @@ func LoadFromEnv() (*Config, error) {
 		RateLimitBurst:        rateLimitBurst,
 		MaxConcurrentSessions: maxConcurrent,
 		MaxRequestBodyBytes:   maxReqBody,
+		TrustProxy:            trustProxy,
+		EphemeralSecret:       ephemeralSecret,
 	}, nil
 }
 

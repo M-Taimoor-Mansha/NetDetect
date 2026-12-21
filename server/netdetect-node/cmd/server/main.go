@@ -20,6 +20,9 @@ func main() {
 	if err != nil {
 		log.Fatalf("[FATAL] Configuration load failed: %v", err)
 	}
+	if cfg.EphemeralSecret {
+		log.Println("[WARN] HMAC_SECRET is not set; using an ephemeral secret (tokens will not survive restarts or multi-instance routing)")
+	}
 
 	srv := server.New(cfg)
 

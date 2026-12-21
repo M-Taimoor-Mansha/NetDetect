@@ -18,6 +18,7 @@ import { ChevronDown, ChevronUp, FlaskConical, Gauge, User, Info } from 'lucide-
 import type { CriterionEvaluationResult } from '../types/decision.ts';
 import type { DiagnosticEvidenceItem, EvidenceOrigin, EvidenceReliability } from '../types/troubleshooting.ts';
 import type { Translations } from '../../../i18n/types.ts';
+import { resolveTroubleshootingKey } from '../i18n/troubleshootingLabels.ts';
 import { useI18n } from '../../../hooks/useI18n.ts';
 import { cn } from '../../../lib/utils.ts';
 
@@ -90,13 +91,16 @@ function humanStatus(status: CriterionEvaluationResult['status'], tr: Troublesho
 
 // ─── Sub-component: single criterion row ─────────────────────────────────────
 
-const CriterionRow: FC<{ criterion: CriterionEvaluationResult; tr: TroubleshootingT }> = ({ criterion, tr }) => (
+const CriterionRow: FC<{ criterion: CriterionEvaluationResult; t: Translations }> = ({ criterion, t }) => {
+  const tr = t.troubleshooting;
+  const label = resolveTroubleshootingKey(criterion.labelKey, t);
+  return (
   <div
     className={cn(
       'px-3 py-2.5 rounded-md text-xs',
       statusRowClasses(criterion.status),
     )}
-    aria-label={`${criterion.labelKey}: ${humanStatus(criterion.status, tr)}`}
+    aria-label={`${label}: ${humanStatus(criterion.status, tr)}`}
   >
     <div className="flex items-start justify-between gap-2 flex-wrap">
       <div className="flex items-center gap-2 min-w-0 flex-1">
@@ -104,7 +108,7 @@ const CriterionRow: FC<{ criterion: CriterionEvaluationResult; tr: Troubleshooti
           className={cn('w-2 h-2 rounded-full shrink-0 mt-0.5', statusDotClasses(criterion.status))}
           aria-hidden="true"
         />
-        <span className="font-medium text-nd-text truncate">{criterion.labelKey}</span>
+        <span className="font-medium text-nd-text truncate">{label}</span>
         {criterion.disqualifier && (
           <span className="font-mono text-[9px] px-1 py-0.5 rounded bg-nd-amber/20 text-nd-amber-hover border border-nd-amber/30 uppercase tracking-wider shrink-0">
             {tr.disqualifierBadge}
@@ -131,7 +135,7 @@ const CriterionRow: FC<{ criterion: CriterionEvaluationResult; tr: Troubleshooti
       </div>
     </div>
     <div className="mt-1.5 ms-4 text-nd-text-secondary leading-relaxed">
-      {criterion.explanationKey}
+      {resolveTroubleshootingKey(criterion.explanationKey, t)}
     </div>
     {criterion.correlationGroup && (
       <div className="mt-1 ms-4 text-nd-text-tertiary text-[10px] font-mono">
@@ -139,16 +143,19 @@ const CriterionRow: FC<{ criterion: CriterionEvaluationResult; tr: Troubleshooti
       </div>
     )}
   </div>
-);
+  );
+};
 
 // ─── Sub-component: raw evidence item row ─────────────────────────────────────
 
-const EvidenceItemRow: FC<{ item: DiagnosticEvidenceItem; tr: TroubleshootingT }> = ({ item, tr }) => (
+const EvidenceItemRow: FC<{ item: DiagnosticEvidenceItem; t: Translations }> = ({ item, t }) => {
+  const tr = t.troubleshooting;
+  return (
   <div className="px-3 py-2 rounded-md border border-nd-border-subtle bg-nd-surface text-xs flex items-start gap-3">
     <div className="text-nd-text-tertiary mt-0.5 shrink-0">{originIcon(item.origin)}</div>
     <div className="flex-1 min-w-0 space-y-0.5">
       <div className="flex items-center gap-2 flex-wrap">
-        <span className="font-medium text-nd-text">{item.labelKey}</span>
+        <span className="font-medium text-nd-text">{resolveTroubleshootingKey(item.labelKey, t)}</span>
         <span className="text-nd-text-tertiary text-[10px] font-mono">{originLabel(item.origin, tr)}</span>
         <span
           className={cn(
@@ -160,16 +167,17 @@ const EvidenceItemRow: FC<{ item: DiagnosticEvidenceItem; tr: TroubleshootingT }
         </span>
       </div>
       <div className="font-mono text-nd-text font-semibold">{item.measuredValueFormatted}</div>
-      <div className="text-nd-text-secondary">{item.explanationKey}</div>
+      <div className="text-nd-text-secondary">{resolveTroubleshootingKey(item.explanationKey, t)}</div>
       {item.reliabilityReasonKey && (
         <div className="text-nd-warn text-[10px]">
           <Info className="inline w-3 h-3 me-1" aria-hidden="true" />
-          {item.reliabilityReasonKey}
+          {resolveTroubleshootingKey(item.reliabilityReasonKey, t)}
         </div>
       )}
     </div>
   </div>
-);
+  );
+};
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
@@ -225,7 +233,7 @@ export const EvidenceInspector: FC<EvidenceInspectorProps> = ({
               </h4>
               <div className="space-y-2">
                 {criterionResults.map((cr) => (
-                  <CriterionRow key={cr.criterionId} criterion={cr} tr={t.troubleshooting} />
+                  <CriterionRow key={cr.criterionId} criterion={cr} t={t} />
                 ))}
               </div>
             </section>
@@ -239,7 +247,7 @@ export const EvidenceInspector: FC<EvidenceInspectorProps> = ({
               </h4>
               <div className="space-y-1.5">
                 {evidenceItems.map((item) => (
-                  <EvidenceItemRow key={item.id} item={item} tr={t.troubleshooting} />
+                  <EvidenceItemRow key={item.id} item={item} t={t} />
                 ))}
               </div>
             </section>

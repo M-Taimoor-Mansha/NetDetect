@@ -1,4 +1,4 @@
-import { useState, useRef, type FC, type ChangeEvent, type DragEvent } from 'react';
+import { useState, useRef, useEffect, type FC, type ChangeEvent, type DragEvent } from 'react';
 import {
   ShieldCheck,
   Upload,
@@ -118,6 +118,12 @@ export const ConfigInspectionView: FC = () => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [inspectionResult, setInspectionResult] = useState<SanitizedConfigResult | null>(null);
   const [parseDurationMs, setParseDurationMs] = useState<number>(0);
+
+  useEffect(() => {
+    return () => {
+      configParserService.cancel();
+    };
+  }, []);
   const [showOuiPrefix, setShowOuiPrefix] = useState(false);
   const [activeTab, setActiveTab] = useState<'interfaces' | 'wireless' | 'sqm' | 'leases' | 'warnings'>('interfaces');
   const [isDragOver, setIsDragOver] = useState(false);

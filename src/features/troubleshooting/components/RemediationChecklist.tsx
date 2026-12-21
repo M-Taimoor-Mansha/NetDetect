@@ -13,7 +13,7 @@
  * - RTL-safe layout.
  */
 
-import { useState, useEffect, type FC } from 'react';
+import { useState, type FC } from 'react';
 import {
   CheckSquare2,
   Square,
@@ -72,13 +72,13 @@ export const RemediationChecklist: FC<RemediationChecklistProps> = ({
 }) => {
   const { t } = useI18n();
   const profile = REMEDIATION_PROFILES[profileId];
-  const [checkedIds, setCheckedIds] = useState<Set<string>>(() => loadStoredChecked(profileId));
+  const [checkedState, setCheckedState] = useState<{ profileId: string; ids: Set<string> }>(() => ({
+    profileId,
+    ids: loadStoredChecked(profileId),
+  }));
   const [expanded, setExpanded] = useState<boolean>(true);
 
-  // Sync to localStorage whenever checkedIds changes
-  useEffect(() => {
-    persistChecked(profileId, checkedIds);
-  }, [profileId, checkedIds]);
+  const checkedIds = checkedState.profileId === profileId ? checkedState.ids : loadStoredChecked(profileId);
 
   if (!profile) return null;
 
@@ -91,14 +91,16 @@ export const RemediationChecklist: FC<RemediationChecklistProps> = ({
   if (!isActionable) return null;
 
   const toggleStep = (stepId: string) => {
-    setCheckedIds((prev) => {
-      const next = new Set(prev);
+    setCheckedState((prev) => {
+      const base = prev.profileId === profileId ? prev.ids : loadStoredChecked(profileId);
+      const next = new Set(base);
       if (next.has(stepId)) {
         next.delete(stepId);
       } else {
         next.add(stepId);
       }
-      return next;
+      persistChecked(profileId, next);
+      return { profileId, ids: next };
     });
   };
 

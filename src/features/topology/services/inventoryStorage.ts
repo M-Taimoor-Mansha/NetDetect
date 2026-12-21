@@ -157,9 +157,19 @@ export function loadTopology(): { devices: InventoryDevice[]; links: TopologyLin
       }
     }
 
+    const validDeviceIds = new Set(validDevices.map((d) => d.id));
+    const validLinks = (payload.links as TopologyLink[]).filter(
+      (link) =>
+        link &&
+        typeof link.id === 'string' &&
+        validDeviceIds.has(link.sourceDeviceId) &&
+        validDeviceIds.has(link.targetDeviceId) &&
+        link.sourceDeviceId !== link.targetDeviceId
+    );
+
     return {
       devices: validDevices,
-      links: payload.links as TopologyLink[],
+      links: validLinks,
     };
   } catch {
     return null; // Return clean null on corrupted payload without throwing
@@ -231,16 +241,51 @@ export function importTopologyJson(
   }
 
   const validDevices: InventoryDevice[] = [];
+  const seenDeviceIds = new Set<string>();
   for (const item of parsed.devices) {
     const val = validateInventoryDevice(item);
     if (!val.valid) {
       throw new Error(`Device validation failed: ${val.errors.join(', ')}`);
     }
-    validDevices.push(item as InventoryDevice);
+    const dev = item as InventoryDevice;
+    if (seenDeviceIds.has(dev.id)) {
+      throw new Error(`Duplicate device ID detected in import: ${dev.id}`);
+    }
+    seenDeviceIds.add(dev.id);
+    validDevices.push(dev);
+  }
+
+  const validLinks: TopologyLink[] = [];
+  const seenLinkIds = new Set<string>();
+  const seenLinkPairs = new Set<string>();
+  for (const rawLink of parsed.links) {
+    if (!rawLink || typeof rawLink !== 'object') {
+      throw new Error('Malformed link entry in topology JSON.');
+    }
+    const link = rawLink as TopologyLink;
+    if (!link.id || typeof link.id !== 'string' || !link.sourceDeviceId || !link.targetDeviceId) {
+      throw new Error('Link validation failed: id, sourceDeviceId, and targetDeviceId are required.');
+    }
+    if (link.sourceDeviceId === link.targetDeviceId) {
+      throw new Error(`Invalid self-loop link rejected for device ${link.sourceDeviceId}.`);
+    }
+    if (!seenDeviceIds.has(link.sourceDeviceId) || !seenDeviceIds.has(link.targetDeviceId)) {
+      throw new Error(`Link ${link.id} references unknown device ID.`);
+    }
+    if (seenLinkIds.has(link.id)) {
+      throw new Error(`Duplicate link ID detected in import: ${link.id}`);
+    }
+    const pairKey = [link.sourceDeviceId, link.targetDeviceId].sort().join('::') + `::${link.medium ?? 'ethernet'}`;
+    if (seenLinkPairs.has(pairKey)) {
+      throw new Error(`Duplicate identical link detected between ${link.sourceDeviceId} and ${link.targetDeviceId}.`);
+    }
+    seenLinkIds.add(link.id);
+    seenLinkPairs.add(pairKey);
+    validLinks.push(link);
   }
 
   return {
     devices: validDevices,
-    links: parsed.links as TopologyLink[],
+    links: validLinks,
   };
 }

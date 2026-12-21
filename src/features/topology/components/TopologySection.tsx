@@ -27,6 +27,7 @@ import {
   detectGraphCycles,
 } from '../models/linkModeler.ts';
 import { createInventoryDevice } from '../models/deviceFactory.ts';
+import { applyStagingDecisions } from '../services/importStagingService.ts';
 import type {
   InventoryDevice,
   TopologyLink,
@@ -400,35 +401,30 @@ export const TopologySection: FC = () => {
     persistChanges(devices, updatedLinks);
   };
 
-  // Staged imports applied from ImportStagingModal
+  // Staged imports applied from ImportStagingModal (respects selection & update-existing merges)
   const handleApplyStagedCandidates = (candidates: StagingCandidate[]) => {
-    const newDevs: InventoryDevice[] = [];
-    candidates.forEach((cand, idx) => {
-      if (cand.stagingDecision === 'create-new') {
-        const created = createInventoryDevice({
-          name: cand.proposedDevice.name,
-          category: cand.proposedDevice.category,
-          isGateway: cand.proposedDevice.isGateway,
-          evidenceState: cand.proposedDevice.evidenceState,
-          primaryIp: cand.proposedDevice.network.primaryIp,
-          maskedMac: cand.proposedDevice.network.maskedMac,
-          hostname: cand.proposedDevice.network.hostname,
-          customNotes: cand.proposedDevice.customNotes,
-          provenance: cand.proposedDevice.provenance,
-        });
-        created.uiPosition = {
-          x: 220 + ((idx * 80) % 360),
-          y: 200 + ((idx * 60) % 280),
+    const existingIds = new Set(devices.map((d) => d.id));
+    const { updatedDevices, updatedLinks } = applyStagingDecisions(candidates, devices, links);
+
+    let newIdx = 0;
+    const positionedDevices = updatedDevices.map((dev) => {
+      if (!existingIds.has(dev.id) && !dev.uiPosition) {
+        const positioned = {
+          ...dev,
+          uiPosition: {
+            x: 220 + ((newIdx * 80) % 360),
+            y: 200 + ((newIdx * 60) % 280),
+          },
         };
-        newDevs.push(created);
+        newIdx++;
+        return positioned;
       }
+      return dev;
     });
 
-    if (newDevs.length > 0) {
-      const allDevs = [...devices, ...newDevs];
-      setDevices(allDevs);
-      persistChanges(allDevs, links);
-    }
+    setDevices(positionedDevices);
+    setLinks(updatedLinks);
+    persistChanges(positionedDevices, updatedLinks);
   };
 
   const selectedDevice = useMemo(
@@ -650,9 +646,17 @@ export const TopologySection: FC = () => {
           <div className="relative max-w-md w-full">
             <InventoryPersistenceControl
               deviceCount={devices.length}
+              devices={devices}
+              links={links}
               onDataPurged={() => {
                 setDevices([]);
                 setLinks([]);
+              }}
+              onImportTopology={(importedDevices, importedLinks) => {
+                setDevices(importedDevices);
+                setLinks(importedLinks);
+                setSelectedDeviceId(null);
+                persistChanges(importedDevices, importedLinks);
               }}
             />
             <div className="mt-2 text-center">

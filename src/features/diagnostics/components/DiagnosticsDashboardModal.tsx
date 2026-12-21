@@ -14,12 +14,14 @@ export interface DiagnosticsDashboardModalProps {
   isOpen: boolean;
   onClose: () => void;
   onReportComplete?: (report: FullDiagnosticReport) => void;
+  onRunStart?: () => void;
 }
 
 export const DiagnosticsDashboardModal: FC<DiagnosticsDashboardModalProps> = ({
   isOpen,
   onClose,
   onReportComplete,
+  onRunStart,
 }) => {
   const { t } = useI18n();
   /**
@@ -126,6 +128,7 @@ export const DiagnosticsDashboardModal: FC<DiagnosticsDashboardModalProps> = ({
             onClose={handleRequestClose}
             isModalView={true}
             onReportComplete={onReportComplete}
+            onRunStart={onRunStart}
             onBusyChange={setTestBusy}
           />
         </div>

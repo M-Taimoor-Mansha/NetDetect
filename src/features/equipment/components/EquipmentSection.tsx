@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense, type FC } from 'react';
+import { useState, useMemo, lazy, Suspense, type FC } from 'react';
 import { ShieldCheck, Database, Sparkles, Network, Loader2 } from 'lucide-react';
 import { EquipmentCatalogGrid } from './EquipmentCatalogGrid.tsx';
 import { ConfigInspectionView } from './ConfigInspectionView.tsx';
@@ -6,6 +6,12 @@ import { SpecDrawer } from './SpecDrawer.tsx';
 import { EquipmentCompareTray } from './EquipmentCompareTray.tsx';
 import { EquipmentCompareModal } from './EquipmentCompareModal.tsx';
 import type { EquipmentItem } from '../types/equipment.ts';
+import type { DiagnosticAdvisorInput } from '../advisor/types.ts';
+import type { FullDiagnosticReport } from '../../diagnostics/types/dashboard.ts';
+import { normalizeSourceTelemetry } from '../../troubleshooting/engine/sourceNormalizer.ts';
+import { extractDiagnosticEvidence } from '../../troubleshooting/engine/evidenceExtractor.ts';
+import { DeterministicDecisionEngine } from '../../troubleshooting/engine/decisionEngine.ts';
+import { ALL_TROUBLESHOOTING_PROFILES } from '../../troubleshooting/rules/profileDefinitions.ts';
 import { useI18n } from '../../../hooks/useI18n.ts';
 
 // Dynamic lazy imports for heavy sub-features
@@ -16,9 +22,29 @@ const TopologySection = lazy(() =>
   import('../../topology/components/TopologySection.tsx').then((m) => ({ default: m.TopologySection })),
 );
 
-export const EquipmentSection: FC = () => {
+const advisorDecisionEngine = new DeterministicDecisionEngine();
+
+export interface EquipmentSectionProps {
+  report?: FullDiagnosticReport | null;
+}
+
+export const EquipmentSection: FC<EquipmentSectionProps> = ({ report = null }) => {
   const { t } = useI18n();
   const eq = t.equipment;
+
+  const diagnosticFindings = useMemo<DiagnosticAdvisorInput[]>(() => {
+    if (!report) return [];
+    const telemetry = normalizeSourceTelemetry(report);
+    const evidenceSet = extractDiagnosticEvidence(telemetry);
+    return ALL_TROUBLESHOOTING_PROFILES
+      .map((rule) => advisorDecisionEngine.evaluateProfile(rule, evidenceSet))
+      .filter((r) => r.isActionable)
+      .map((r) => ({
+        profileId: r.profileId,
+        verdict: r.verdict,
+        isActionable: r.isActionable,
+      }));
+  }, [report]);
 
   const [activeTab, setActiveTab] = useState<'catalog' | 'inspector' | 'advisor' | 'topology'>('catalog');
   const [selectedForCompare, setSelectedForCompare] = useState<EquipmentItem[]>([]);
@@ -138,9 +164,9 @@ export const EquipmentSection: FC = () => {
             }
           >
             <AdvisorWizard
-              diagnosticFindings={[]}
-              onComplete={(result, input) => {
-                console.log('[AdvisorWizard] Recommendations generated:', result.outcome, input);
+              diagnosticFindings={diagnosticFindings}
+              onComplete={() => {
+                // Results rendered inline by AdvisorWizard
               }}
             />
           </Suspense>

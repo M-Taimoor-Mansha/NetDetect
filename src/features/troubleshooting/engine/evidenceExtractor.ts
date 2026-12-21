@@ -463,6 +463,30 @@ export function extractDiagnosticEvidence(
     });
   }
 
+  const SUPPORTED_SYMPTOMS = new Set([
+    'gaming-lag',
+    'video-call-drops',
+    'slow-downloads',
+    'general-sluggishness',
+    'none',
+  ]);
+  if (userCtx?.reportedSymptom && SUPPORTED_SYMPTOMS.has(userCtx.reportedSymptom)) {
+    recordItem({
+      id: `ev-user-symptom-${telemetry.reportId}`,
+      metricKey: 'user.reported_symptom',
+      labelKey: 'troubleshooting.evidence.user_reported_symptom.label',
+      origin: 'user-reported',
+      evaluation: 'neutral',
+      reliability: 'reliable',
+      sourceEngine: 'user-context',
+      measuredValueFormatted: userCtx.reportedSymptom,
+      rawNumericValue: null,
+      explanationKey: 'troubleshooting.evidence.user_reported_symptom.explanation',
+      disqualifier: false,
+      timestampMs,
+    });
+  }
+
   return {
     reportId: telemetry.reportId,
     timestamp: timestampMs,

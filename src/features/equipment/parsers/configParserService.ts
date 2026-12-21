@@ -25,6 +25,7 @@ export class ConfigParserService {
   private activeWorker: Worker | null = null;
   private currentRequestId: string | null = null;
   private timeoutTimer: ReturnType<typeof setTimeout> | null = null;
+  private activeReject: ((err: Error) => void) | null = null;
 
   /**
    * Parses a router configuration text or File with strict client-side validation.
@@ -80,6 +81,7 @@ export class ConfigParserService {
     this.currentRequestId = requestId;
 
     return new Promise<SanitizedConfigResult>((resolve, reject) => {
+      this.activeReject = reject;
       try {
         const worker = new Worker(
           new URL('./routerConfigParser.worker.ts', import.meta.url),
@@ -88,7 +90,7 @@ export class ConfigParserService {
         this.activeWorker = worker;
 
         this.timeoutTimer = setTimeout(() => {
-          this.cancel();
+          this.cleanup();
           reject(new Error('Configuration parsing timed out.'));
         }, timeoutMs);
 
@@ -96,6 +98,7 @@ export class ConfigParserService {
           const data = event.data;
           if (!data || data.requestId !== requestId) return;
 
+          this.activeReject = null;
           this.cleanup();
 
           if (data.type === 'PARSE_SUCCESS' && data.result) {
@@ -134,6 +137,8 @@ export class ConfigParserService {
    * Cancels in-flight parsing operation and terminates the Web Worker.
    */
   public cancel(): void {
+    const pendingReject = this.activeReject;
+    this.activeReject = null;
     if (this.activeWorker) {
       if (this.currentRequestId) {
         try {
@@ -150,9 +155,13 @@ export class ConfigParserService {
       this.activeWorker = null;
     }
     this.cleanup();
+    if (pendingReject) {
+      pendingReject(new Error('Parsing was cancelled.'));
+    }
   }
 
   private cleanup(): void {
+    this.activeReject = null;
     if (this.timeoutTimer) {
       clearTimeout(this.timeoutTimer);
       this.timeoutTimer = null;

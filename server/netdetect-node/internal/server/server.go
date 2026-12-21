@@ -29,12 +29,17 @@ func New(cfg *config.Config) *Server {
 		cfg.RateLimitBurst,
 		cfg.MaxConcurrentSessions,
 	)
+	limiter.SetTrustProxy(cfg.TrustProxy)
 
 	sessionTracker := session.NewTracker(10000)
 
+	webrtcTimeout := cfg.MaxDuration + 15*time.Second
+	if webrtcTimeout < 45*time.Second {
+		webrtcTimeout = 45 * time.Second
+	}
 	webrtcMgr := webrtc.NewManager(webrtc.Config{
 		MaxSessions:    50,
-		SessionTimeout: 15 * time.Second,
+		SessionTimeout: webrtcTimeout,
 	})
 
 	mux := http.NewServeMux()
@@ -95,8 +100,9 @@ func (s *Server) Start() error {
 
 // Shutdown gracefully stops the HTTP server and releases resources.
 func (s *Server) Shutdown(ctx context.Context) error {
+	err := s.httpSrv.Shutdown(ctx)
 	s.limiter.Close()
 	s.sessionTracker.Close()
 	s.webrtcMgr.Close()
-	return s.httpSrv.Shutdown(ctx)
+	return err
 }

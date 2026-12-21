@@ -85,10 +85,14 @@ export function generateEquipmentRecommendations(
     const diagnosticMapping = mapDiagnosticFindingsToRequirements(input.diagnosticFindings);
     diagnosticCorroborations.push(...diagnosticMapping.corroborations);
 
-    // Merge diagnostically suggested requirements without overriding explicit user hard preferences
+    // Merge diagnostically suggested requirements without overriding explicit defined user preferences
+    const definedUserRequirements = Object.fromEntries(
+      Object.entries(effectiveRequirements).filter(([, value]) => value !== undefined)
+    ) as Partial<AdvisorUserRequirements>;
+
     effectiveRequirements = {
       ...diagnosticMapping.suggestedRequirements,
-      ...effectiveRequirements, // Explicit user input maintains precedence
+      ...definedUserRequirements, // Explicit defined user input maintains precedence
     };
   }
 

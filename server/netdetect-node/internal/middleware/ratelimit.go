@@ -23,6 +23,7 @@ type SubnetRateLimiter struct {
 	burst        int
 	activeConns  int
 	maxConns     int
+	trustProxy   bool
 	cleanTicker  *time.Ticker
 	stopCleaning chan struct{}
 }
@@ -75,13 +76,27 @@ func (rl *SubnetRateLimiter) cleanupLoop() {
 	}
 }
 
+// SetTrustProxy configures whether X-Forwarded-For is trusted for client IP extraction.
+func (rl *SubnetRateLimiter) SetTrustProxy(trust bool) {
+	rl.mu.Lock()
+	defer rl.mu.Unlock()
+	rl.trustProxy = trust
+}
+
 // GetMaskedSubnetHash extracts the client's IP, computes its /24 (IPv4) or /64 (IPv6) subnet,
 // and returns an ephemeral cryptographic hash. Raw IP addresses are never retained.
 func (rl *SubnetRateLimiter) GetMaskedSubnetHash(r *http.Request) string {
-	ipStr := r.Header.Get("X-Forwarded-For")
-	if ipStr != "" {
-		parts := strings.Split(ipStr, ",")
-		ipStr = strings.TrimSpace(parts[0])
+	var ipStr string
+	rl.mu.Lock()
+	trustProxy := rl.trustProxy
+	rl.mu.Unlock()
+
+	if trustProxy {
+		xff := r.Header.Get("X-Forwarded-For")
+		if xff != "" {
+			parts := strings.Split(xff, ",")
+			ipStr = strings.TrimSpace(parts[0])
+		}
 	}
 	if ipStr == "" {
 		host, _, err := net.SplitHostPort(r.RemoteAddr)
@@ -131,6 +146,16 @@ func (rl *SubnetRateLimiter) Allow(subnetHash string) bool {
 	now := time.Now()
 	b, exists := rl.buckets[subnetHash]
 	if !exists {
+		if len(rl.buckets) >= 10000 {
+			for k, existing := range rl.buckets {
+				if now.Sub(existing.lastRefill) > time.Hour {
+					delete(rl.buckets, k)
+				}
+			}
+			if len(rl.buckets) >= 10000 {
+				return false
+			}
+		}
 		b = &tokenBucket{
 			tokens:     float64(rl.burst),
 			lastRefill: now,

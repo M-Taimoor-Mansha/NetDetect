@@ -11,7 +11,7 @@
  * - No PII collection: Does not accept or record IP addresses or credentials.
  */
 
-import { useState, type FC } from 'react';
+import { useState, startTransition, useEffect, type FC } from 'react';
 import { ThumbsUp, ThumbsDown, CheckCircle2, ShieldCheck, MessageSquare } from 'lucide-react';
 import type { TroubleshootingProfileId } from '../types/troubleshooting.ts';
 import { useI18n } from '../../../hooks/useI18n.ts';
@@ -68,6 +68,17 @@ export const FeedbackWidget: FC<FeedbackWidgetProps> = ({ profileId, className }
   const [comment, setComment] = useState('');
   const [isSubmitted, setIsSubmitted] = useState<boolean>(() => loadStoredFeedback(profileId) !== null);
   const [showCommentInput, setShowCommentInput] = useState(false);
+
+  useEffect(() => {
+    startTransition(() => {
+      const stored = loadStoredFeedback(profileId);
+      setExisting(stored);
+      setIsSubmitted(stored !== null);
+      setRating(null);
+      setComment('');
+      setShowCommentInput(false);
+    });
+  }, [profileId]);
 
   const handleSelectRating = (selected: 'helped' | 'not-helped') => {
     setRating(selected);

@@ -41,8 +41,12 @@ export const LinkEditorModal: FC<LinkEditorModalProps> = ({
 
   useEffect(() => {
     startTransition(() => {
-      if (sourceDeviceId) setSourceId(sourceDeviceId);
-      if (targetDeviceId) setTargetId(targetDeviceId);
+      setSourceId(sourceDeviceId ?? '');
+      setTargetId(targetDeviceId ?? '');
+      setMedium('ethernet');
+      setRelationshipType('physical-cable');
+      setSpeedMbps(1000);
+      setNotes('');
       setValidationError(null);
     });
   }, [sourceDeviceId, targetDeviceId, isOpen]);

@@ -4,6 +4,7 @@
  */
 
 import { checkNodeHealth, createSession } from './client.ts';
+import { getNodeUrl } from './config.ts';
 import { WorkerCoordinator } from './coordinator.ts';
 import type { CoordinatorOptions } from './coordinator.ts';
 import { AbortedError, EngineError } from './errors.ts';
@@ -27,10 +28,10 @@ export class NetDetectEngine {
   private readonly workerFactory?: (type: 'download' | 'upload') => Worker;
 
   constructor(
-    defaultNodeUrl = 'http://localhost:8080',
+    defaultNodeUrl?: string,
     workerFactory?: (type: 'download' | 'upload') => Worker
   ) {
-    this.defaultNodeUrl = defaultNodeUrl;
+    this.defaultNodeUrl = defaultNodeUrl ?? getNodeUrl() ?? '';
     this.workerFactory = workerFactory;
   }
 

@@ -11,6 +11,33 @@ import {
 } from './errors.ts';
 import type { NodeHealthInfo, SessionConfig, SpeedTier } from './types.ts';
 
+const DEFAULT_REQUEST_TIMEOUT_MS = 10_000;
+
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  signal?: AbortSignal,
+  timeoutMs = DEFAULT_REQUEST_TIMEOUT_MS
+): Promise<Response> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  const onCallerAbort = () => controller.abort();
+  if (signal) {
+    if (signal.aborted) {
+      clearTimeout(timeoutId);
+      controller.abort();
+    } else {
+      signal.addEventListener('abort', onCallerAbort, { once: true });
+    }
+  }
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timeoutId);
+    signal?.removeEventListener('abort', onCallerAbort);
+  }
+}
+
 /**
  * Checks node availability and measures application-layer HTTP Round-Trip Time (RTT).
  * Note: Accurately reported as Origin HTTP RTT, never misrepresented as ICMP ping.
@@ -23,13 +50,16 @@ export async function checkNodeHealth(
   const start = performance.now();
 
   try {
-    const res = await fetch(`${cleanUrl}/health`, {
-      method: 'GET',
-      headers: {
-        Accept: 'application/json',
+    const res = await fetchWithTimeout(
+      `${cleanUrl}/health`,
+      {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+        },
       },
-      signal,
-    });
+      signal
+    );
 
     const elapsed = performance.now() - start;
 
@@ -71,15 +101,18 @@ export async function createSession(
   const cleanUrl = nodeUrl.replace(/\/+$/, '');
 
   try {
-    const res = await fetch(`${cleanUrl}/api/v1/session`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
+    const res = await fetchWithTimeout(
+      `${cleanUrl}/api/v1/session`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({ tier }),
       },
-      body: JSON.stringify({ tier }),
-      signal,
-    });
+      signal
+    );
 
     if (res.status === 429) {
       const retryHeader = res.headers.get('Retry-After');

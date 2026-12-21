@@ -90,12 +90,12 @@ export const Footer: FC = () => {
             </h4>
             <ul className="space-y-2 text-sm text-nd-footer-muted">
               <li>
-                <a href="#trust" className="hover:text-nd-teal transition-colors">
+                <a href="#privacy" className="hover:text-nd-teal transition-colors">
                   {t.footer.linkAbout}
                 </a>
               </li>
               <li>
-                <a href="#trust" className="hover:text-nd-teal transition-colors">
+                <a href="#privacy" className="hover:text-nd-teal transition-colors">
                   {t.footer.linkMethodology}
                 </a>
               </li>

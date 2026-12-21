@@ -453,17 +453,20 @@ export class WebRTCDiagnosticsEngine {
   }
 
   private delay(ms: number, signal?: AbortSignal): Promise<void> {
+    if (signal?.aborted) {
+      return Promise.reject(new Error('Measurement aborted'));
+    }
     return new Promise<void>((resolve, reject) => {
-      const timer = setTimeout(resolve, ms);
+      const onAbort = () => {
+        clearTimeout(timer);
+        reject(new Error('Measurement aborted'));
+      };
+      const timer = setTimeout(() => {
+        signal?.removeEventListener('abort', onAbort);
+        resolve();
+      }, ms);
       if (signal) {
-        signal.addEventListener(
-          'abort',
-          () => {
-            clearTimeout(timer);
-            reject(new Error('Measurement aborted'));
-          },
-          { once: true }
-        );
+        signal.addEventListener('abort', onAbort, { once: true });
       }
     });
   }

@@ -128,12 +128,21 @@ export function useDiagnosticsRunner() {
   }, [httpEngine, webrtcEngine]);
 
   const resetTest = useCallback(() => {
-    cancelTest();
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
+    httpEngine.abort();
+    webrtcEngine.abort();
+    if (activeProbeSessionRef.current) {
+      activeProbeSessionRef.current.close();
+      activeProbeSessionRef.current = null;
+    }
     setState('idle');
     setProgress(initialProgress);
     setReport(null);
     setError(null);
-  }, [cancelTest]);
+  }, [httpEngine, webrtcEngine]);
 
   const startTest = useCallback(async () => {
     if (

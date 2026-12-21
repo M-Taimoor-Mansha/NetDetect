@@ -33,6 +33,7 @@ import type { DiagnosticEvidenceItem } from '../types/troubleshooting.ts';
 import { EvidenceInspector } from './EvidenceInspector.tsx';
 import { RemediationChecklist } from './RemediationChecklist.tsx';
 import { FeedbackWidget } from './FeedbackWidget.tsx';
+import { resolveTroubleshootingKey } from '../i18n/troubleshootingLabels.ts';
 import { useI18n } from '../../../hooks/useI18n.ts';
 import { cn } from '../../../lib/utils.ts';
 
@@ -112,6 +113,7 @@ const EvidenceChipGroup: FC<{
   items: { criterionId: string; labelKey: string; measuredValueFormatted: string; }[];
   variant: 'supporting' | 'contradicting' | 'missing';
 }> = ({ items, variant }) => {
+  const { t } = useI18n();
   if (items.length === 0) return null;
 
   const chipClasses = {
@@ -121,9 +123,9 @@ const EvidenceChipGroup: FC<{
   }[variant];
 
   const label = {
-    supporting: 'Supporting Evidence',
-    contradicting: 'Contradictory Evidence',
-    missing: 'Insufficient Evidence',
+    supporting: t.troubleshooting.statusSupporting,
+    contradicting: t.troubleshooting.statusContradicts,
+    missing: t.troubleshooting.statusMissing,
   }[variant];
 
   const DotIcon: FC = () => (
@@ -153,7 +155,7 @@ const EvidenceChipGroup: FC<{
             )}
           >
             <DotIcon />
-            <span>{item.labelKey}</span>
+            <span>{resolveTroubleshootingKey(item.labelKey, t)}</span>
             {item.measuredValueFormatted && item.measuredValueFormatted !== '—' && (
               <span className="opacity-70">· {item.measuredValueFormatted}</span>
             )}
@@ -241,7 +243,7 @@ export const ProblemCard: FC<ProblemCardProps> = ({ result, evidenceItems, compa
                 {title}
               </h3>
               <p className="text-xs text-nd-text-secondary mt-0.5">
-                {result.verdictReasonKey}
+                {resolveTroubleshootingKey(result.verdictReasonKey, t)}
               </p>
             </div>
           </div>
@@ -251,7 +253,7 @@ export const ProblemCard: FC<ProblemCardProps> = ({ result, evidenceItems, compa
               'inline-flex items-center font-mono font-bold text-[10px] uppercase tracking-widest px-2.5 py-1 rounded border shrink-0',
               style.pillClasses,
             )}
-            aria-label={`Verdict: ${verdictLabel}`}
+            aria-label={verdictLabel}
           >
             {verdictLabel}
           </span>
@@ -263,7 +265,7 @@ export const ProblemCard: FC<ProblemCardProps> = ({ result, evidenceItems, compa
 
         {/* Verdict summary */}
         <p className="text-sm text-nd-text leading-relaxed">
-          {result.summaryVerdictKey}
+          {resolveTroubleshootingKey(result.summaryVerdictKey, t)}
         </p>
 
         {/* Evidence chips */}

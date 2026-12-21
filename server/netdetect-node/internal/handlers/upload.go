@@ -77,6 +77,7 @@ func UploadHandler(cfg *config.Config, limiter *middleware.SubnetRateLimiter, tr
 			maxDuration = time.Duration(claims.MaxDurationSec) * time.Second
 		}
 		deadline := time.Now().Add(maxDuration)
+		_ = http.NewResponseController(w).SetReadDeadline(deadline)
 
 		startTime := time.Now()
 		var bytesRead int64
@@ -99,6 +100,10 @@ func UploadHandler(cfg *config.Config, limiter *middleware.SubnetRateLimiter, tr
 			n, readErr := r.Body.Read(buf)
 			if n > 0 {
 				bytesRead += int64(n)
+				if cfg.MaxRequestBodyBytes > 0 && bytesRead > cfg.MaxRequestBodyBytes {
+					http.Error(w, "Payload Too Large: request body exceeded maximum allowed size", http.StatusRequestEntityTooLarge)
+					return
+				}
 
 				// Enforce cumulative session quota dynamically on the fly
 				if err := tracker.RecordUpload(claims.SessionID, int64(n)); err != nil {

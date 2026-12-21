@@ -739,7 +739,7 @@ export function createSyntheticCurrentEquipment(
       firmwareEcosystem: 'Stock Vendor',
       sqmSupport: {
         capable: ctx?.sqmCapable ?? false,
-        algorithmsSupported: ctx?.sqmCapable ? ['fq_codel'] : [],
+        algorithmsSupported: ctx?.sqmCapable === true ? ['fq_codel'] : [],
         maxSqmThroughputMbps: null,
       },
       openSourceFirmwareSupport: {

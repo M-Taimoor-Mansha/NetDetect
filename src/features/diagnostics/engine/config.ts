@@ -52,7 +52,16 @@ export function getNodeUrl(envOverride?: NodeConfigEnv): string | null {
       ? (import.meta.env as NodeConfigEnv | undefined)
       : undefined;
   if (env?.VITE_NETDETECT_NODE_URL) {
-    return String(env.VITE_NETDETECT_NODE_URL).replace(/\/+$/, '');
+    const raw = String(env.VITE_NETDETECT_NODE_URL).trim().replace(/\/+$/, '');
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed.origin + parsed.pathname.replace(/\/+$/, '');
+      }
+    } catch {
+      // Invalid URL configured; treat as unconfigured rather than throwing at render time
+    }
+    return null;
   }
   // Allow localhost fallback in Vite dev mode or non-Vite Node.js test environments
   if (!env || env.DEV) {

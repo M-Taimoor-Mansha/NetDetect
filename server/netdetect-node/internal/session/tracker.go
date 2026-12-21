@@ -82,7 +82,7 @@ func (t *Tracker) evictExpired() {
 
 	now := time.Now()
 	for id, s := range t.sessions {
-		if now.After(s.ExpiresAt) || (s.MaxDuration > 0 && now.Sub(s.CreatedAt) > s.MaxDuration+10*time.Second) {
+		if now.After(s.ExpiresAt) || (s.MaxDuration > 0 && now.Sub(s.CreatedAt) > s.MaxDuration+60*time.Second) {
 			delete(t.sessions, id)
 		}
 	}
@@ -140,14 +140,26 @@ func (t *Tracker) EnsureRegistered(claims *auth.SessionClaims) *SessionState {
 
 	s, exists := t.sessions[claims.SessionID]
 	if !exists {
+		if len(t.sessions) >= t.maxCapacity {
+			now := time.Now()
+			for id, st := range t.sessions {
+				if now.After(st.ExpiresAt) {
+					delete(t.sessions, id)
+				}
+			}
+		}
 		maxDuration := time.Duration(claims.MaxDurationSec) * time.Second
 		if maxDuration <= 0 {
 			maxDuration = 10 * time.Second
 		}
+		createdAt := time.Now()
+		if claims.IssuedAt > 0 {
+			createdAt = time.Unix(claims.IssuedAt, 0)
+		}
 		s = &SessionState{
 			SessionID:       claims.SessionID,
 			Subnet:          claims.Subnet,
-			CreatedAt:       time.Now(),
+			CreatedAt:       createdAt,
 			ExpiresAt:       time.Unix(claims.ExpiresAt, 0),
 			MaxDuration:     maxDuration,
 			MaxDownBytes:    claims.MaxDownBytes,
@@ -157,7 +169,9 @@ func (t *Tracker) EnsureRegistered(claims *auth.SessionClaims) *SessionState {
 			ActiveWorkers:   0,
 			MaxWorkers:      8,
 		}
-		t.sessions[claims.SessionID] = s
+		if len(t.sessions) < t.maxCapacity {
+			t.sessions[claims.SessionID] = s
+		}
 	}
 	return s
 }

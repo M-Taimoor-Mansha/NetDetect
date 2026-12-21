@@ -1,6 +1,7 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { Toaster } from 'sonner';
 import { I18nProvider } from './i18n/I18nContext.tsx';
+import { ErrorBoundary } from './components/ui/ErrorBoundary.tsx';
 import { Navbar } from './components/layout/Navbar.tsx';
 import { HeroSection } from './features/diagnostics/HeroSection.tsx';
 import { DiagnosticsDashboard } from './features/diagnostics/components/DiagnosticsDashboard.tsx';
@@ -71,24 +72,31 @@ export function NetDetectApp() {
 
         {/* Primary Diagnostics Dashboard Section */}
         <section id="diagnostics" className="border-b border-nd-border bg-nd-bg-secondary/20">
-          <DiagnosticsDashboard onReportComplete={setActiveReport} />
+          <DiagnosticsDashboard
+            onReportComplete={setActiveReport}
+            onRunStart={() => setActiveReport(null)}
+          />
         </section>
 
         {/* Five Major Product Areas */}
         <ProductExplorationSection />
 
         {/* Equipment Inspector & Verified Catalog — Phase 3 Stage 3.3 (Lazy loaded) */}
-        <Suspense fallback={<div className="py-12 bg-nd-bg min-h-[300px]" />}>
-          <EquipmentSection />
-        </Suspense>
+        <ErrorBoundary>
+          <Suspense fallback={<div className="py-12 bg-nd-bg min-h-[300px]" />}>
+            <EquipmentSection report={activeReport} />
+          </Suspense>
+        </ErrorBoundary>
 
         {/* Evidence-Based Network Troubleshooting — Phase 3 Stage 3.2 (Lazy loaded) */}
-        <Suspense fallback={<div className="py-12 bg-nd-bg min-h-[250px]" />}>
-          <TroubleshootingSection
-            report={activeReport}
-            onOpenDiagnosticsModal={() => setIsTestModalOpen(true)}
-          />
-        </Suspense>
+        <ErrorBoundary>
+          <Suspense fallback={<div className="py-12 bg-nd-bg min-h-[250px]" />}>
+            <TroubleshootingSection
+              report={activeReport}
+              onOpenDiagnosticsModal={() => setIsTestModalOpen(true)}
+            />
+          </Suspense>
+        </ErrorBoundary>
 
         {/* Network Monitor Preview (Stageshow Inspired) */}
         <NetworkMonitorPreview />
@@ -105,13 +113,16 @@ export function NetDetectApp() {
 
       {/* Live Diagnostics Dashboard Modal (dynamically loaded when requested) */}
       {isTestModalOpen && (
-        <Suspense fallback={null}>
-          <DiagnosticsDashboardModal
-            isOpen={isTestModalOpen}
-            onClose={() => setIsTestModalOpen(false)}
-            onReportComplete={setActiveReport}
-          />
-        </Suspense>
+        <ErrorBoundary onReset={() => setIsTestModalOpen(false)}>
+          <Suspense fallback={null}>
+            <DiagnosticsDashboardModal
+              isOpen={isTestModalOpen}
+              onClose={() => setIsTestModalOpen(false)}
+              onReportComplete={setActiveReport}
+              onRunStart={() => setActiveReport(null)}
+            />
+          </Suspense>
+        </ErrorBoundary>
       )}
     </div>
   );
@@ -119,8 +130,10 @@ export function NetDetectApp() {
 
 export default function App() {
   return (
-    <I18nProvider>
-      <NetDetectApp />
-    </I18nProvider>
+    <ErrorBoundary>
+      <I18nProvider>
+        <NetDetectApp />
+      </I18nProvider>
+    </ErrorBoundary>
   );
 }

@@ -107,10 +107,14 @@ export const TopologyGraphCanvas: FC<TopologyGraphCanvasProps> = ({
     });
   }, [nodes]);
 
-  // Initial auto-fit when nodes first load
+  // Initial auto-fit when nodes first load (avoid resetting pan/zoom while dragging nodes)
+  const hasAutoFittedRef = useRef(false);
   useEffect(() => {
-    if (nodes.length > 0) {
+    if (nodes.length > 0 && !hasAutoFittedRef.current) {
+      hasAutoFittedRef.current = true;
       handleFitToView();
+    } else if (nodes.length === 0) {
+      hasAutoFittedRef.current = false;
     }
   }, [nodes.length, handleFitToView]);
 
