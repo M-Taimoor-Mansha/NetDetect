@@ -14,15 +14,15 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary:
-        'bg-nd-forest text-white hover:bg-nd-forest-hover active:bg-[#122E22] shadow-xs',
+        'bg-nd-forest text-nd-text-inverse hover:bg-nd-forest-hover shadow-xs',
       forest:
-        'bg-nd-forest text-white hover:bg-nd-forest-hover active:bg-[#122E22] shadow-xs',
+        'bg-nd-forest text-nd-text-inverse hover:bg-nd-forest-hover shadow-xs',
       teal:
-        'bg-nd-teal text-white font-semibold hover:bg-nd-teal-hover active:bg-[#8F6423] shadow-xs',
+        'bg-nd-teal text-nd-text-inverse font-semibold hover:bg-nd-teal-hover shadow-xs',
       secondary:
-        'bg-white text-nd-text border border-nd-border hover:bg-nd-surface-hover hover:border-nd-border-dark shadow-xs',
+        'bg-nd-surface text-nd-text border border-nd-border hover:bg-nd-surface-hover hover:border-nd-border-dark shadow-xs',
       outline:
-        'border border-nd-border text-nd-text-secondary hover:bg-white hover:text-nd-text hover:border-nd-border-dark',
+        'border border-nd-border text-nd-text-secondary hover:bg-nd-surface hover:text-nd-text hover:border-nd-border-dark',
       ghost:
         'text-nd-text-secondary hover:bg-nd-bg-secondary hover:text-nd-text',
     };

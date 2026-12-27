@@ -82,8 +82,8 @@ body {
 
 /* Text Selection: Warm Oxford Forest tint */
 ::selection {
-  background-color: rgba(27, 67, 50, 0.16);
-  color: #1B4332;
+  background-color: var(--nd-forest-subtle);
+  color: var(--nd-text-primary);
 }
 
 /* Retained for backward compat — inert */
@@ -104,12 +104,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D4CDC3;
+  background: var(--nd-border-dark);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B8B0A4;
+  background: var(--nd-text-tertiary);
 }
 
 /* Reduced Motion */

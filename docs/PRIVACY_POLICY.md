@@ -46,3 +46,12 @@ NetDetect requires **no user registration, account, or login**. Most features op
 - **International Transfers:** Because NetDetect is a global web service, connecting to static CDNs or regional measurement nodes may involve cross-border data transmission.
 - **Children's Privacy:** NetDetect is a general-purpose technical utility not directed at children under 13 (or 16 where applicable under local law) and does not knowingly collect children's personal data.
 - **Your Rights:** Depending on your jurisdiction (e.g., EEA/UK GDPR, California CCPA/CPRA, Pakistan), you may have rights to access, delete, or restrict processing of personal data. Because NetDetect maintains no user accounts or server-side user profiles, local data can be deleted directly in your browser, and operator inquiries may be sent to `[PLACEHOLDER: Privacy Contact Email]`.
+
+## Voluntary Donations & External Payment Providers
+
+- **Buy Me a Coffee (External Link):** NetDetect links to `https://buymeacoffee.com/itstaimoor` in a new browser tab (`rel="noopener noreferrer"`). NetDetect embeds no third-party payment scripts or iframes and never receives or stores payment card data. When you visit Buy Me a Coffee, your interaction is governed by Buy Me a Coffee's and Stripe's privacy policies.
+- **Cryptocurrency Donations:** NetDetect displays static receiving addresses and generates QR codes locally in your browser using the `qrcode` library. No receiving addresses or donor activity are transmitted to third-party QR services or NetDetect backend servers. On-chain transfers to public blockchains (BTC, ETH, BNB Smart Chain) are publicly visible on their respective ledgers; Monero (XMR) uses privacy-preserving ledger mechanics. See [Donations Architecture](DONATIONS.md) for details.
+
+## HomeLab Map Studio
+
+- **100% Local Mapping:** HomeLab Map Studio operates entirely in your browser without user accounts, cloud sync, LAN scanning, or credential collection. Persistence in `localStorage` (`netdetect_topology_devices`, `netdetect_homelab_groups`) remains disabled by default unless you explicitly opt in, and `Clear Map` removes all stored map data. See [HomeLab Map Studio](HOMELAB_MAP.md).

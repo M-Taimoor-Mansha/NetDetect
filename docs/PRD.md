@@ -81,4 +81,6 @@ Conventional consumer speed tests often:
 ## 8. Limitations & Future Roadmap
 
 - **Current Limitations:** Live diagnostics require an external `netdetect-node` deployment over HTTPS/WSS; static `equipment.json` descriptions remain in English; 7 non-target locales fall back to English for Phase 4.9.8 keys.
+- **HomeLab Map Studio (Phase 3.1):** Integrated into the Network Inventory & Topology Mapper (`docs/HOMELAB_MAP.md`), supporting 40+ node categories, 10 physical/logical connection types, visual grouping, 6 sample templates + blank canvas, undo/redo, and 256 KB-capped JSON import/export with opt-in local persistence.
+- **Application-Wide Light, Dark & System Theming (Phase 3.2):** Supports *Warm Atelier & Precision Brass* (Light), *Midnight Atelier & Precision Brass* (Dark), and OS `system` preference via CSS variables (`docs/THEMING.md`).
 - **Future Roadmap:** Provision production Go measurement edge node(s), complete professional linguistic review for `ar`/`ur` and remaining 7 locales, and localize static catalog descriptions.

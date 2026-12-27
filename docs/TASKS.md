@@ -35,6 +35,8 @@
 - [x] `npm test -- --run` passes (`498 / 498` tests across `124` suites).
 - [x] `go vet ./...` and `go test -count=1 ./...` pass.
 - [x] Playwright E2E suite passes across Chromium, Firefox, and WebKit (`210 / 210`).
+- [x] Phase 3 Donation System (Option A) and Phase 3.1 HomeLab Map Studio implemented locally.
+- [x] Phase 3.2 Light, Dark & System Theme System (`docs/THEMING.md`) implemented and verified locally.
 - [ ] Remote `netdetect-node` deployed with `>= 32`-char `HMAC_SECRET`, strict `ALLOWED_ORIGINS`, and `GET /health` verified over HTTPS.
 - [ ] `VITE_NETDETECT_NODE_URL` configured in Vercel and verified in live browser session.
 - [ ] Legal placeholders resolved and reviewed by qualified counsel.

@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, type FC } from 'react';
 import { Globe, Menu, X, ArrowUpRight, Activity, AlertCircle } from 'lucide-react';
 import { useI18n } from '../../hooks/useI18n.ts';
 import { Button } from '../ui/Button.tsx';
+import { ThemeSwitcher } from './ThemeSwitcher.tsx';
 import type { LocaleMeta } from '../../i18n/types.ts';
 import { toast } from 'sonner';
 
@@ -100,6 +101,9 @@ export const Navbar: FC<NavbarProps> = ({ onOpenTestModal }) => {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2 shrink-0">
+            {/* Theme Switcher */}
+            <ThemeSwitcher />
+
             {/* Language Selector */}
             <div className="relative" ref={langMenuRef}>
               <button

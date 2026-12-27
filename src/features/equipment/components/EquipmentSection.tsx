@@ -46,7 +46,15 @@ export const EquipmentSection: FC<EquipmentSectionProps> = ({ report = null }) =
       }));
   }, [report]);
 
-  const [activeTab, setActiveTab] = useState<'catalog' | 'inspector' | 'advisor' | 'topology'>('catalog');
+  const [activeTab, setActiveTab] = useState<'catalog' | 'inspector' | 'advisor' | 'topology'>(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('view') === 'homelab' || window.location.hash === '#homelab-studio') {
+        return 'topology';
+      }
+    }
+    return 'catalog';
+  });
   const [selectedForCompare, setSelectedForCompare] = useState<EquipmentItem[]>([]);
   const [specDrawerItem, setSpecDrawerItem] = useState<EquipmentItem | null>(null);
   const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);

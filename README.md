@@ -65,7 +65,7 @@ go test -count=1 ./...
 
 | Category | Document |
 | :--- | :--- |
-| **Product & Design** | [PRD](docs/PRD.md) · [Design System](docs/DESIGN.md) · [User Flows](docs/USER_FLOWS.md) · [Acceptance Criteria](docs/ACCEPTANCE_CRITERIA.md) |
+| **Product & Design** | [PRD](docs/PRD.md) · [Design System](docs/DESIGN.md) · [Theming](docs/THEMING.md) · [User Flows](docs/USER_FLOWS.md) · [Acceptance Criteria](docs/ACCEPTANCE_CRITERIA.md) · [Donations](docs/DONATIONS.md) · [HomeLab Map Studio](docs/HOMELAB_MAP.md) |
 | **Engineering & Ops** | [Architecture](docs/ARCHITECTURE.md) · [Tech Stack](docs/TECH_STACK.md) · [Data & Storage Schema](docs/DATABASE_SCHEMA.md) · [API Documentation](docs/API_DOCUMENTATION.md) · [Tasks & Launch Checklist](docs/TASKS.md) |
 | **Security** | [Security Policy](SECURITY.md) · [Threat Model](docs/THREAT_MODEL.md) · [Vulnerability Disclosure](docs/VULNERABILITY_DISCLOSURE.md) |
 | **Legal & Compliance** | [Privacy Policy (Draft)](docs/PRIVACY_POLICY.md) · [Terms of Service (Draft)](docs/TERMS_OF_SERVICE.md) · [Risk Disclosure](docs/RISK_DISCLOSURE.md) · [Compliance Register](docs/LEGAL_COMPLIANCE_REGISTER.md) · [Third-Party Notices](docs/THIRD_PARTY_NOTICES.md) |

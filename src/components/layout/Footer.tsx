@@ -114,6 +114,11 @@ export const Footer: FC = () => {
                   {t.footer.linkFaq}
                 </a>
               </li>
+              <li>
+                <a href="#support" className="hover:text-nd-teal transition-colors">
+                  {t.footer.linkSupport}
+                </a>
+              </li>
             </ul>
           </div>
 

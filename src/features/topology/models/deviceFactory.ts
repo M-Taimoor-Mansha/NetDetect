@@ -6,11 +6,13 @@
  * property sanitization, and security invariant validation.
  */
 
-import type {
-  InventoryDevice,
-  NetworkDeviceCategory,
-  DeviceEvidenceState,
-  DeviceInterface,
+import {
+  VALID_DEVICE_CATEGORIES,
+  type InventoryDevice,
+  type NetworkDeviceCategory,
+  type DeviceEvidenceState,
+  type DeviceInterface,
+  type ManualDeviceStatus,
 } from '../types/inventory.ts';
 import type { DataProvenance } from '../types/provenance.ts';
 import {
@@ -58,6 +60,27 @@ export interface CreateDeviceParams {
   interfaces?: DeviceInterface[];
   uiPosition?: { x: number; y: number };
   customNotes?: string;
+  description?: string;
+  managementUrl?: string | null;
+  networkAssignment?: string | null;
+  groupId?: string | null;
+  manualStatus?: ManualDeviceStatus;
+}
+
+/**
+ * Sanitizes an optional management URL, allowing only http: and https: protocols.
+ */
+export function sanitizeManagementUrl(rawUrl: string | null | undefined): string | null {
+  if (!rawUrl || !rawUrl.trim()) return null;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return null;
+    }
+    return parsed.toString();
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -110,6 +133,15 @@ export function createInventoryDevice(params: CreateDeviceParams): InventoryDevi
     interfaces: params.interfaces ? [...params.interfaces] : [],
     uiPosition: params.uiPosition ?? { x: 0, y: 0 },
     customNotes: params.customNotes?.slice(0, 500),
+    ...(params.description !== undefined ? { description: params.description.slice(0, 500) } : {}),
+    ...(params.managementUrl !== undefined
+      ? { managementUrl: sanitizeManagementUrl(params.managementUrl) }
+      : {}),
+    ...(params.networkAssignment !== undefined
+      ? { networkAssignment: params.networkAssignment ? params.networkAssignment.trim().slice(0, 120) : null }
+      : {}),
+    ...(params.groupId !== undefined ? { groupId: params.groupId } : {}),
+    ...(params.manualStatus !== undefined ? { manualStatus: params.manualStatus } : {}),
     createdAt: now,
     updatedAt: now,
   };
@@ -135,12 +167,7 @@ export function validateInventoryDevice(device: unknown): { valid: boolean; erro
     errors.push('Device name must be a non-empty string.');
   }
 
-  const validCategories: NetworkDeviceCategory[] = [
-    'router', 'switch', 'access-point', 'gateway', 'modem',
-    'server', 'computer', 'mobile', 'iot-smart-home', 'printer', 'nas', 'other',
-  ];
-
-  if (!d.category || !validCategories.includes(d.category)) {
+  if (!d.category || !VALID_DEVICE_CATEGORIES.includes(d.category)) {
     errors.push(`Invalid device category: ${String(d.category)}`);
   }
 

@@ -105,7 +105,7 @@ export const DeviceInventoryList: FC<DeviceInventoryListProps> = ({
   return (
     <div className="space-y-4">
       {/* Search and Filters Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-white p-3 rounded-xl border border-nd-border shadow-xs">
+      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-nd-surface p-3 rounded-xl border border-nd-border shadow-xs">
         {/* Search Input */}
         <div className="relative flex-1 max-w-md">
           <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
@@ -114,7 +114,7 @@ export const DeviceInventoryList: FC<DeviceInventoryListProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={top.searchPlaceholder}
-            className="w-full ps-9 pe-4 py-2 text-sm bg-slate-50 border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 focus:bg-white transition-colors"
+            className="w-full ps-9 pe-4 py-2 text-sm bg-nd-bg-secondary border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 focus:bg-nd-surface transition-colors"
           />
         </div>
 
@@ -125,7 +125,7 @@ export const DeviceInventoryList: FC<DeviceInventoryListProps> = ({
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value as NetworkDeviceCategory | 'all')}
-              className="text-xs py-2 ps-3 pe-8 bg-slate-50 border border-nd-border rounded-lg font-medium text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer"
+              className="text-xs py-2 ps-3 pe-8 bg-nd-bg-secondary border border-nd-border rounded-lg font-medium text-nd-text-secondary focus:outline-none focus:border-blue-600 cursor-pointer"
             >
               <option value="all">{top.filterCategory}</option>
               <option value="router">{top.catRouter}</option>
@@ -147,7 +147,7 @@ export const DeviceInventoryList: FC<DeviceInventoryListProps> = ({
             <select
               value={evidenceFilter}
               onChange={(e) => setEvidenceFilter(e.target.value as DeviceEvidenceState | 'all')}
-              className="text-xs py-2 ps-3 pe-8 bg-slate-50 border border-nd-border rounded-lg font-medium text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer"
+              className="text-xs py-2 ps-3 pe-8 bg-nd-bg-secondary border border-nd-border rounded-lg font-medium text-nd-text-secondary focus:outline-none focus:border-blue-600 cursor-pointer"
             >
               <option value="all">{top.filterEvidence}</option>
               <option value="user-confirmed">{top.evidenceConfirmed}</option>
@@ -162,7 +162,7 @@ export const DeviceInventoryList: FC<DeviceInventoryListProps> = ({
             <select
               value={sortField}
               onChange={(e) => setSortField(e.target.value as 'name' | 'category' | 'evidence')}
-              className="text-xs py-2 ps-3 pe-8 bg-slate-50 border border-nd-border rounded-lg font-medium text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer"
+              className="text-xs py-2 ps-3 pe-8 bg-nd-bg-secondary border border-nd-border rounded-lg font-medium text-nd-text-secondary focus:outline-none focus:border-blue-600 cursor-pointer"
             >
               <option value="name">{top.sortName}</option>
               <option value="category">{top.sortCategory}</option>
@@ -173,10 +173,10 @@ export const DeviceInventoryList: FC<DeviceInventoryListProps> = ({
       </div>
 
       {/* Devices Table Container */}
-      <div className="overflow-x-auto rounded-xl border border-nd-border bg-white shadow-xs">
+      <div className="overflow-x-auto rounded-xl border border-nd-border bg-nd-surface shadow-xs">
         <table className="w-full text-start border-collapse">
           <thead>
-            <tr className="border-b border-nd-border bg-slate-50/80 text-[11px] font-mono uppercase tracking-wider text-slate-500">
+            <tr className="border-b border-nd-border bg-nd-bg-secondary text-[11px] font-mono uppercase tracking-wider text-nd-text-tertiary">
               <th className="py-3 px-4 text-start font-semibold">{top.deviceName}</th>
               <th className="py-3 px-4 text-start font-semibold">{top.deviceIp}</th>
               <th className="py-3 px-4 text-start font-semibold">{top.deviceMac}</th>
@@ -191,18 +191,18 @@ export const DeviceInventoryList: FC<DeviceInventoryListProps> = ({
               filteredDevices.map((device) => (
                 <tr
                   key={device.id}
-                  className="hover:bg-slate-50/80 transition-colors group cursor-pointer"
+                  className="hover:bg-nd-bg-secondary transition-colors group cursor-pointer"
                   onClick={() => onSelectDevice(device.id)}
                 >
                   {/* Name & Category */}
                   <td className="py-3.5 px-4">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 shrink-0 border border-slate-200">
+                      <div className="w-8 h-8 rounded-lg bg-nd-surface-stone flex items-center justify-center text-nd-text-secondary shrink-0 border border-nd-border">
                         <HardDrive className="w-4 h-4" />
                       </div>
                       <div>
                         <div className="flex items-center gap-1.5">
-                          <span className="font-heading font-bold text-slate-900">
+                          <span className="font-heading font-bold text-nd-text">
                             {device.name}
                           </span>
                           {device.isGateway && (
@@ -211,7 +211,7 @@ export const DeviceInventoryList: FC<DeviceInventoryListProps> = ({
                             </Badge>
                           )}
                         </div>
-                        <span className="font-mono text-[11px] text-slate-500 capitalize">
+                        <span className="font-mono text-[11px] text-nd-text-tertiary capitalize">
                           {device.category}
                         </span>
                       </div>
@@ -219,7 +219,7 @@ export const DeviceInventoryList: FC<DeviceInventoryListProps> = ({
                   </td>
 
                   {/* Primary IP */}
-                  <td className="py-3.5 px-4 font-mono text-xs text-slate-700">
+                  <td className="py-3.5 px-4 font-mono text-xs text-nd-text-secondary">
                     {device.network.primaryIp ? (
                       <bdi>{device.network.primaryIp}</bdi>
                     ) : (
@@ -228,7 +228,7 @@ export const DeviceInventoryList: FC<DeviceInventoryListProps> = ({
                   </td>
 
                   {/* Masked MAC */}
-                  <td className="py-3.5 px-4 font-mono text-xs text-slate-600">
+                  <td className="py-3.5 px-4 font-mono text-xs text-nd-text-secondary">
                     {device.network.maskedMac ? (
                       <bdi>{device.network.maskedMac}</bdi>
                     ) : (
@@ -240,7 +240,7 @@ export const DeviceInventoryList: FC<DeviceInventoryListProps> = ({
                   <td className="py-3.5 px-4">{renderEvidenceBadge(device.evidenceState)}</td>
 
                   {/* Interfaces Count */}
-                  <td className="py-3.5 px-4 font-mono text-xs text-slate-700">
+                  <td className="py-3.5 px-4 font-mono text-xs text-nd-text-secondary">
                     {device.interfaces.length > 0 ? (
                       <span>{device.interfaces.length} ports</span>
                     ) : (
@@ -249,8 +249,8 @@ export const DeviceInventoryList: FC<DeviceInventoryListProps> = ({
                   </td>
 
                   {/* Provenance */}
-                  <td className="py-3.5 px-4 text-xs text-slate-600">
-                    <span className="font-mono text-[11px] bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                  <td className="py-3.5 px-4 text-xs text-nd-text-secondary">
+                    <span className="font-mono text-[11px] bg-nd-surface-stone px-2 py-0.5 rounded border border-nd-border">
                       {device.provenance.source}
                     </span>
                   </td>
@@ -265,7 +265,7 @@ export const DeviceInventoryList: FC<DeviceInventoryListProps> = ({
                         type="button"
                         onClick={() => onSelectDevice(device.id)}
                         title={top.viewDetailsTitle}
-                        className="p-1.5 rounded hover:bg-slate-200 text-slate-600 hover:text-slate-900 transition-colors"
+                        className="p-1.5 rounded hover:bg-nd-surface-stone text-nd-text-secondary hover:text-nd-text transition-colors"
                       >
                         <Eye className="w-4 h-4" />
                       </button>
@@ -273,7 +273,7 @@ export const DeviceInventoryList: FC<DeviceInventoryListProps> = ({
                         type="button"
                         onClick={() => onEditDevice(device)}
                         title={top.editDevice}
-                        className="p-1.5 rounded hover:bg-slate-200 text-slate-600 hover:text-blue-600 transition-colors"
+                        className="p-1.5 rounded hover:bg-nd-surface-stone text-nd-text-secondary hover:text-blue-600 transition-colors"
                       >
                         <Edit2 className="w-4 h-4" />
                       </button>
@@ -295,13 +295,13 @@ export const DeviceInventoryList: FC<DeviceInventoryListProps> = ({
               ))
             ) : (
               <tr>
-                <td colSpan={7} className="py-12 text-center text-slate-500">
+                <td colSpan={7} className="py-12 text-center text-nd-text-tertiary">
                   <div className="max-w-sm mx-auto space-y-2">
                     <HardDrive className="w-8 h-8 text-slate-300 mx-auto" />
-                    <p className="font-heading font-bold text-slate-800">
+                    <p className="font-heading font-bold text-nd-text">
                       {devices.length === 0 ? top.noDevices : top.noMatches}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-nd-text-tertiary">
                       {devices.length === 0 ? top.noDevicesDesc : top.noMatchesDesc}
                     </p>
                   </div>

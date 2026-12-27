@@ -137,7 +137,7 @@ export const DeviceEditorModal: FC<DeviceEditorModalProps> = ({
         {/* Name and Category */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-nd-text-secondary mb-1">
               {top.deviceName} *
             </label>
             <input
@@ -146,18 +146,18 @@ export const DeviceEditorModal: FC<DeviceEditorModalProps> = ({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={top.deviceNamePlaceholder}
-              className="w-full text-sm px-3 py-2 bg-slate-50 border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 focus:bg-white"
+              className="w-full text-sm px-3 py-2 bg-nd-bg-secondary border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 focus:bg-nd-surface"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-nd-text-secondary mb-1">
               {top.deviceCategory}
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as NetworkDeviceCategory)}
-              className="w-full text-sm px-3 py-2 bg-slate-50 border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 cursor-pointer"
+              className="w-full text-sm px-3 py-2 bg-nd-bg-secondary border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 cursor-pointer"
             >
               <option value="router">{top.catRouter}</option>
               <option value="gateway">{top.catGateway}</option>
@@ -175,7 +175,7 @@ export const DeviceEditorModal: FC<DeviceEditorModalProps> = ({
         </div>
 
         {/* Gateway Checkbox */}
-        <div className="flex items-center gap-2 p-2.5 bg-slate-50 border border-nd-border rounded-lg">
+        <div className="flex items-center gap-2 p-2.5 bg-nd-bg-secondary border border-nd-border rounded-lg">
           <input
             type="checkbox"
             id="isGatewayCheck"
@@ -183,7 +183,7 @@ export const DeviceEditorModal: FC<DeviceEditorModalProps> = ({
             onChange={(e) => setIsGateway(e.target.checked)}
             className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer"
           />
-          <label htmlFor="isGatewayCheck" className="text-xs font-medium text-slate-800 cursor-pointer">
+          <label htmlFor="isGatewayCheck" className="text-xs font-medium text-nd-text cursor-pointer">
             {top.gatewayRoleLabel}
           </label>
         </div>
@@ -191,7 +191,7 @@ export const DeviceEditorModal: FC<DeviceEditorModalProps> = ({
         {/* IP and MAC */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-nd-text-secondary mb-1">
               {top.deviceIp}
             </label>
             <input
@@ -199,12 +199,12 @@ export const DeviceEditorModal: FC<DeviceEditorModalProps> = ({
               value={ipAddress}
               onChange={(e) => setIpAddress(e.target.value)}
               placeholder="e.g. 192.168.1.1"
-              className="w-full text-sm px-3 py-2 font-mono bg-slate-50 border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 focus:bg-white"
+              className="w-full text-sm px-3 py-2 font-mono bg-nd-bg-secondary border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 focus:bg-nd-surface"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-nd-text-secondary mb-1">
               {top.deviceMac}
             </label>
             <input
@@ -212,14 +212,14 @@ export const DeviceEditorModal: FC<DeviceEditorModalProps> = ({
               value={macAddress}
               onChange={(e) => setMacAddress(e.target.value)}
               placeholder="e.g. 00:14:22:XX:XX:XX"
-              className="w-full text-sm px-3 py-2 font-mono bg-slate-50 border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 focus:bg-white"
+              className="w-full text-sm px-3 py-2 font-mono bg-nd-bg-secondary border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 focus:bg-nd-surface"
             />
           </div>
         </div>
 
         {/* Hostname */}
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">
+          <label className="block text-xs font-semibold text-nd-text-secondary mb-1">
             {top.hostnameLabel}
           </label>
           <input
@@ -227,14 +227,14 @@ export const DeviceEditorModal: FC<DeviceEditorModalProps> = ({
             value={hostname}
             onChange={(e) => setHostname(e.target.value)}
             placeholder="e.g. openwrt-lan-gw"
-            className="w-full text-sm px-3 py-2 font-mono bg-slate-50 border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 focus:bg-white"
+            className="w-full text-sm px-3 py-2 font-mono bg-nd-bg-secondary border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 focus:bg-nd-surface"
           />
         </div>
 
         {/* Interfaces List */}
         <div className="space-y-2">
           <div className="flex justify-between items-center">
-            <label className="text-xs font-semibold text-slate-700">
+            <label className="text-xs font-semibold text-nd-text-secondary">
               {top.deviceInterfaces}
             </label>
             <button
@@ -251,7 +251,7 @@ export const DeviceEditorModal: FC<DeviceEditorModalProps> = ({
             {interfaces.map((iface, index) => (
               <div
                 key={iface.id}
-                className="flex items-center gap-2 p-2 bg-slate-50 border border-nd-border rounded-lg text-xs"
+                className="flex items-center gap-2 p-2 bg-nd-bg-secondary border border-nd-border rounded-lg text-xs"
               >
                 <input
                   type="text"
@@ -262,7 +262,7 @@ export const DeviceEditorModal: FC<DeviceEditorModalProps> = ({
                       prev.map((item, idx) => (idx === index ? { ...item, name: newName } : item)),
                     );
                   }}
-                  className="w-28 px-2 py-1 bg-white border border-slate-300 rounded font-mono"
+                  className="w-28 px-2 py-1 bg-nd-surface border border-nd-border-dark rounded font-mono"
                   placeholder={top.portNamePlaceholder}
                 />
                 <select
@@ -273,7 +273,7 @@ export const DeviceEditorModal: FC<DeviceEditorModalProps> = ({
                       prev.map((item, idx) => (idx === index ? { ...item, type: newType } : item)),
                     );
                   }}
-                  className="px-2 py-1 bg-white border border-slate-300 rounded text-xs"
+                  className="px-2 py-1 bg-nd-surface border border-nd-border-dark rounded text-xs"
                 >
                   <option value="ethernet">{top.mediumEthernet}</option>
                   <option value="wifi-2.4g">Wi-Fi 2.4 GHz</option>
@@ -290,7 +290,7 @@ export const DeviceEditorModal: FC<DeviceEditorModalProps> = ({
                       prev.map((item, idx) => (idx === index ? { ...item, speedMbps: speed } : item)),
                     );
                   }}
-                  className="w-20 px-2 py-1 bg-white border border-slate-300 rounded font-mono text-center"
+                  className="w-20 px-2 py-1 bg-nd-surface border border-nd-border-dark rounded font-mono text-center"
                   placeholder="Mbps"
                 />
                 <button
@@ -307,7 +307,7 @@ export const DeviceEditorModal: FC<DeviceEditorModalProps> = ({
 
         {/* Notes */}
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">
+          <label className="block text-xs font-semibold text-nd-text-secondary mb-1">
             {top.notes}
           </label>
           <textarea
@@ -315,7 +315,7 @@ export const DeviceEditorModal: FC<DeviceEditorModalProps> = ({
             onChange={(e) => setNotes(e.target.value)}
             rows={2}
             placeholder={top.notesFormPlaceholder}
-            className="w-full text-xs p-2.5 bg-slate-50 border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 focus:bg-white"
+            className="w-full text-xs p-2.5 bg-nd-bg-secondary border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 focus:bg-nd-surface"
           />
         </div>
 

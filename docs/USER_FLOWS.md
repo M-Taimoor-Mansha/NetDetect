@@ -42,3 +42,11 @@ flowchart TD
 ## 4. Language Switching & RTL Flow
 
 - Selecting `العربية` (`ar`) or `اردو` (`ur`) updates `<html lang="..." dir="rtl">`, mirrors logical layout (`ms-*`/`me-*`), preserves `<bdi>` LTR isolation for technical values, and persists preference in `localStorage` (`netdetect_locale`). Browser back/forward navigation preserves SPA state.
+
+## 5. HomeLab Map Studio Flow
+
+- Users switch to **HomeLab Map Studio** inside the Topology & Inventory tab (or open `?view=homelab` / `#homelab-studio`), start from a blank canvas or sample template, add/edit/duplicate/group nodes and physical/logical connections, inspect/edit details, and optionally export or import `schemaVersion: 1` JSON maps with preview confirmation.
+
+## 6. Theme Switching Flow
+
+- Users can switch between `Light`, `Dark`, and `System` from the `ThemeSwitcher` menu in the navigation bar without reloading or losing active form, HomeLab map, or donation state; `System` reacts automatically to OS `prefers-color-scheme` changes.

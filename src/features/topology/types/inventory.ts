@@ -9,18 +9,102 @@
 import type { DataProvenance } from './provenance.ts';
 
 export type NetworkDeviceCategory =
+  // Network Infrastructure
   | 'router'
   | 'switch'
   | 'access-point'
   | 'gateway'
   | 'modem'
+  | 'firewall'
+  | 'vlan'
+  | 'subnet'
+  // Computing Infrastructure
   | 'server'
   | 'computer'
-  | 'mobile'
-  | 'iot-smart-home'
-  | 'printer'
+  | 'mini-pc'
+  | 'laptop'
+  | 'raspberry-pi'
+  | 'vm'
+  | 'hypervisor'
+  | 'k8s-node'
+  // Containers & Applications
+  | 'docker-host'
+  | 'docker-container'
+  | 'container-stack'
+  | 'app'
+  | 'web-server'
+  | 'reverse-proxy'
+  | 'database'
+  | 'monitoring'
+  | 'dns-service'
+  | 'auth-service'
+  // Storage
   | 'nas'
+  | 'san'
+  | 'storage-pool'
+  | 'backup-system'
+  | 'network-share'
+  // End Devices & Smart Home
+  | 'workstation'
+  | 'mobile'
+  | 'tablet'
+  | 'printer'
+  | 'smart-tv'
+  | 'iot-smart-home'
+  | 'smart-home-hub'
+  // Custom / Other
+  | 'custom'
   | 'other';
+
+export const VALID_DEVICE_CATEGORIES: readonly NetworkDeviceCategory[] = [
+  'router',
+  'switch',
+  'access-point',
+  'gateway',
+  'modem',
+  'firewall',
+  'vlan',
+  'subnet',
+  'server',
+  'computer',
+  'mini-pc',
+  'laptop',
+  'raspberry-pi',
+  'vm',
+  'hypervisor',
+  'k8s-node',
+  'docker-host',
+  'docker-container',
+  'container-stack',
+  'app',
+  'web-server',
+  'reverse-proxy',
+  'database',
+  'monitoring',
+  'dns-service',
+  'auth-service',
+  'nas',
+  'san',
+  'storage-pool',
+  'backup-system',
+  'network-share',
+  'workstation',
+  'mobile',
+  'tablet',
+  'printer',
+  'smart-tv',
+  'iot-smart-home',
+  'smart-home-hub',
+  'custom',
+  'other',
+] as const;
+
+export type ManualDeviceStatus =
+  | 'operational'
+  | 'maintenance'
+  | 'offline'
+  | 'planned'
+  | 'unknown';
 
 export type InterfaceMediumType =
   | 'ethernet'
@@ -81,6 +165,11 @@ export interface InventoryDevice {
     y: number;
   };
   customNotes?: string;
+  description?: string;
+  managementUrl?: string | null;
+  networkAssignment?: string | null;
+  groupId?: string | null;
+  manualStatus?: ManualDeviceStatus;
   createdAt: string; // ISO 8601
   updatedAt: string; // ISO 8601
 }
@@ -89,13 +178,20 @@ export type LinkRelationshipType =
   | 'physical-cable'
   | 'wireless-association'
   | 'logical-subnet'
-  | 'inferred-gateway';
+  | 'inferred-gateway'
+  | 'vlan-membership'
+  | 'virtualization'
+  | 'container-hosting'
+  | 'application-dependency'
+  | 'storage-connection'
+  | 'custom-relationship';
 
 export type LinkMedium =
   | 'ethernet'
   | 'wifi'
   | 'fiber'
   | 'virtual'
+  | 'logical'
   | 'unknown';
 
 export interface TopologyLink {
@@ -106,6 +202,8 @@ export interface TopologyLink {
   targetInterfaceId?: string | null;
   relationshipType: LinkRelationshipType;
   medium: LinkMedium;
+  label?: string;
+  vlanId?: string | null;
   linkSpeedMbps?: number | null;
   isRedundantCycle?: boolean; // Set true when link participates in a graph cycle/loop
   provenance: {

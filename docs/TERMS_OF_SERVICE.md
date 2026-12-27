@@ -36,3 +36,9 @@ NETDETECT IS PROVIDED **"AS IS"** AND **"AS AVAILABLE"** WITHOUT WARRANTIES OF A
 ## 6. Suspension, Changes & Governing Law
 
 We reserve the right to rate-limit, suspend, or modify the service at any time without notice. These Terms are governed by the laws of `[PLACEHOLDER: Governing Jurisdiction]`, without regard to conflict-of-law principles.
+
+## Voluntary Donations
+
+- **No Purchase or Account Required:** NetDetect's diagnostic, equipment, and topology tools are free to use without registration or payment. Voluntary contributions do not confer service-level guarantees, priority support, or commercial warranties, and never influence hardware ratings or diagnostic results.
+- **External USD Donations:** USD contributions via Buy Me a Coffee (`https://buymeacoffee.com/itstaimoor`) are processed externally by Buy Me a Coffee and Stripe, subject to their terms and refund policies.
+- **Cryptocurrency Transfers:** Cryptocurrency transactions are generally irreversible. Before sending, you are solely responsible for verifying the selected cryptocurrency, receiving address, and blockchain network. Sending funds over an unsupported network or to an incorrect address may result in permanent loss for which NetDetect cannot recover funds.

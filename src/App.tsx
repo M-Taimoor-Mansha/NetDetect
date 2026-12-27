@@ -1,6 +1,8 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { Toaster } from 'sonner';
 import { I18nProvider } from './i18n/I18nContext.tsx';
+import { ThemeProvider } from './theme/ThemeContext.tsx';
+import { useTheme } from './theme/context.ts';
 import { ErrorBoundary } from './components/ui/ErrorBoundary.tsx';
 import { Navbar } from './components/layout/Navbar.tsx';
 import { HeroSection } from './features/diagnostics/HeroSection.tsx';
@@ -29,7 +31,14 @@ const DiagnosticsDashboardModal = lazy(() =>
   })),
 );
 
+const SupportSection = lazy(() =>
+  import('./features/donations/components/SupportSection.tsx').then((m) => ({
+    default: m.SupportSection,
+  })),
+);
+
 export function NetDetectApp() {
+  const { resolvedTheme } = useTheme();
   const [isTestModalOpen, setIsTestModalOpen] = useState(false);
   const [activeReport, setActiveReport] = useState<FullDiagnosticReport | null>(null);
 
@@ -49,13 +58,14 @@ export function NetDetectApp() {
     <div className="min-h-screen bg-nd-bg text-nd-text flex flex-col font-sans selection:bg-nd-teal/20">
       {/* Ask Sonner: Single Toaster mounted at root */}
       <Toaster
+        theme={resolvedTheme}
         position="top-right"
         richColors
         toastOptions={{
           style: {
-            background: 'var(--nd-surface, #FCFAF5)',
-            color: 'var(--nd-text-primary, #202B32)',
-            border: '1px solid var(--nd-border-primary, #DDD3C1)',
+            background: 'var(--nd-surface-elevated)',
+            color: 'var(--nd-text-primary)',
+            border: '1px solid var(--nd-border-primary)',
             fontFamily: "var(--nd-font-sans, 'Inter', sans-serif)",
             fontSize: '13px',
           },
@@ -106,6 +116,13 @@ export function NetDetectApp() {
 
         {/* Technical FAQ (AEO & GEO optimized) */}
         <TechnicalFaqSection />
+
+        {/* Voluntary Support & Donations */}
+        <ErrorBoundary fallbackTitle="Support Section Unavailable">
+          <Suspense fallback={null}>
+            <SupportSection />
+          </Suspense>
+        </ErrorBoundary>
       </main>
 
       {/* Global Footer */}
@@ -131,9 +148,11 @@ export function NetDetectApp() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <I18nProvider>
-        <NetDetectApp />
-      </I18nProvider>
+      <ThemeProvider>
+        <I18nProvider>
+          <NetDetectApp />
+        </I18nProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 }

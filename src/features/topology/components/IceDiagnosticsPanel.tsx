@@ -119,20 +119,20 @@ export const IceDiagnosticsPanel: FC = () => {
   }, [executeIceProbe]);
 
   return (
-    <div className="bg-white rounded-xl border border-nd-border p-5 space-y-4 shadow-xs">
+    <div className="bg-nd-surface rounded-xl border border-nd-border p-5 space-y-4 shadow-xs">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-nd-border">
         <div>
           <div className="flex items-center gap-2">
             <Radio className="w-4 h-4 text-blue-600" />
-            <h3 className="font-heading font-extrabold text-base text-slate-900">
+            <h3 className="font-heading font-extrabold text-base text-nd-text">
               {top.icePanelTitle}
             </h3>
             <Badge variant="teal" size="sm">
               {top.icePassiveProbeBadge}
             </Badge>
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">{top.icePanelSubtitle}</p>
+          <p className="text-xs text-nd-text-tertiary mt-0.5">{top.icePanelSubtitle}</p>
         </div>
 
         <Button
@@ -148,10 +148,10 @@ export const IceDiagnosticsPanel: FC = () => {
       </div>
 
       {/* Explicit Privacy & Anti-Scanning Caveat Banner */}
-      <div className="flex items-start gap-3 p-3 rounded-lg bg-slate-50 border border-nd-border text-xs text-slate-600">
+      <div className="flex items-start gap-3 p-3 rounded-lg bg-nd-bg-secondary border border-nd-border text-xs text-nd-text-secondary">
         <ShieldCheck className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
         <div className="space-y-1">
-          <p className="font-semibold text-slate-800">
+          <p className="font-semibold text-nd-text">
             {top.iceSandboxNoticeTitle}
           </p>
           <p className="leading-relaxed">{top.iceCaveat}</p>
@@ -162,42 +162,42 @@ export const IceDiagnosticsPanel: FC = () => {
       {diagnostics && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           {/* Card 1: Local Candidate */}
-          <div className="p-3 bg-slate-50 rounded-lg border border-nd-border space-y-1">
-            <span className="text-[11px] font-mono uppercase text-slate-500">
+          <div className="p-3 bg-nd-bg-secondary rounded-lg border border-nd-border space-y-1">
+            <span className="text-[11px] font-mono uppercase text-nd-text-tertiary">
               {top.iceLocalCandidate}
             </span>
             <div className="flex items-center gap-1.5">
-              <span className="font-mono font-bold text-slate-900 capitalize">
+              <span className="font-mono font-bold text-nd-text capitalize">
                 {diagnostics.localCandidateType}
               </span>
-              <span className="text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.2 rounded font-mono">
+              <span className="text-[10px] bg-nd-surface-stone text-nd-text-secondary px-1.5 py-0.2 rounded font-mono">
                 {diagnostics.protocol}
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 truncate">
+            <p className="text-[11px] text-nd-text-tertiary truncate">
               {diagnostics.ipMasked}
             </p>
           </div>
 
           {/* Card 2: STUN Server-Reflexive Discovery */}
-          <div className="p-3 bg-slate-50 rounded-lg border border-nd-border space-y-1">
-            <span className="text-[11px] font-mono uppercase text-slate-500">
+          <div className="p-3 bg-nd-bg-secondary rounded-lg border border-nd-border space-y-1">
+            <span className="text-[11px] font-mono uppercase text-nd-text-tertiary">
               {top.iceStunReflexCandidate}
             </span>
             <div className="flex items-center gap-1.5">
-              <span className="font-mono font-bold text-slate-900 capitalize">
+              <span className="font-mono font-bold text-nd-text capitalize">
                 {diagnostics.remoteCandidateType}
               </span>
               <span className="text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.2 rounded font-mono">
                 {top.iceStunReflexive}
               </span>
             </div>
-            <p className="text-[11px] text-slate-500">{top.iceStunReflexDesc}</p>
+            <p className="text-[11px] text-nd-text-tertiary">{top.iceStunReflexDesc}</p>
           </div>
 
           {/* Card 3: Transport Protocol */}
-          <div className="p-3 bg-slate-50 rounded-lg border border-nd-border space-y-1">
-            <span className="text-[11px] font-mono uppercase text-slate-500">
+          <div className="p-3 bg-nd-bg-secondary rounded-lg border border-nd-border space-y-1">
+            <span className="text-[11px] font-mono uppercase text-nd-text-tertiary">
               {top.iceTransportType}
             </span>
             <div className="flex items-center gap-1.5">
@@ -205,21 +205,21 @@ export const IceDiagnosticsPanel: FC = () => {
                 {top.iceDirectUdp}
               </span>
             </div>
-            <p className="text-[11px] text-slate-500">{top.iceDirectPeerDesc}</p>
+            <p className="text-[11px] text-nd-text-tertiary">{top.iceDirectPeerDesc}</p>
           </div>
 
           {/* Card 4: mDNS Masking */}
-          <div className="p-3 bg-slate-50 rounded-lg border border-nd-border space-y-1">
-            <span className="text-[11px] font-mono uppercase text-slate-500">
+          <div className="p-3 bg-nd-bg-secondary rounded-lg border border-nd-border space-y-1">
+            <span className="text-[11px] font-mono uppercase text-nd-text-tertiary">
               {top.iceRfc8828Privacy}
             </span>
             <div className="flex items-center gap-1.5">
-              <span className="font-mono font-bold text-slate-900">{top.iceActive}</span>
+              <span className="font-mono font-bold text-nd-text">{top.iceActive}</span>
               <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded font-mono">
                 {top.iceProtected}
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 leading-tight">
+            <p className="text-[11px] text-nd-text-tertiary leading-tight">
               {top.iceMdnsDesc}
             </p>
           </div>

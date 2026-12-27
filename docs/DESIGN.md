@@ -74,3 +74,5 @@ NetDetect uses an editorial, architectural aesthetic (**Warm Atelier & Precision
 - No glassmorphism overlays, neon gradients, or glowing shadows.
 - No decorative-only controls or synthetic/fabricated telemetry gauges.
 - No emojis used as structural UI icons (`lucide-react` vector icons are used throughout).
+- **HomeLab Map Studio Canvas:** Uses the approved dark technical inset `#18191E` exclusively for the interactive SVG diagram canvas to preserve node/edge legibility, while toolbars, modals, and inspector panels retain Warm Alabaster (`#F8F7F4`), Crisp White (`#FFFFFF`), Oxford Forest (`#1B4332`), and Precision Brass (`#C28B38`).
+- **Dark Mode (Midnight Atelier & Precision Brass):** Activated via `:root[data-theme="dark"]` (`#111713` canvas, `#1C2620` cards, `#F1F3EF` text, `#6FAF8B` forest accent, `#D4A85E` brass accent, `#14171D` technical inset) with an anti-flash inline script in `index.html` and `ThemeSwitcher` (`light` / `dark` / `system`) in the navbar. See [Theming Guide](THEMING.md).

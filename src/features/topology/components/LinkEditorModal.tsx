@@ -84,7 +84,7 @@ export const LinkEditorModal: FC<LinkEditorModalProps> = ({
 
         {/* Source Device */}
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">
+          <label className="block text-xs font-semibold text-nd-text-secondary mb-1">
             {top.sourceDevice} *
           </label>
           <select
@@ -94,7 +94,7 @@ export const LinkEditorModal: FC<LinkEditorModalProps> = ({
               setSourceId(e.target.value);
               setValidationError(null);
             }}
-            className="w-full text-sm px-3 py-2 bg-slate-50 border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 cursor-pointer"
+            className="w-full text-sm px-3 py-2 bg-nd-bg-secondary border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 cursor-pointer"
           >
             <option value="">{top.linkSelectSourcePlaceholder}</option>
             {allDevices.map((d) => (
@@ -107,7 +107,7 @@ export const LinkEditorModal: FC<LinkEditorModalProps> = ({
 
         {/* Target Device */}
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">
+          <label className="block text-xs font-semibold text-nd-text-secondary mb-1">
             {top.targetDevice} *
           </label>
           <select
@@ -117,7 +117,7 @@ export const LinkEditorModal: FC<LinkEditorModalProps> = ({
               setTargetId(e.target.value);
               setValidationError(null);
             }}
-            className="w-full text-sm px-3 py-2 bg-slate-50 border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 cursor-pointer"
+            className="w-full text-sm px-3 py-2 bg-nd-bg-secondary border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 cursor-pointer"
           >
             <option value="">{top.linkSelectTargetPlaceholder}</option>
             {allDevices.map((d) => (
@@ -131,7 +131,7 @@ export const LinkEditorModal: FC<LinkEditorModalProps> = ({
         {/* Medium & Relationship */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-nd-text-secondary mb-1">
               {top.linkMedium}
             </label>
             <select
@@ -145,7 +145,7 @@ export const LinkEditorModal: FC<LinkEditorModalProps> = ({
                   setRelationshipType('physical-cable');
                 }
               }}
-              className="w-full text-sm px-3 py-2 bg-slate-50 border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 cursor-pointer"
+              className="w-full text-sm px-3 py-2 bg-nd-bg-secondary border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 cursor-pointer"
             >
               <option value="ethernet">{top.mediumEthernet}</option>
               <option value="wifi">{top.mediumWifi}</option>
@@ -156,13 +156,13 @@ export const LinkEditorModal: FC<LinkEditorModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-nd-text-secondary mb-1">
               {top.linkType}
             </label>
             <select
               value={relationshipType}
               onChange={(e) => setRelationshipType(e.target.value as LinkRelationshipType)}
-              className="w-full text-sm px-3 py-2 bg-slate-50 border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 cursor-pointer"
+              className="w-full text-sm px-3 py-2 bg-nd-bg-secondary border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 cursor-pointer"
             >
               <option value="physical-cable">{top.linkPhysical}</option>
               <option value="wireless-association">{top.linkWireless}</option>
@@ -174,7 +174,7 @@ export const LinkEditorModal: FC<LinkEditorModalProps> = ({
 
         {/* Speed */}
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">
+          <label className="block text-xs font-semibold text-nd-text-secondary mb-1">
             {top.linkSpeed} (Mbps)
           </label>
           <div className="flex items-center gap-2">
@@ -186,7 +186,7 @@ export const LinkEditorModal: FC<LinkEditorModalProps> = ({
                 className={`px-2.5 py-1 text-xs rounded-md font-mono border transition-colors ${
                   speedMbps === preset
                     ? 'bg-blue-50 border-blue-600 text-blue-700 font-bold'
-                    : 'bg-slate-50 border-nd-border text-slate-600 hover:bg-slate-100'
+                    : 'bg-nd-bg-secondary border-nd-border text-nd-text-secondary hover:bg-nd-surface-stone'
                 }`}
               >
                 {preset >= 1000 ? `${preset / 1000}G` : `${preset}M`}
@@ -196,14 +196,14 @@ export const LinkEditorModal: FC<LinkEditorModalProps> = ({
               type="number"
               value={speedMbps}
               onChange={(e) => setSpeedMbps(parseInt(e.target.value, 10) || 1000)}
-              className="w-24 text-sm px-2 py-1 font-mono text-center bg-slate-50 border border-nd-border rounded-lg"
+              className="w-24 text-sm px-2 py-1 font-mono text-center bg-nd-bg-secondary border border-nd-border rounded-lg"
             />
           </div>
         </div>
 
         {/* Notes */}
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">
+          <label className="block text-xs font-semibold text-nd-text-secondary mb-1">
             {top.notes}
           </label>
           <input
@@ -211,7 +211,7 @@ export const LinkEditorModal: FC<LinkEditorModalProps> = ({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="e.g. Patch cable to port 4, Port channel 1"
-            className="w-full text-xs px-3 py-2 bg-slate-50 border border-nd-border rounded-lg focus:outline-none focus:border-blue-600"
+            className="w-full text-xs px-3 py-2 bg-nd-bg-secondary border border-nd-border rounded-lg focus:outline-none focus:border-blue-600"
           />
         </div>
 

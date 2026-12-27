@@ -3,6 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('netdetect_theme_preference');
+          var pref = 'system';
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.schemaVersion === 1 && (parsed.preference === 'light' || parsed.preference === 'dark' || parsed.preference === 'system')) {
+              pref = parsed.preference;
+            }
+          }
+          var resolved = pref === 'system'
+            ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+            : pref;
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.style.colorScheme = resolved;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+          document.documentElement.style.colorScheme = 'light';
+        }
+      })();
+    </script>
     <title>NetDetect — Free Privacy-First Internet Diagnostics & Network Intelligence</title>
     <meta name="description" content="NetDetect is a free, privacy-first, multilingual internet diagnostics and network intelligence platform. Understand your internet, inspect your equipment, and optimize your network." />
     

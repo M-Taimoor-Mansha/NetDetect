@@ -4,15 +4,16 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 3000",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "test": "node --test src/features/diagnostics/engine/__tests__/*.test.ts src/features/diagnostics/engine/webrtc/__tests__/*.test.ts src/features/diagnostics/__tests__/*.test.ts src/features/diagnostics/readiness/__tests__/*.test.ts src/features/diagnostics/history/__tests__/*.test.ts src/features/troubleshooting/__tests__/*.test.ts src/features/equipment/__tests__/*.test.ts src/features/equipment/advisor/__tests__/*.test.ts src/features/topology/__tests__/*.test.ts",
+    "test": "node --test src/features/diagnostics/engine/__tests__/*.test.ts src/features/diagnostics/engine/webrtc/__tests__/*.test.ts src/features/diagnostics/__tests__/*.test.ts src/features/diagnostics/readiness/__tests__/*.test.ts src/features/diagnostics/history/__tests__/*.test.ts src/features/troubleshooting/__tests__/*.test.ts src/features/equipment/__tests__/*.test.ts src/features/equipment/advisor/__tests__/*.test.ts src/features/topology/__tests__/*.test.ts src/features/donations/__tests__/*.test.ts src/features/homelab/__tests__/*.test.ts src/theme/__tests__/*.test.ts",
     "test:e2e": "playwright test",
     "preview": "vite preview"
   },
   "dependencies": {
     "lucide-react": "^1.70.0",
+    "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sonner": "^2.0.8"
@@ -22,6 +23,7 @@
     "@playwright/test": "^1.65.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^24.19.2",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",

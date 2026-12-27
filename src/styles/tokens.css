@@ -85,3 +85,60 @@
   --nd-width-narrow: 840px;
   --nd-width-wide: 1400px;
 }
+
+/* ==========================================================================
+   NetDetect Dark Mode Tokens — Midnight Atelier & Precision Brass
+   ========================================================================== */
+:root[data-theme="dark"] {
+  --nd-bg-primary: #111713;       /* Main canvas: Deep Midnight Forest */
+  --nd-bg-secondary: #171F1A;     /* Secondary section: Dark Slate Pine */
+  --nd-surface: #1C2620;          /* Main card surface */
+  --nd-surface-hover: #29372F;    /* Refined dark pine hover */
+  --nd-surface-elevated: #222E27; /* Elevated cards, dialogs & popovers */
+  --nd-surface-stone: #19221D;    /* Recessed inset surface */
+  --nd-surface-dark: #14171D;     /* Technical diagram canvas */
+
+  --nd-text-primary: #F1F3EF;     /* High-contrast warm off-white */
+  --nd-text-secondary: #B3BDB5;   /* Muted sage-slate */
+  --nd-text-tertiary: #87948B;    /* Mineral sage */
+  --nd-text-inverse: #0D1611;     /* Dark ink for bright brand/brass buttons */
+  --nd-text-light-dark: #F4F1EA;
+  --nd-text-muted-dark: #A0A4AE;
+
+  --nd-forest: #6FAF8B;           /* Luminous Sage-Forest for dark surfaces */
+  --nd-forest-hover: #8CC6A3;
+  --nd-forest-subtle: rgba(111, 175, 139, 0.14);
+  --nd-forest-border: rgba(111, 175, 139, 0.32);
+
+  --nd-teal: #D4A85E;             /* Precision Brass (dark-calibrated) */
+  --nd-teal-hover: #E0BA78;
+  --nd-teal-subtle: rgba(212, 168, 94, 0.15);
+  --nd-brass: #D4A85E;
+  --nd-brass-hover: #E0BA78;
+  --nd-brass-subtle: rgba(212, 168, 94, 0.15);
+
+  --nd-amber: #E6A84E;
+  --nd-amber-hover: #F0BB6B;
+  --nd-amber-subtle: rgba(230, 168, 78, 0.15);
+
+  --nd-status-online: #69B58B;
+  --nd-status-online-bg: rgba(105, 181, 139, 0.15);
+  --nd-status-warn: #E6A84E;
+  --nd-status-warn-bg: rgba(230, 168, 78, 0.15);
+  --nd-status-offline: #E17878;
+  --nd-status-offline-bg: rgba(225, 120, 120, 0.16);
+
+  --nd-border-primary: #344139;
+  --nd-border-subtle: #28342C;
+  --nd-border-accent: #6FAF8B;
+  --nd-border-dark: #435449;
+
+  --nd-footer-bg: #0B100D;
+  --nd-footer-border: #1C2821;
+  --nd-footer-text: #F1F3EF;
+  --nd-footer-muted: #98A99D;
+
+  --nd-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.35), 0 1px 2px -1px rgba(0, 0, 0, 0.25);
+  --nd-shadow-md: 0 6px 16px -2px rgba(0, 0, 0, 0.45), 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+  --nd-shadow-lg: 0 14px 36px -4px rgba(0, 0, 0, 0.55), 0 4px 12px -2px rgba(0, 0, 0, 0.35);
+}

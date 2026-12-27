@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback, startTransition, type FC } from 'react';
+import { useState, useEffect, useMemo, useCallback, startTransition, lazy, Suspense, type FC } from 'react';
 import {
   LayoutGrid,
   Table,
@@ -7,6 +7,7 @@ import {
   UploadCloud,
   HardDrive,
   Radio,
+  Map as MapIcon,
 } from 'lucide-react';
 import { Button } from '../../../components/ui/Button.tsx';
 import { TopologyGraphCanvas } from './TopologyGraphCanvas.tsx';
@@ -37,6 +38,12 @@ import type {
 import type { GraphNode, GraphEdge } from '../types/graph.ts';
 import type { StagingCandidate } from '../types/importStaging.ts';
 import { useI18n } from '../../../hooks/useI18n.ts';
+
+const HomeLabMapStudio = lazy(() =>
+  import('../../homelab/components/HomeLabMapStudio.tsx').then((m) => ({
+    default: m.HomeLabMapStudio,
+  }))
+);
 
 // Sample network devices for initial first-time load
 function getInitialSampleDevices(): InventoryDevice[] {
@@ -212,8 +219,16 @@ export const TopologySection: FC = () => {
   const { t } = useI18n();
   const top = t.topology;
 
-  // View state: 'canvas' or 'table'
-  const [viewMode, setViewMode] = useState<'canvas' | 'table'>('canvas');
+  // View state: 'canvas' | 'homelab' | 'table'
+  const [viewMode, setViewMode] = useState<'canvas' | 'homelab' | 'table'>(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('view') === 'homelab' || window.location.hash === '#homelab-studio') {
+        return 'homelab';
+      }
+    }
+    return 'canvas';
+  });
 
   // Persistence State
   const [persistenceActive, setPersistenceActive] = useState<boolean>(() => isPersistenceEnabled());
@@ -442,17 +457,17 @@ export const TopologySection: FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Action Toolbar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-4 rounded-xl border border-nd-border shadow-xs">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-nd-surface p-4 rounded-xl border border-nd-border shadow-xs">
         {/* Left: View Switcher (Canvas vs Table) and Counts */}
         <div className="flex items-center gap-3">
-          <div className="flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200">
+          <div className="flex items-center bg-nd-surface-stone p-1 rounded-lg border border-nd-border">
             <button
               type="button"
               onClick={() => setViewMode('canvas')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
                 viewMode === 'canvas'
-                  ? 'bg-white text-blue-700 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-nd-surface text-blue-700 shadow-xs'
+                  : 'text-nd-text-secondary hover:text-nd-text'
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
@@ -464,20 +479,33 @@ export const TopologySection: FC = () => {
               onClick={() => setViewMode('table')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
                 viewMode === 'table'
-                  ? 'bg-white text-blue-700 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-nd-surface text-blue-700 shadow-xs'
+                  : 'text-nd-text-secondary hover:text-nd-text'
               }`}
             >
               <Table className="w-3.5 h-3.5" />
               <span>{top.viewTable}</span>
             </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('homelab')}
+              data-testid="topology-mode-homelab"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
+                viewMode === 'homelab'
+                  ? 'bg-nd-surface text-nd-forest shadow-xs'
+                  : 'text-nd-text-secondary hover:text-nd-text'
+              }`}
+            >
+              <MapIcon className="w-3.5 h-3.5" />
+              <span>{t.homelab.modeHomeLab}</span>
+            </button>
           </div>
 
-          <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-slate-500">
-            <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200">
+          <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-nd-text-tertiary">
+            <span className="px-2 py-0.5 rounded bg-nd-surface-stone border border-nd-border">
               {devices.length} {top.countDevices.replace('{count}', '')}
             </span>
-            <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200">
+            <span className="px-2 py-0.5 rounded bg-nd-surface-stone border border-nd-border">
               {links.length} {top.countLinks.replace('{count}', '')}
             </span>
           </div>
@@ -544,7 +572,7 @@ export const TopologySection: FC = () => {
             className={`px-3 py-1.5 rounded-lg border text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
               persistenceActive
                 ? 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100'
-                : 'bg-slate-50 text-slate-600 border-slate-300 hover:bg-slate-100'
+                : 'bg-nd-bg-secondary text-nd-text-secondary border-nd-border-dark hover:bg-nd-surface-stone'
             }`}
           >
             <HardDrive className="w-3.5 h-3.5" />
@@ -556,8 +584,22 @@ export const TopologySection: FC = () => {
       {/* Optional Collapsible WebRTC ICE Diagnostics Panel */}
       {showIcePanel && <IceDiagnosticsPanel />}
 
-      {/* Main View Area: Canvas vs Table */}
-      {viewMode === 'canvas' ? (
+      {/* Main View Area: Canvas vs HomeLab Studio vs Table */}
+      {viewMode === 'homelab' ? (
+        <Suspense fallback={<div className="py-16 text-center text-xs text-nd-text-tertiary">Loading HomeLab Map Studio...</div>}>
+          <HomeLabMapStudio
+            devices={devices}
+            links={links}
+            cycleResult={cycleResult}
+            persistenceEnabled={persistenceActive}
+            onUpdateAll={(nextDevices, nextLinks) => {
+              setDevices(nextDevices);
+              setLinks(nextLinks);
+              persistChanges(nextDevices, nextLinks);
+            }}
+          />
+        </Suspense>
+      ) : viewMode === 'canvas' ? (
         <TopologyGraphCanvas
           nodes={graphNodes}
           edges={graphEdges}

@@ -34,3 +34,4 @@ See [Vulnerability Disclosure Policy](docs/VULNERABILITY_DISCLOSURE.md) for full
 - **Proxy & Rate Limiting:** `TRUST_PROXY` defaults to `false` so spoofed `X-Forwarded-For` headers are ignored unless explicitly behind a trusted reverse proxy. Rate-limit buckets and session tracking maps are bounded at `10,000` entries.
 - **Upload & Resource Limits:** `UploadHandler` enforces `SetReadDeadline(deadline)`, `MAX_REQUEST_BODY_BYTES`, and cumulative session upload quotas, discarding bytes into a null sink without disk/memory retention.
 - **CORS:** Strict origin matching against `ALLOWED_ORIGINS`, exposing `Retry-After` for 429/503 responses.
+- **HomeLab Map Studio Client Controls:** Management URLs are restricted to `http:`/`https:` via `sanitizeManagementUrl()`; JSON imports enforce the 256 KB file cap, 500-device cap, strict schema validation, and credential-field rejection; no LAN scanning or automatic URL fetching is performed.

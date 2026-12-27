@@ -23,6 +23,8 @@ export interface CreateLinkParams {
   targetInterfaceId?: string | null;
   relationshipType?: LinkRelationshipType;
   medium?: LinkMedium;
+  label?: string;
+  vlanId?: string | null;
   linkSpeedMbps?: number | null;
   provenance: {
     source: 'manual' | 'imported-config' | 'inferred';
@@ -48,6 +50,12 @@ export function createTopologyLink(params: CreateLinkParams): TopologyLink {
     targetInterfaceId: params.targetInterfaceId ?? null,
     relationshipType: params.relationshipType ?? 'physical-cable',
     medium: params.medium ?? 'ethernet',
+    ...(params.label !== undefined && params.label.trim().length > 0
+      ? { label: params.label.trim().slice(0, 80) }
+      : {}),
+    ...(params.vlanId !== undefined
+      ? { vlanId: params.vlanId ? params.vlanId.trim().slice(0, 40) : null }
+      : {}),
     linkSpeedMbps: params.linkSpeedMbps ?? null,
     isRedundantCycle: false,
     provenance: {
@@ -69,9 +77,10 @@ export function validateLink(
     return { valid: false, error: 'Self-connection rejected: source and target must be distinct devices.' };
   }
 
-  // Check for duplicate identical connection between same devices and interfaces
+  // Check for duplicate identical connection between same devices, interfaces, and relationshipType
   const isDuplicate = existingLinks.some((existing) => {
     if (existing.id === link.id) return false;
+    if (existing.relationshipType !== link.relationshipType) return false;
 
     const sameEndpointsForward =
       existing.sourceDeviceId === link.sourceDeviceId &&

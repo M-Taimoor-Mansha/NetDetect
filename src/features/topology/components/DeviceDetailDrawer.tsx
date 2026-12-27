@@ -89,12 +89,12 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
   };
 
   return (
-    <div className="fixed inset-y-0 end-0 z-50 w-full max-w-md bg-white border-s border-nd-border shadow-2xl flex flex-col animate-in slide-in-from-right duration-200">
+    <div className="fixed inset-y-0 end-0 z-50 w-full max-w-md bg-nd-surface border-s border-nd-border shadow-2xl flex flex-col animate-in slide-in-from-right duration-200">
       {/* Drawer Header */}
-      <div className="p-4 sm:p-5 border-b border-nd-border bg-slate-50/80 flex items-start justify-between gap-4">
+      <div className="p-4 sm:p-5 border-b border-nd-border bg-nd-bg-secondary flex items-start justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <h3 className="font-heading font-extrabold text-lg text-slate-900">
+            <h3 className="font-heading font-extrabold text-lg text-nd-text">
               {device.name}
             </h3>
             {device.isGateway && (
@@ -104,7 +104,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
             )}
           </div>
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-mono text-xs px-2 py-0.5 rounded bg-slate-200 text-slate-700 capitalize">
+            <span className="font-mono text-xs px-2 py-0.5 rounded bg-nd-surface-stone text-nd-text-secondary capitalize">
               {device.category}
             </span>
             {renderEvidenceBadge(device.evidenceState)}
@@ -114,7 +114,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-500 hover:text-slate-800 transition-colors"
+          className="p-1.5 rounded-lg hover:bg-nd-surface-stone text-nd-text-tertiary hover:text-nd-text transition-colors"
           aria-label={t.common.close}
         >
           <X className="w-5 h-5" />
@@ -125,32 +125,32 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
       <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-6 text-sm">
         {/* Section 1: Network Identifiers */}
         <div className="space-y-3">
-          <h4 className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold flex items-center gap-1.5">
+          <h4 className="text-xs font-mono uppercase tracking-wider text-nd-text-tertiary font-semibold flex items-center gap-1.5">
             <Network className="w-4 h-4 text-blue-600" />
             {top.networkIdentifiers}
           </h4>
-          <div className="bg-slate-50 rounded-lg p-3 border border-nd-border space-y-2 text-xs">
-            <div className="flex justify-between items-center py-1 border-b border-slate-200">
-              <span className="text-slate-500">{top.deviceIp}</span>
-              <span className="font-mono font-bold text-slate-900">
+          <div className="bg-nd-bg-secondary rounded-lg p-3 border border-nd-border space-y-2 text-xs">
+            <div className="flex justify-between items-center py-1 border-b border-nd-border">
+              <span className="text-nd-text-tertiary">{top.deviceIp}</span>
+              <span className="font-mono font-bold text-nd-text">
                 <bdi>{device.network.primaryIp ?? top.valNone}</bdi>
               </span>
             </div>
-            <div className="flex justify-between items-center py-1 border-b border-slate-200">
-              <span className="text-slate-500">{top.subnet}</span>
-              <span className="font-mono text-slate-700">
+            <div className="flex justify-between items-center py-1 border-b border-nd-border">
+              <span className="text-nd-text-tertiary">{top.subnet}</span>
+              <span className="font-mono text-nd-text-secondary">
                 <bdi>{device.network.subnet ?? top.valNotAssigned}</bdi>
               </span>
             </div>
-            <div className="flex justify-between items-center py-1 border-b border-slate-200">
-              <span className="text-slate-500">{top.deviceMac}</span>
-              <span className="font-mono text-slate-700">
+            <div className="flex justify-between items-center py-1 border-b border-nd-border">
+              <span className="text-nd-text-tertiary">{top.deviceMac}</span>
+              <span className="font-mono text-nd-text-secondary">
                 <bdi>{device.network.maskedMac ?? top.valNone}</bdi>
               </span>
             </div>
             <div className="flex justify-between items-center py-1">
-              <span className="text-slate-500">{top.sanitizedHostname}</span>
-              <span className="font-mono text-slate-700">
+              <span className="text-nd-text-tertiary">{top.sanitizedHostname}</span>
+              <span className="font-mono text-nd-text-secondary">
                 <bdi>{device.network.hostname ?? top.valNone}</bdi>
                 {device.network.hostnameIsUncertain && (
                   <span className="ms-1 text-[10px] text-amber-600 italic">
@@ -164,25 +164,25 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
 
         {/* Section 2: Hardware Profile */}
         <div className="space-y-3">
-          <h4 className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold flex items-center gap-1.5">
+          <h4 className="text-xs font-mono uppercase tracking-wider text-nd-text-tertiary font-semibold flex items-center gap-1.5">
             <Cpu className="w-4 h-4 text-teal-600" />
             {top.hwProfile}
           </h4>
-          <div className="bg-slate-50 rounded-lg p-3 border border-nd-border space-y-2 text-xs">
-            <div className="flex justify-between items-center py-1 border-b border-slate-200">
-              <span className="text-slate-500">{top.manufacturer}</span>
-              <span className="font-medium text-slate-900">
+          <div className="bg-nd-bg-secondary rounded-lg p-3 border border-nd-border space-y-2 text-xs">
+            <div className="flex justify-between items-center py-1 border-b border-nd-border">
+              <span className="text-nd-text-tertiary">{top.manufacturer}</span>
+              <span className="font-medium text-nd-text">
                 {device.hardware.manufacturer ?? top.valUnknown}
               </span>
             </div>
-            <div className="flex justify-between items-center py-1 border-b border-slate-200">
-              <span className="text-slate-500">{top.modelName}</span>
-              <span className="font-medium text-slate-900">
+            <div className="flex justify-between items-center py-1 border-b border-nd-border">
+              <span className="text-nd-text-tertiary">{top.modelName}</span>
+              <span className="font-medium text-nd-text">
                 {device.hardware.model ?? top.valUnknown}
               </span>
             </div>
             <div className="flex justify-between items-center py-1">
-              <span className="text-slate-500">{top.catalogVerification}</span>
+              <span className="text-nd-text-tertiary">{top.catalogVerification}</span>
               <span>
                 {device.hardware.isCatalogVerified ? (
                   <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
@@ -200,8 +200,8 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
         {/* Section 3: Network Interfaces */}
         <div className="space-y-3">
           <div className="flex justify-between items-center">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold flex items-center gap-1.5">
-              <HardDrive className="w-4 h-4 text-slate-600" />
+            <h4 className="text-xs font-mono uppercase tracking-wider text-nd-text-tertiary font-semibold flex items-center gap-1.5">
+              <HardDrive className="w-4 h-4 text-nd-text-secondary" />
               {top.deviceInterfaces} ({device.interfaces.length})
             </h4>
           </div>
@@ -210,22 +210,22 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
               {device.interfaces.map((iface) => (
                 <div
                   key={iface.id}
-                  className="bg-slate-50 p-2.5 rounded-lg border border-nd-border flex items-center justify-between text-xs"
+                  className="bg-nd-bg-secondary p-2.5 rounded-lg border border-nd-border flex items-center justify-between text-xs"
                 >
                   <div>
-                    <span className="font-mono font-bold text-slate-800">{iface.name}</span>
-                    <span className="ms-2 font-mono text-[10px] text-slate-500">
+                    <span className="font-mono font-bold text-nd-text">{iface.name}</span>
+                    <span className="ms-2 font-mono text-[10px] text-nd-text-tertiary">
                       {iface.type}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
                     {iface.speedMbps && (
-                      <span className="font-mono text-[11px] bg-slate-200 px-1.5 py-0.5 rounded text-slate-700">
+                      <span className="font-mono text-[11px] bg-nd-surface-stone px-1.5 py-0.5 rounded text-nd-text-secondary">
                         {iface.speedMbps} Mbps
                       </span>
                     )}
                     {iface.macAddress && (
-                      <span className="font-mono text-[10px] text-slate-500">
+                      <span className="font-mono text-[10px] text-nd-text-tertiary">
                         <bdi>{iface.macAddress}</bdi>
                       </span>
                     )}
@@ -240,7 +240,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
 
         {/* Section 4: Connected Links */}
         <div className="space-y-3">
-          <h4 className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold flex items-center gap-1.5">
+          <h4 className="text-xs font-mono uppercase tracking-wider text-nd-text-tertiary font-semibold flex items-center gap-1.5">
             <ExternalLink className="w-4 h-4 text-blue-600" />
             {top.connectedDevices} ({connectedLinks.length})
           </h4>
@@ -254,18 +254,18 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
                 return (
                   <div
                     key={link.id}
-                    className="bg-slate-50 p-2.5 rounded-lg border border-nd-border flex items-center justify-between text-xs"
+                    className="bg-nd-bg-secondary p-2.5 rounded-lg border border-nd-border flex items-center justify-between text-xs"
                   >
                     <div>
-                      <span className="font-heading font-bold text-slate-800">
+                      <span className="font-heading font-bold text-nd-text">
                         {otherDevice?.name ?? top.unknownDevice}
                       </span>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span className="font-mono text-[10px] text-slate-500">
+                        <span className="font-mono text-[10px] text-nd-text-tertiary">
                           {link.medium} · {link.relationshipType}
                         </span>
                         {link.linkSpeedMbps && (
-                          <span className="font-mono text-[10px] text-slate-600">
+                          <span className="font-mono text-[10px] text-nd-text-secondary">
                             {link.linkSpeedMbps}M
                           </span>
                         )}
@@ -294,27 +294,27 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
 
         {/* Section 5: Data Provenance */}
         <div className="space-y-3">
-          <h4 className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold flex items-center gap-1.5">
+          <h4 className="text-xs font-mono uppercase tracking-wider text-nd-text-tertiary font-semibold flex items-center gap-1.5">
             <FileText className="w-4 h-4 text-amber-600" />
             {top.provenance}
           </h4>
-          <div className="bg-slate-50 rounded-lg p-3 border border-nd-border space-y-1.5 text-xs">
+          <div className="bg-nd-bg-secondary rounded-lg p-3 border border-nd-border space-y-1.5 text-xs">
             <div className="flex justify-between py-0.5">
-              <span className="text-slate-500">{top.provenanceSource}:</span>
-              <span className="font-mono font-medium text-slate-800">
+              <span className="text-nd-text-tertiary">{top.provenanceSource}:</span>
+              <span className="font-mono font-medium text-nd-text">
                 {device.provenance.source}
               </span>
             </div>
             <div className="flex justify-between py-0.5">
-              <span className="text-slate-500">{top.confidence}:</span>
-              <span className="font-mono text-slate-700 capitalize">
+              <span className="text-nd-text-tertiary">{top.confidence}:</span>
+              <span className="font-mono text-nd-text-secondary capitalize">
                 {device.provenance.confidence}
               </span>
             </div>
             {device.provenance.importedAt && (
               <div className="flex justify-between py-0.5">
-                <span className="text-slate-500">{top.provenanceTimestamp}:</span>
-                <span className="font-mono text-slate-600">
+                <span className="text-nd-text-tertiary">{top.provenanceTimestamp}:</span>
+                <span className="font-mono text-nd-text-secondary">
                   {new Date(device.provenance.importedAt).toLocaleString()}
                 </span>
               </div>
@@ -325,7 +325,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
         {/* Section 6: Operational Notes */}
         <div className="space-y-2">
           <div className="flex justify-between items-center">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold">
+            <h4 className="text-xs font-mono uppercase tracking-wider text-nd-text-tertiary font-semibold">
               {top.notes}
             </h4>
             {!isEditingNotes && (
@@ -344,7 +344,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
                 value={notesText}
                 onChange={(e) => setNotesText(e.target.value)}
                 rows={3}
-                className="w-full text-xs p-2.5 bg-slate-50 border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 focus:bg-white"
+                className="w-full text-xs p-2.5 bg-nd-bg-secondary border border-nd-border rounded-lg focus:outline-none focus:border-blue-600 focus:bg-nd-surface"
                 placeholder={top.notesPlaceholder}
               />
               <div className="flex justify-end gap-2">
@@ -357,7 +357,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
               </div>
             </div>
           ) : (
-            <p className="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-nd-border min-h-[48px]">
+            <p className="text-xs text-nd-text-secondary bg-nd-bg-secondary p-2.5 rounded-lg border border-nd-border min-h-[48px]">
               {device.customNotes ? (
                 device.customNotes
               ) : (
@@ -369,7 +369,7 @@ export const DeviceDetailDrawer: FC<DeviceDetailDrawerProps> = ({
       </div>
 
       {/* Drawer Action Footer */}
-      <div className="p-4 border-t border-nd-border bg-slate-50/80 flex items-center justify-between gap-3">
+      <div className="p-4 border-t border-nd-border bg-nd-bg-secondary flex items-center justify-between gap-3">
         <Button
           variant="outline"
           size="sm"

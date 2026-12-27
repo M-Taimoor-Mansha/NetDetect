@@ -66,3 +66,5 @@ flowchart LR
 1. **Browser Sandbox Boundary:** Unprivileged client JS cannot scan RFC 1918 LANs or read router credentials unless explicitly pasted/uploaded by the user into the local Web Worker parser.
 2. **Client-to-Node Network Boundary:** All requests to `netdetect-node` cross the public internet; tokens are short-lived (60s) and subnet-bound, and upload payloads are discarded into a null sink without disk/memory retention.
 3. **Storage Boundary:** Browser `localStorage` is unencrypted and local to the device; topology persistence is opt-in (`false` by default).
+4. **HomeLab Map Studio (`src/features/homelab/`):** Lazy-loaded inside `TopologySection` and built directly on `InventoryDevice`, `TopologyLink`, `deviceFactory`, `linkModeler`, and `inventoryStorage` so UUID identity, cycle detection, and 256 KB import/export invariants are shared without a duplicate graph engine.
+5. **Centralized Theme Architecture (`src/theme/`):** `ThemeProvider` + `themeStorage.ts` manage `light` / `dark` / `system` preferences (`netdetect_theme_preference`, `schemaVersion: 1`) and synchronize `:root[data-theme]` CSS custom properties without page reload.

@@ -24,7 +24,7 @@ describe('Live Go Server Transport Integration', () => {
   let serverProcess: ChildProcess | null = null;
 
   before(async () => {
-    const goBin = 'C:\\Program Files\\Go\\bin\\go.exe';
+    const goBin = "go";
     const serverDir = existsSync(resolve(process.cwd(), 'server/netdetect-node'))
       ? resolve(process.cwd(), 'server/netdetect-node')
       : 'D:\\Projects\\NetDetect\\NetDetect\\server\\netdetect-node';
